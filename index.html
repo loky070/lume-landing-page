@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lume | Roupas femininas</title>
+  <meta name="description" content="Blazers, casacos, vestidos e calças em cores que combinam entre si. Escolha a peça e peça pelo WhatsApp.">
+  <meta name="theme-color" content="#a4a5a0">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@200..600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pular" href="#roupas">Pular para as roupas</a>
+
+  <!-- Logo provisória: para trocar, edite este desenho (e o arquivo logo.svg) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 126 44">
+      <path d="M4 3V41M17 16V30a10.500 10.500 0 0 0 21 0V16M51 41V26a9.500 9.500 0 0 1 19 0V41M70 26a9.500 9.500 0 0 1 19 0V41M99 28.500H123a12 12 0 1 0-3.500 8.500"
+            fill="none" stroke="currentColor" stroke-width="2.200"/>
+    </symbol>
+  </svg>
+
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="Lume, voltar ao início">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#roupas">Roupas</a>
+      <a href="#sobre">Sobre nós</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <h1>Um blazer branco para quase tudo</h1>
+        <p>Tecido leve, caimento solto e manga franzida no punho. R$ 429,00</p>
+      </div>
+      <div class="hero-foto">
+        <img src="imagens/blazer-branco.jpg" width="1200" height="1799" fetchpriority="high"
+             alt="Modelo sorrindo com blazer branco de mangas franzidas sobre blusa preta">
+      </div>
+      <div class="hero-acoes">
+        <button class="botao" type="button" data-abrir="blazer-branco">Ver o blazer</button>
+      </div>
+    </section>
+
+    <section class="catalogo" id="roupas">
+      <div class="catalogo-topo">
+        <h2>Roupas</h2>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de roupa"></div>
+      </div>
+      <p class="so-leitor" id="resultado" aria-live="polite"></p>
+      <ul class="grade" id="grade"></ul>
+    </section>
+
+    <section class="sobre" id="sobre">
+      <img src="imagens/blazer-off-white.jpg" width="1200" height="1800" loading="lazy"
+           alt="Modelo com blazer e calça em tons claros">
+      <div class="sobre-texto">
+        <h2>Sobre nós</h2>
+        <p class="sobre-frase">Roupa boa é a que você veste muitas vezes.</p>
+        <p>A Lume faz poucas peças, em cores que combinam entre si. A ideia é abrir o armário, pegar o que estiver na frente e sair bem vestida.</p>
+        <p>O atendimento é por conversa: você escolhe a peça aqui e fala com a gente pelo WhatsApp.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <svg role="img" aria-label="Lume"><use href="#logo"/></svg>
+    <p>© 2026 Lume</p>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-nome">
+    <div class="modal-corpo">
+      <button class="fechar" type="button" id="fechar" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.500"/></svg>
+      </button>
+      <div class="modal-foto"><img id="modal-foto" alt=""></div>
+      <form class="modal-info" id="pedido" novalidate>
+        <h2 id="modal-nome"></h2>
+        <p class="modal-preco" id="modal-preco"></p>
+        <fieldset id="campo-tamanho">
+          <legend>Tamanho <span id="tamanho-escolhido"></span></legend>
+          <button class="ver-medidas" type="button" id="ver-medidas" aria-expanded="false" aria-controls="medidas">Ver medidas</button>
+          <div class="opcoes" id="tamanhos"></div>
+          <div class="medidas" id="medidas" hidden>
+            <table>
+              <caption>Medidas do corpo, em centímetros</caption>
+              <thead id="medidas-topo"></thead>
+              <tbody id="medidas-linhas"></tbody>
+            </table>
+            <p>Meça com a fita justa, sem apertar. Entre dois tamanhos, escolha o maior.</p>
+          </div>
+        </fieldset>
+
+        <fieldset id="campo-cor">
+          <legend>Cor <span id="cor-escolhida"></span></legend>
+          <div class="opcoes" id="cores"></div>
+        </fieldset>
+
+        <p class="modal-descricao" id="modal-descricao"></p>
+        <p class="compra" id="compra"></p>
+
+        <div class="pedir">
+          <p id="aviso" aria-live="polite"></p>
+          <button class="botao" type="submit" id="pedir" aria-disabled="true" aria-describedby="aviso">Pedir agora</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

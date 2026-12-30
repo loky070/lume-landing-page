@@ -124,7 +124,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--tinta);
   visibility: hidden;
 }
-.capa.atual, .capa.embaixo { visibility: visible; }
+/* will-change: a capa parada é desenhada como a folha, para a troca não aparecer */
+.capa.atual, .capa.embaixo { visibility: visible; will-change: transform; }
 .capa.na-folha { visibility: hidden; }
 
 /* Folha em faixas: criada pelo script só durante a virada.
@@ -209,6 +210,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 1.1rem; font-weight: 600;
 }
 .comprar span + span { font-weight: 500; }
+.comprar small { display: block; margin-top: 1px; font-size: .875rem; font-weight: 400; }
+.comprar span { text-align: left; line-height: 1.3; }
 .comprar:hover { background: var(--fundo); color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
 .hero :focus-visible { outline-color: var(--tinta); }
 
@@ -246,8 +249,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .chamadas strong { font-size: clamp(1.3rem, 5.6vw, 2.4rem); line-height: .88; }
   .chamadas span { display: none; }
 
-  .capa .comprar { right: var(--margem); bottom: 16px; min-height: 58px; padding: 0 20px; }
-  .miniaturas { bottom: 86px; gap: 7px; }
+  .capa .comprar { right: var(--margem); bottom: 16px; min-height: 64px; padding: 0 20px; }
+  .miniaturas { bottom: 92px; gap: 7px; }
   .miniaturas button { width: clamp(46px, 13vw, 84px); }
   .miniaturas button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--tinta); }
 }
@@ -261,14 +264,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Catálogo: páginas internas ---------- */
 .catalogo { padding: clamp(36px, 5vw, 72px) var(--margem) clamp(56px, 8vw, 120px); background: var(--rosa); color: var(--vinho); }
 .catalogo :focus-visible { outline-color: var(--vinho); }
-.filtros { display: flex; flex-wrap: wrap; gap: 4px clamp(4px, .8vw, 12px); margin: 0 0 clamp(24px, 3vw, 44px); }
+/* Presos no topo durante o catálogo. No celular cabem todos em uma linha. */
+.filtros {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; justify-content: space-between;
+  margin: 0 calc(var(--margem) * -1) 16px;
+  padding: 6px calc(var(--margem) - .13rem);
+  background: var(--rosa);
+}
+.peca { scroll-margin-top: 80px; }
 .filtros button {
   min-height: 48px;
   padding: .06em .13em .1em;
   border: 0;
   background: none;
   color: var(--vinho);
-  font: 900 clamp(3.2rem, 6.9vw, 8rem) / .84 var(--titulo);
+  font: 900 6.7vw / .84 var(--titulo);
   letter-spacing: -.02em;
 }
 .filtros button:hover { box-shadow: inset 0 -.06em 0 var(--vinho); }
@@ -307,6 +318,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .capitular .peca-texto { display: block; flex-basis: 100%; max-width: 46ch; margin-top: 8px; line-height: 1.5; }
 
 @media (min-width: 760px) {
+  .filtros {
+    justify-content: flex-start; gap: clamp(4px, .8vw, 12px);
+    margin-bottom: clamp(18px, 2.4vw, 38px);
+  }
+  .filtros button { font-size: clamp(3.2rem, 6.9vw, 8rem); }
+  .peca { scroll-margin-top: 160px; }
+
   .grade { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 12px; }
   .grade li { grid-column: span 3; }
   .peca-legenda { flex-flow: row wrap; justify-content: space-between; gap: 0 12px; }
@@ -347,7 +365,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* A capa se mede por ela mesma (cqw), então fica igual em qualquer tamanho */
 .mesa { position: relative; width: min(100%, 78svh); min-width: min(100%, 280px); aspect-ratio: 3 / 4; margin-inline: auto; overflow: hidden; }
-.revista { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; color: var(--tinta); isolation: isolate; background: var(--vinho); }
+.revista { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; color: var(--tinta); isolation: isolate; will-change: transform; background: var(--vinho); }
 .revista img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .revista-logo { position: absolute; left: 4%; top: 3%; width: 92%; aspect-ratio: 2781 / 1014; }
 .revista-nome { position: absolute; left: 4.4cqw; bottom: 3.4cqw; font: 900 var(--corpo, 14.5cqw) / .8 var(--titulo); letter-spacing: -.025em; }
@@ -420,7 +438,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .atalho-cores button { width: 44px; height: 44px; padding: 7px; border: 0; background: none; }
 .atalho-cores i { display: block; height: 100%; box-shadow: 0 0 0 1px var(--giz), 0 0 0 2px rgb(75 14 27 / .55); }
 .atalho-cores [aria-pressed="true"] i { box-shadow: 0 0 0 3px var(--giz), 0 0 0 5px var(--vinho); }
-.voando .atalho-cores { visibility: hidden; }
+.voando .atalho-cores, .voando .outra-foto { visibility: hidden; }
+
+/* miniatura da outra foto da peça */
+.outra-foto { position: absolute; left: 14px; bottom: 14px; width: 48px; height: 62px; padding: 0; border: 0; box-shadow: 0 0 0 2px var(--giz), 0 0 0 3px rgb(75 14 27 / .55); }
+.outra-foto[hidden] { display: none; }
+.outra-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .modal-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 30%); }
 .voando .modal-foto { visibility: hidden; }
 .voando .fechar { opacity: 0; }
@@ -497,7 +520,7 @@ legend span { font-weight: 400; }
   .monte { grid-template: "texto mesa" 1fr "botoes mesa" auto / 1fr 1fr; gap: 32px clamp(32px, 6vw, 96px); }
   .monte-texto { grid-area: texto; }
   .monte-botoes { grid-area: botoes; width: min(100%, 340px); }
-  .mesa { grid-area: mesa; width: min(100%, 66svh); min-width: 340px; }
+  .mesa { grid-area: mesa; width: min(100%, 66svh); width: round(down, min(100%, 66svh), 12px); min-width: 336px; }
 
   .carta { display: grid; grid-template-columns: 1fr 1fr; }
   .carta-texto { margin-top: 0; padding-left: clamp(32px, 4vw, 80px); }

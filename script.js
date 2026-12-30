@@ -1,4 +1,4 @@
-// Endereço aberto pelo botão "Pedir agora".
+// Endereço aberto pelo botão "Pedir pelo WhatsApp".
 // Para cair direto na sua conversa, troque por https://wa.me/55DDDNUMERO
 const LINK_PEDIDO = "https://www.whatsapp.com";
 
@@ -54,6 +54,8 @@ const CORES = {
 //   (exemplo: blazer-branco--preto-800.webp). Só liste cores que têm foto.
 // - a primeira peça da lista é o destaque do catálogo
 // - foco e zoom ajustam o corte da foto (opcionais)
+// - estudio: descrição da foto de capa, para as peças que têm uma em /imagens/hero
+//   (id + "-celular-640.webp" e "-celular-900.webp", "-celular-1200.webp" e "-mini.webp"). Ela aparece no modal junto da foto do catálogo.
 // - fonte: página original da foto no Unsplash
 const PECAS = [
   { id: "vestido-coral", nome: "Vestido chemise", tipo: "Vestidos", preco: 339, tamanhos: LETRAS, cores: ["Coral", "Off-white", "Oliva"],
@@ -67,7 +69,7 @@ const PECAS = [
     alt: "Modelo com blazer off-white sobre blusa azul", foco: "50% 40%", fonte: "https://unsplash.com/photos/RhwM8yiGzeo" },
   { id: "calca-branca", nome: "Calça ampla", tipo: "Calças", preco: 289, tamanhos: NUMEROS, cores: ["Branco", "Preto", "Marinho"],
     descricao: "Calça de cintura alta e perna ampla, com comprimento até o tornozelo.",
-    alt: "Modelo com calça branca ampla e camisa escura", foco: "50% 60%", fonte: "https://unsplash.com/photos/0nbgOr6XyFY" },
+    alt: "Modelo com calça branca ampla e camisa escura", foco: "50% 60%", estudio: "Modelo caminhando com calça ampla clara sobre fundo verde", fonte: "https://unsplash.com/photos/0nbgOr6XyFY" },
   { id: "vestido-branco", nome: "Vestido com cinto", tipo: "Vestidos", preco: 319, tamanhos: LETRAS, cores: ["Off-white", "Preto", "Azul"],
     descricao: "Vestido curto de manga curta, com cinto de amarrar que marca a cintura e barra dupla.",
     alt: "Vestido branco curto com cinto de corda", foco: "50% 35%", fonte: "https://unsplash.com/photos/qSA-x_pTHqQ" },
@@ -82,10 +84,10 @@ const PECAS = [
     alt: "Modelo com calça pantalona branca em frente a um prédio de vidro", foco: "56% 78%", zoom: 1.3, fonte: "https://unsplash.com/photos/qX4pr5NoswM" },
   { id: "casaco-rosado", nome: "Casaco reto", tipo: "Casacos", preco: 599, tamanhos: LETRAS, cores: ["Rosado", "Camel", "Cinza"],
     descricao: "Casaco reto abaixo do joelho, com bolsos grandes. Fica bem com tricô e botas.",
-    alt: "Modelo com casaco rosado longo diante de montanhas", foco: "46% 62%", zoom: 1.5, fonte: "https://unsplash.com/photos/wrNvb91xj4Q" },
+    alt: "Modelo com casaco rosado longo diante de montanhas", foco: "46% 62%", zoom: 1.5, estudio: "Modelo com casaco rosado longo e forro coral sobre fundo vinho", fonte: "https://unsplash.com/photos/wrNvb91xj4Q" },
   { id: "blazer-branco", nome: "Blazer leve", tipo: "Blazers", preco: 429, tamanhos: LETRAS, cores: ["Branco", "Preto", "Camel"],
     descricao: "Blazer leve, de caimento solto, com manga franzida no punho e bolsos embutidos. Vai bem com alfaiataria ou jeans.",
-    alt: "Modelo com blazer branco sobre blusa preta", foco: "60% 30%", fonte: "https://unsplash.com/photos/XG7kxV95Oqs" },
+    alt: "Modelo com blazer branco sobre blusa preta", foco: "60% 30%", estudio: "Modelo com blazer branco de mangas franzidas sobre fundo azul", fonte: "https://unsplash.com/photos/XG7kxV95Oqs" },
   { id: "vestido-azul", nome: "Vestido ombro a ombro", tipo: "Vestidos", preco: 279, tamanhos: LETRAS, cores: ["Azul", "Off-white"],
     descricao: "Vestido curto com babado no decote ombro a ombro e corte reto.",
     alt: "Vestido azul ombro a ombro visto de costas", foco: "50% 25%", fonte: "https://unsplash.com/photos/3IAdFazpbHM" },
@@ -120,6 +122,15 @@ function criarFoto(peca, cor, sizes) {
   return img;
 }
 
+// A foto da capa, só na cor original.
+function criarFotoEstudio(peca, sizes) {
+  const img = criar("img", { decoding: "async", width: 900, height: 1600, alt: peca.estudio });
+  img.sizes = sizes;
+  img.srcset = [640, 900, 1200].map((l) => `imagens/hero/${peca.id}-celular-${l}.webp ${l}w`).join(", ");
+  img.style.setProperty("--foco", "50% 100%");
+  return img;
+}
+
 function ajustarCorte(img, peca) {
   img.style.setProperty("--foco", peca.foco || "50% 30%");
   img.style.setProperty("--zoom", peca.zoom || 1);
@@ -150,7 +161,10 @@ const itens = PECAS.map((peca) => {
 const botoesFiltro = ["Todas", ...TIPOS].map((tipo) => {
   const botao = criar("button", { type: "button", textContent: tipo });
   botao.setAttribute("aria-pressed", String(tipo === "Todas"));
-  botao.addEventListener("click", () => filtrar(tipo));
+  botao.addEventListener("click", () => {
+    filtrar(tipo);
+    mostrarInicioDoCatalogo();
+  });
   $("filtros").append(botao);
   return botao;
 });
@@ -196,6 +210,14 @@ function filtrar(tipo) {
 
 diagramar(itens.map(({ li }) => li));
 
+// Os filtros ficam presos no topo enquanto o catálogo passa.
+// Quem troca de filtro no meio da lista volta para o começo do resultado.
+function mostrarInicioDoCatalogo() {
+  const barra = $("filtros").getBoundingClientRect();
+  if (barra.top > 0) return;
+  scrollBy({ top: $("grade").getBoundingClientRect().top - barra.height - 12, behavior: "instant" });
+}
+
 /* ---------- Capas do hero ---------- */
 
 const hero = $("inicio");
@@ -220,26 +242,45 @@ function inclinacao(lugar, p) {
   return 180 * t * t * (3 - 2 * t);
 }
 
+// Menor medida que dá pixels inteiros na página e na tela: 1 na maioria,
+// 4 com o Windows em 125% e 2 em 150%.
+function passoInteiro() {
+  for (let passo = 1; passo < 20; passo++) {
+    const naTela = passo * devicePixelRatio;
+    if (Math.abs(naTela - Math.round(naTela)) < 0.01) return passo;
+  }
+  return 1;
+}
+
 // Monta uma cópia da capa em faixas e devolve a folha, a sombra e as animações.
 // area: onde a folha vira (o perspective dela no CSS precisa ser 2,6 vezes a largura).
 function criarFolha(capa, voltando, area = $("capas")) {
-  const largura = area.clientWidth;
-  const altura = area.clientHeight;
+  // O navegador desenha a capa parada encaixada nos pixels da tela. A folha precisa nascer
+  // no mesmo encaixe, senão ela parece encolher ou tremer 1px antes de virar.
+  const caixa = area.getBoundingClientRect();
+  const encaixar = (v) => Math.round(v * devicePixelRatio) / devicePixelRatio;
+  const largura = encaixar(caixa.right) - encaixar(caixa.left);
+  const altura = encaixar(caixa.bottom) - encaixar(caixa.top);
   const total = largura < 700 ? 8 : 12;
   const folha = criar("div", { className: "folha", inert: true });
   const sombra = criar("div", { className: "folha-sombra" });
+  folha.style.left = `${encaixar(caixa.left) - caixa.left}px`;
+  folha.style.top = `${encaixar(caixa.top) - caixa.top}px`;
+  folha.style.height = `${altura}px`;
   folha.setAttribute("aria-hidden", "true");
   sombra.setAttribute("aria-hidden", "true");
 
   const modelo = capa.cloneNode(true);
   modelo.classList.remove("atual", "embaixo", "na-folha");
-  modelo.style.width = `${largura}px`;
-  modelo.style.height = `${altura}px`;
+  modelo.style.width = `${caixa.width}px`;
+  modelo.style.height = `${caixa.height}px`;
   // usa as fotos que já estão na tela, sem escolher nem baixar de novo
   const fotos = [...capa.querySelectorAll("img")].map((img) => img.currentSrc);
   modelo.querySelectorAll("picture").forEach((p, i) => p.replaceWith(criar("img", { src: fotos[i], alt: "", decoding: "sync" })));
 
-  const bordas = Array.from({ length: total + 1 }, (_, i) => Math.round((i * largura) / total));
+  const passo = passoInteiro();
+  const bordas = Array.from({ length: total + 1 }, (_, i) =>
+    i === total ? largura : Math.round((i * largura) / total / passo) * passo);
   const faixas = [];
   let presa = folha;
   for (let i = 0; i < total; i++) {
@@ -367,6 +408,7 @@ const pedido = $("pedido");
 const TAMANHO_MODAL = "(min-width: 820px) 500px, 100vw";
 let pecaAberta;
 let pedidoDeFoto = 0;
+let verEstudio = false; // mostra a foto da capa no lugar da foto do catálogo
 
 function criarOpcao(grupo, valor, cor) {
   const rotulo = criar("span");
@@ -389,8 +431,31 @@ function guardarEscolhas() {
   try { sessionStorage.setItem("lume-escolhas", JSON.stringify(guardadas)); } catch {}
 }
 
+// A foto da capa só existe na cor original; as outras cores usam a do catálogo.
+function fotoDoModal(cor) {
+  return verEstudio && cor === pecaAberta.cores[0]
+    ? criarFotoEstudio(pecaAberta, TAMANHO_MODAL)
+    : criarFoto(pecaAberta, cor, TAMANHO_MODAL);
+}
+
+// Miniatura que leva à outra foto da mesma peça.
+function atualizarOutraFoto(cor) {
+  const botao = $("outra-foto");
+  botao.hidden = !pecaAberta.estudio || cor !== pecaAberta.cores[0];
+  if (botao.hidden) return;
+  const img = verEstudio ? criarFoto(pecaAberta, cor, "60px") : criar("img", { src: `imagens/hero/${pecaAberta.id}-mini.webp` });
+  img.alt = "";
+  botao.replaceChildren(img);
+}
+
+$("outra-foto").addEventListener("click", () => {
+  verEstudio = !verEstudio;
+  trocarFoto(pecaAberta.cores[0]);
+});
+
 // miniatura: a foto do catálogo que cresce até virar a foto do modal (opcional)
-function abrirModal(peca, miniatura) {
+// daCapa: abre com a mesma foto que a pessoa viu na capa
+function abrirModal(peca, miniatura, daCapa = false) {
   $("modal-nome").textContent = peca.nome;
   $("modal-preco").textContent = dinheiro.format(peca.preco);
   $("modal-descricao").textContent = peca.descricao;
@@ -400,7 +465,9 @@ function abrirModal(peca, miniatura) {
   pedidoDeFoto++;
   const antes = guardadas[peca.id] || {};
   const corInicial = peca.cores.includes(antes.cor) ? antes.cor : peca.cores[0];
-  const foto = criarFoto(peca, corInicial, TAMANHO_MODAL);
+  verEstudio = daCapa && Boolean(peca.estudio);
+  const foto = fotoDoModal(corInicial);
+  atualizarOutraFoto(corInicial);
   // enquanto a foto grande carrega, a do catálogo fica por baixo
   const base = miniatura?.currentSrc ? criar("img", { src: miniatura.currentSrc, alt: "" }) : null;
   if (base) {
@@ -527,7 +594,8 @@ $("ver-medidas").addEventListener("click", () => mostrarMedidas($("medidas").hid
 async function trocarFoto(cor) {
   const vez = ++pedidoDeFoto;
   const quadro = $("modal-foto");
-  const nova = criarFoto(pecaAberta, cor, TAMANHO_MODAL);
+  const nova = fotoDoModal(cor);
+  atualizarOutraFoto(cor);
   await nova.decode().catch(() => {});
   if (vez !== pedidoDeFoto) return;
 
@@ -602,12 +670,12 @@ let desfazendo = false;
 function marcarNoHistorico() {
   if (desfazendo || history.state?.peca === pecaAberta.id) return;
   // se outra peça acabou de fechar, aproveita o passo dela
-  history[history.state?.peca ? "replaceState" : "pushState"]({ peca: pecaAberta.id }, "");
+  history[history.state?.peca ? "replaceState" : "pushState"]({ peca: pecaAberta.id, daCapa: verEstudio }, "");
 }
 
 function acertarModal() {
   const peca = PECAS.find((p) => p.id === history.state?.peca);
-  if (peca && !modal.open) abrirModal(peca);
+  if (peca && !modal.open) abrirModal(peca, null, history.state.daCapa);
   if (!peca && modal.open) modal.close();
 }
 
@@ -626,7 +694,7 @@ addEventListener("popstate", () => {
 acertarModal(); // ao recarregar a página com uma peça aberta, ela volta aberta
 
 document.querySelectorAll("[data-abrir]").forEach((botao) => {
-  botao.addEventListener("click", () => abrirModal(PECAS.find((p) => p.id === botao.dataset.abrir)));
+  botao.addEventListener("click", () => abrirModal(PECAS.find((p) => p.id === botao.dataset.abrir), null, true));
 });
 
 /* ---------- Faça a sua capa ---------- */
@@ -716,6 +784,18 @@ function proximaCapa() {
   return criarRevista(fila.shift());
 }
 
+// Encosta a moldura em pixels inteiros da tela, para a folha nascer exatamente sobre a capa.
+function assentarMesa() {
+  mesa.style.left = mesa.style.top = "0px";
+  const { left, top, width } = mesa.getBoundingClientRect();
+  mesa.style.perspective = `${width * 2.6}px`; // sempre ligada: ligar só na virada redesenharia a capa
+  const passo = passoInteiro();
+  const sobra = (v) => Math.round(v / passo) * passo - v;
+  mesa.style.left = `${sobra(left + scrollX)}px`;
+  mesa.style.top = `${sobra(top + scrollY)}px`;
+}
+addEventListener("resize", assentarMesa);
+
 let proxima = null;
 async function montarCapa(avisar) {
   if (montando) return;
@@ -727,13 +807,13 @@ async function montarCapa(avisar) {
   revista = nova.folha;
   capaMontada = nova.capa;
   mesa.prepend(nova.folha);
+  if (!sai) assentarMesa();
   $("ver-peca").textContent = `Ver ${nova.peca.tipo === "Calças" ? "a" : "o"} ${nova.peca.nome.toLowerCase()}`;
-  $("ver-peca").onclick = () => abrirModal(nova.peca);
+  $("ver-peca").onclick = () => abrirModal(nova.peca, null, true);
   if (avisar) $("monte-aviso").textContent = `Capa com ${nova.peca.nome.toLowerCase()}`;
 
   // a mesma folha de papel do hero
   if (sai && !semMovimento.matches) {
-    mesa.style.perspective = `${mesa.clientWidth * 2.6}px`;
     const { folha, sombra, animar } = criarFolha(sai, false, mesa);
     folha.style.setProperty("--fundo", sai.style.getPropertyValue("--fundo"));
     sai.remove();
@@ -748,6 +828,7 @@ async function montarCapa(avisar) {
   } else {
     sai?.remove();
   }
+  assentarMesa();
   proxima = proximaCapa(); // já carrega a seguinte
   montando = false;
 }

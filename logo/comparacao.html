@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo Lume: comparação</title>
+<link rel="icon" href="lume-icone.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@200..700&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap" rel="stylesheet">
+<style>
+:root { --cobalto:#0b3f94; --vinho:#4b0e1b; --verde:#103d2f; --rosa:#eab9b2; --marfim:#efe8d6; --giz:#f4f3ee; --m:clamp(16px,4vw,64px); --titulo:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif; }
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--vinho); font:400 1rem/1.5 "Kumbh Sans","Segoe UI",sans-serif; }
+h2,h3,p,ul { margin:0; padding:0; } ul { list-style:none; }
+h2 { font:900 clamp(2.6rem,5vw,4.6rem)/.86 var(--titulo); letter-spacing:-.02em; }
+svg { display:block; fill:currentColor; }
+.lg { width:100%; aspect-ratio:2781 / 1014; } .lp { height:24px; aspect-ratio:3176 / 1014; } .li { height:1em; aspect-ratio:770 / 1000; }
+.giz { background:var(--giz); color:var(--vinho); } .cobalto { background:var(--cobalto); color:var(--giz); } .rosa { background:var(--rosa); color:var(--vinho); }
+.abre { min-height:92vh; min-height:92svh; display:grid; place-items:center; padding:var(--m); } .abre .lg { width:min(100%,165vh); }
+.trio { display:grid; grid-template-columns:repeat(3,1fr); } .trio > div { padding:clamp(36px,6vw,96px) clamp(16px,5vw,80px); }
+.trio p { margin-top:28px; font-size:.95rem; }
+.bloco { padding:clamp(48px,7vw,104px) var(--m); }
+.bloco > p { max-width:58ch; margin-top:14px; }
+.par { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:32px; }
+.par > div { display:grid; gap:20px; padding:28px; } .par small { font-size:.875rem; }
+.lupa { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; } .lupa > div { padding:28px; } .lupa svg { width:100%; height:auto; } .lupa p { margin-top:18px; font-size:.95rem; }
+.icones > div { display:flex; flex-wrap:wrap; align-items:flex-end; gap:26px; }
+.telas { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.3fr); gap:20px; align-items:start; margin-top:32px; }
+.tela { position:relative; overflow:hidden; } .tela iframe { position:absolute; left:0; top:0; border:0; transform-origin:0 0; }
+.pc { aspect-ratio:1440/900; } .pc iframe { width:1440px; height:900px; } .cel { aspect-ratio:390/844; } .cel iframe { width:390px; height:844px; }
+/* capa para brincar */
+.brincar { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,6vw,96px); align-items:center; padding:clamp(40px,6vw,88px) var(--m); }
+.brincar h2 { font-size:clamp(3.4rem,8.4vw,9rem); line-height:.82; }
+.brincar p { max-width:36ch; margin:22px 0 28px; font-size:1.1rem; }
+.brincar button { min-height:60px; padding:0 30px; border:0; background:var(--vinho); color:var(--rosa); font:600 1.1rem/1 "Kumbh Sans",sans-serif; cursor:pointer; }
+.brincar button:hover { background:#33070f; } .brincar button:focus-visible { outline:2px solid var(--vinho); outline-offset:4px; }
+.mesa { position:relative; width:min(100%,66vh); min-width:min(100%,300px); aspect-ratio:3/4; margin-inline:auto; perspective:1800px; }
+.capa { position:absolute; inset:0; overflow:hidden; container-type:inline-size; color:var(--tinta); background:#ccc; transform-origin:0 50%; backface-visibility:hidden; }
+.capa img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.capa .lg { position:absolute; left:4%; top:3%; width:92%; }
+.capa .ed { position:absolute; right:4.4cqw; bottom:4cqw; font-size:max(11px,2.7cqw); line-height:1; color:var(--ed,inherit); }
+.capa .nome { position:absolute; left:4.4cqw; bottom:3.4cqw; font:900 var(--corpo,14.5cqw)/.8 var(--titulo); letter-spacing:-.025em; }
+.capa .nome span { display:block; }
+.capa ul { position:absolute; top:var(--y,38%); display:grid; gap:4.6cqw; width:27cqw; } .capa .esq { left:4.4cqw; } .capa .dir { right:4.4cqw; text-align:right; }
+.capa li strong { display:block; font:900 6.6cqw/.86 var(--titulo); letter-spacing:-.01em; } .capa li span { display:block; margin-top:1.4cqw; font:500 max(11px,2.9cqw)/1.2 "Kumbh Sans",sans-serif; }
+@media (max-width:760px) {
+  .trio,.par,.lupa,.telas,.brincar { grid-template-columns:minmax(0,1fr); } .trio > div { padding:44px 32px; } .telas .cel { width:70%; }
+  .brincar .mesa { order:-1; width:100%; } .brincar button { width:100%; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g" viewBox="0 0 2781 1014"><path fill="currentColor" fill-rule="evenodd" d="M320,0v17l-62,0v966l120,0c113,0 192,-132.6 208.4,-265.3c-0.3,-5.5 -0.4,-11.1 -0.4,-16.7h0v-684l-62,0v-17h320v17h-62v683c0,180 52.9,270 139.3,270c124.4,0 200.7,-96 200.7,-270v-683h-62v-17h410.5l162.4,658.6l261.1,-658.6h850v258h-13.6c-4.8,-116.1 -73.5,-241 -179.9,-241l-139.5,0v459.5h139.1c49.7,0 71.9,-53.7 76.7,-111.5h13.6v240h-13.6c-4.8,-57.8 -27,-111.5 -76.7,-111.5l-139.1,0v489.5l155,0c118.3,0 196.6,-148 201.4,-283h13.6v300h-932v-17h62v-966l-3.3,0l-389.7,983h-20.4l-229.6,-931.1v914.1l62,0v17h-141v-17h62v-966l-112,0v684c-0.4,185.5 -121.9,313 -276.5,313c-109.2,0 -218.5,-79.9 -259.5,-205.2v191.2h-603v-17h62v-966l-62,0v-17zM2215,17l-108,0v966l108,0z"/></symbol><symbol id="p" viewBox="0 0 3176 1014"><path fill="currentColor" fill-rule="evenodd" d="M333,0v72l-64,0v856h180c132,0 162.2,-115 182.4,-268h7.6v-588l-64,0v-72h333v72l-64,0v608c0,192 66.5,242 175,242c114.7,0 185,-56.4 185,-242v-608h-64v-72h505.6l199.8,671.1l268.6,-671.1h1020v275.2h-57.6c-20.2,-123.8 -35.6,-203.2 -149.4,-203.2l-171,0v377h138c67.3,0 62.9,-30.3 78.3,-114h44.1v300h-44.1c-15.4,-83.7 -11,-114 -78.3,-114h-138v407h190c126.5,0 152.2,-104 172.4,-248h57.6v320h-1054v-72h64v-856l-14.4,0l-371.4,928h-86.4l-225.8,-758.2v686.2l64,0v72h-200v-72h64v-856l-140,0v609c-0.5,197.9 -140.4,333 -318.5,333c-104.5,0 -209,-58.4 -268.5,-154.6v140.6h-689v-72h64v-856l-64,0v-72zM2551,72l-160,0v856h160z"/></symbol><symbol id="i" viewBox="0 0 770 1000"><path fill="currentColor" fill-rule="evenodd" d="M430,0v62l-90,0v876h140c159.5,0 223,-152.5 240.4,-328h49.6v390h-770v-62h90v-876l-90,0v-62z"/></symbol></svg>
+<section class="abre giz"><svg class="lg" role="img" aria-label="Lume"><use href="#g"/></svg></section>
+<section class="trio"><div class="giz"><svg class="lg" role="img" aria-label="Lume"><use href="#g"/></svg><p>Vinho no off-white</p></div><div class="cobalto"><svg class="lg" role="img" aria-label="Lume"><use href="#g"/></svg><p>Off-white no azul-cobalto</p></div><div class="rosa"><svg class="lg" role="img" aria-label="Lume"><use href="#g"/></svg><p>Vinho no rosa</p></div></section>
+<section class="bloco">
+  <h2>Com 24 px de altura</h2>
+  <p>A versão pequena tem traços finos quatro vezes mais grossos e letras mais afastadas. Embaixo dela, a logo grande só reduzida, para comparar.</p>
+  <div class="par"><div class="giz"><svg class="lp" role="img" aria-label="Lume"><use href="#p"/></svg><small>Versão pequena</small><svg class="lp" style="aspect-ratio:2781 / 1014" aria-hidden="true"><use href="#g"/></svg><small>Logo grande reduzida</small></div><div class="cobalto"><svg class="lp" role="img" aria-label="Lume"><use href="#p"/></svg><small>Versão pequena</small><svg class="lp" style="aspect-ratio:2781 / 1014" aria-hidden="true"><use href="#g"/></svg><small>Logo grande reduzida</small></div><div class="rosa"><svg class="lp" role="img" aria-label="Lume"><use href="#p"/></svg><small>Versão pequena</small><svg class="lp" style="aspect-ratio:2781 / 1014" aria-hidden="true"><use href="#g"/></svg><small>Logo grande reduzida</small></div></div>
+  <div class="lupa"><div class="giz"><svg style="aspect-ratio:3176 / 1014" aria-hidden="true"><use href="#p"/></svg><p>Versão pequena, ampliada</p></div><div class="giz"><svg style="width:87.6%;aspect-ratio:2781 / 1014" aria-hidden="true"><use href="#g"/></svg><p>Logo grande</p></div></div>
+</section>
+<section class="bloco" style="padding-top:0">
+  <h2>Ícone</h2>
+  <p>Em 128, 64, 32 e 16 px.</p>
+  <div class="par icones"><div class="giz"><svg class="li" style="height:128px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg><svg class="li" style="height:64px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg><svg class="li" style="height:32px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg><svg class="li" style="height:16px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg></div><div class="cobalto"><svg class="li" style="height:128px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg><svg class="li" style="height:64px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg><svg class="li" style="height:32px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg><svg class="li" style="height:16px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg></div><div class="rosa"><svg class="li" style="height:128px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg><svg class="li" style="height:64px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg><svg class="li" style="height:32px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg><svg class="li" style="height:16px" role="img" aria-label="Lume, ícone"><use href="#i"/></svg></div></div>
+</section>
+<section class="bloco" style="padding-top:0">
+  <h2>No topo do hero</h2>
+  <p>É uma cópia do hero, e as miniaturas funcionam. O site continua com a logo atual.</p>
+  <div class="telas"><div class="tela pc"><iframe src="hero-com-logo.html" title="Hero no computador" scrolling="no"></iframe></div><div class="tela cel"><iframe src="hero-com-logo.html" title="Hero no celular" scrolling="no"></iframe></div></div>
+</section>
+<section class="brincar rosa">
+  <div><h2>Faça a sua capa</h2><p>Cada clique monta uma capa da Lume com outra peça e outras chamadas.</p><button type="button" id="montar">Montar outra capa</button><p id="aviso" aria-live="polite" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></p></div>
+  <div class="mesa" id="mesa"></div>
+</section>
+<script>
+// Cada peça: foto, cor do texto, lado livre da foto e chamadas em pares (título e complemento)
+const CAPAS = [
+  { id:"blazer-branco", corpo:"12cqw", nome:["Blazer","leve"], tinta:"--giz", lado:"esq", y:"36%", falas:[["Branco que ilumina","do café da manhã ao jantar"],["Manga para mostrar","franzida, com laço no punho"],["Aberto ou fechado","fica bonito dos dois jeitos"],["Um só, muitos looks","com jeans ou alfaiataria"]] },
+  { id:"casaco-rosado", nome:["Casaco","reto"], tinta:"--rosa", lado:"esq", y:"36%", falas:[["Rosa também é neutro","combina com quase tudo"],["O forro rouba a cena","coral, a cada passo"],["Frio com charme","bolsos grandes e gola alta"],["Entre e fique","ninguém vai querer tirar"]] },
+  { id:"calca-branca", nome:["Calça","ampla"], tinta:"--marfim", lado:"esq", y:"36%", falas:[["Ande como quem chega","perna ampla, passo leve"],["Cintura lá em cima","pernas que não acabam"],["Conforto com pose","para o dia inteiro"],["Salto ou tênis?","os dois"]] },
+  { id:"casaco-cinza", ed:"var(--giz)", nome:["Casaco","longo"], tinta:"--verde", lado:"esq", y:"36%", falas:[["Cinza nada básico","vai com o armário inteiro"],["Longo e marcante","todo mundo olha"],["Cabe um tricô","e ainda sobra espaço"],["Abotoe duas vezes","ou jogue nos ombros"]] },
+  { id:"blazer-off-white", nome:["Blazer","acinturado"], tinta:"--cobalto", lado:"esq", y:"36%", falas:[["Cintura no lugar","um botão resolve"],["Sorria, é off-white","clareia qualquer look"],["Reunião às nove","festa às nove da noite"],["Alfaiataria leve","sem cara de escritório"]] },
+  { id:"sobretudo-camel", nome:["Sobretudo","clássico"], tinta:"--vinho", lado:"esq", y:"36%", falas:[["Camel para sempre","não sai do armário"],["Uma camada só","e o frio está resolvido"],["Vista e saia","ele faz o look sozinho"],["Mãos nos bolsos","pose pronta"]] },
+  { id:"casaco-camel", nome:["Casaco","de lapela"], tinta:"--rosa", lado:"esq", y:"36%", falas:[["Nos ombros, sim","o jeito mais bonito de usar"],["Lapela de respeito","elegância sem esforço"],["Do verde ao preto","combina com tudo"],["Fique mais um pouco","a noite pede casaco"]] }
+];
+const mesa = document.getElementById("mesa");
+const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+const sortear = (lista) => lista.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+let fila = CAPAS.slice(), atual = null, ultima = null, ocupado = false;
+
+async function montar() {
+  if (ocupado) return;
+  ocupado = true;
+  // passa por todas as peças antes de repetir
+  if (!fila.length) { fila = sortear(CAPAS); if (fila[0] === ultima) fila.push(fila.shift()); }
+  const c = ultima = fila.shift();
+  const capa = el("article", "capa");
+  capa.style.setProperty("--tinta", "var(" + c.tinta + ")");
+  capa.style.setProperty("--y", c.y);
+  if (c.corpo) capa.style.setProperty("--corpo", c.corpo);
+  if (c.ed) capa.style.setProperty("--ed", c.ed);
+  const foto = el("img"), modelo = el("img");
+  foto.src = "../imagens/capas/" + c.id + ".webp"; foto.alt = "Capa da Lume com " + c.nome.join(" ").toLowerCase();
+  modelo.src = "../imagens/capas/" + c.id + "-modelo.webp"; modelo.alt = "";
+  const falas = el("ul", c.lado);
+  sortear(c.falas).slice(0, 2).forEach(([a, b]) => { const li = el("li"); li.append(el("strong", "", a), " ", el("span", "", b)); falas.append(li); });
+  const nome = el("p", "nome"); c.nome.forEach((n) => nome.append(el("span", "", n), " "));
+  capa.append(foto);
+  capa.insertAdjacentHTML("beforeend", '<svg class="lg" aria-hidden="true"><use href="#g"/></svg>');
+  capa.append(modelo, falas, nome, el("p", "ed", "Edição 01"));
+  await Promise.all([foto.decode(), modelo.decode()]).catch(() => {});
+  mesa.prepend(capa);
+  document.getElementById("aviso").textContent = "Capa: " + c.nome.join(" ");
+  const sai = atual; atual = capa;
+  if (sai && !calmo.matches) await sai.animate([{ transform: "rotateY(0deg)" }, { transform: "rotateY(-96deg)" }], { duration: 600, easing: "cubic-bezier(.6,.05,.25,1)" }).finished.catch(() => {});
+  if (sai) sai.remove();
+  ocupado = false;
+}
+document.getElementById("montar").addEventListener("click", montar);
+montar();
+const ajustar = () => document.querySelectorAll(".tela").forEach((t) => { const f = t.firstChild; f.style.transform = "scale(" + t.clientWidth / f.offsetWidth + ")"; });
+addEventListener("resize", ajustar); ajustar();
+</script>
+</body>
+</html>

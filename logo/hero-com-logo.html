@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lume | Roupas femininas</title>
+  <meta name="description" content="Blazers, casacos, vestidos e calças em cores que combinam entre si. Escolha a peça e peça pelo WhatsApp.">
+  <meta name="theme-color" content="#0b3f94">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@200..700&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .marca svg { width: auto; height: 28px; aspect-ratio: 3176 / 1014; }
+    @media (min-width: 820px) { .marca svg { width: auto; height: 40px; } }
+    html { overflow: hidden; scrollbar-gutter: auto; }
+    main > :not(.hero), .rodape { display: none; }
+    .topo a { pointer-events: none; }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#roupas">Pular para as roupas</a>
+
+  <!-- Logo provisória: para trocar, edite este desenho (e o arquivo logo.svg) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 3176 1014"><path fill="currentColor" fill-rule="evenodd" d="M333,0v72l-64,0v856h180c132,0 162.2,-115 182.4,-268h7.6v-588l-64,0v-72h333v72l-64,0v608c0,192 66.5,242 175,242c114.7,0 185,-56.4 185,-242v-608h-64v-72h505.6l199.8,671.1l268.6,-671.1h1020v275.2h-57.6c-20.2,-123.8 -35.6,-203.2 -149.4,-203.2l-171,0v377h138c67.3,0 62.9,-30.3 78.3,-114h44.1v300h-44.1c-15.4,-83.7 -11,-114 -78.3,-114h-138v407h190c126.5,0 152.2,-104 172.4,-248h57.6v320h-1054v-72h64v-856l-14.4,0l-371.4,928h-86.4l-225.8,-758.2v686.2l64,0v72h-200v-72h64v-856l-140,0v609c-0.5,197.9 -140.4,333 -318.5,333c-104.5,0 -209,-58.4 -268.5,-154.6v140.6h-689v-72h64v-856l-64,0v-72zM2551,72l-160,0v856h160z"/></symbol>
+  </svg>
+
+  <!-- Abertura: só na primeira visita -->
+  <div class="abertura" aria-hidden="true"><svg><use href="#logo"/></svg></div>
+
+  <main>
+    <section class="hero" id="inicio" data-capa="0" aria-label="Destaques da edição">
+      <h1 class="so-leitor">Lume, roupas femininas</h1>
+      <header class="topo">
+        <a class="marca" href="#inicio" aria-label="Lume, voltar ao início">
+          <svg aria-hidden="true"><use href="#logo"/></svg>
+        </a>
+        <p class="edicao">Edição 01</p>
+        <nav aria-label="Principal">
+          <a href="#roupas">Roupas</a>
+          <a href="#sobre">Sobre nós</a>
+        </nav>
+      </header>
+
+      <div class="capas" id="capas">
+          <article class="capa capa-blazer atual" data-nome="Blazer leve">
+            <div class="palco"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/blazer-branco-celular-640.webp 640w, imagens/hero/blazer-branco-celular-900.webp 900w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/blazer-branco-2000.webp" alt="Modelo com blazer branco de mangas franzidas sobre fundo azul" fetchpriority="high" decoding="sync">
+            </picture></div>
+            <h2><span>Blazer</span> <span>leve</span></h2>
+            <div class="palco palco-modelo" aria-hidden="true"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/blazer-branco-celular-640-modelo.webp 640w, imagens/hero/blazer-branco-celular-900-modelo.webp 900w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/blazer-branco-2000-modelo.webp" alt="" fetchpriority="high" decoding="sync">
+            </picture></div>
+            <ul class="chamadas">
+              <li><strong>Tecido leve</strong> <span>não pesa nos dias quentes</span></li>
+              <li><strong>Manga franzida</strong> <span>com laço no punho</span></li>
+              <li><strong>Caimento solto</strong> <span>vai aberto ou fechado</span></li>
+            </ul>
+            <button class="comprar" type="button" data-abrir="blazer-branco"><span>Ver o blazer</span> <span>R$ 429,00</span></button>
+          </article>
+          <article class="capa capa-casaco" data-nome="Casaco reto">
+            <div class="palco"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/casaco-rosado-celular-640.webp 640w, imagens/hero/casaco-rosado-celular-900.webp 900w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/casaco-rosado-2000.webp" alt="Modelo com casaco rosado longo e forro coral sobre fundo vinho" fetchpriority="low" decoding="sync">
+            </picture></div>
+            <h2><span>Casaco</span> <span>reto</span></h2>
+            <div class="palco palco-modelo" aria-hidden="true"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/casaco-rosado-celular-640-modelo.webp 640w, imagens/hero/casaco-rosado-celular-900-modelo.webp 900w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/casaco-rosado-2000-modelo.webp" alt="" fetchpriority="low" decoding="sync">
+            </picture></div>
+            <ul class="chamadas">
+              <li><strong>Tecido encorpado</strong> <span>para os dias frios</span></li>
+              <li><strong>Forro coral</strong> <span>aparece no movimento</span></li>
+              <li><strong>Caimento reto</strong> <span>passa do joelho</span></li>
+            </ul>
+            <button class="comprar" type="button" data-abrir="casaco-rosado"><span>Ver o casaco</span> <span>R$ 599,00</span></button>
+          </article>
+          <article class="capa capa-calca" data-nome="Calça ampla">
+            <div class="palco"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/calca-branca-celular-640.webp 640w, imagens/hero/calca-branca-celular-900.webp 900w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/calca-branca-2000.webp" alt="Modelo caminhando com calça ampla clara sobre fundo verde" fetchpriority="low" decoding="sync">
+            </picture></div>
+            <h2><span>Calça</span> <span>ampla</span></h2>
+            <div class="palco palco-modelo" aria-hidden="true"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/calca-branca-celular-640-modelo.webp 640w, imagens/hero/calca-branca-celular-900-modelo.webp 900w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/calca-branca-2000-modelo.webp" alt="" fetchpriority="low" decoding="sync">
+            </picture></div>
+            <ul class="chamadas">
+              <li><strong>Tecido fluido</strong> <span>acompanha o passo</span></li>
+              <li><strong>Cintura alta</strong> <span>alonga as pernas</span></li>
+              <li><strong>Perna ampla</strong> <span>do quadril à barra</span></li>
+            </ul>
+            <button class="comprar" type="button" data-abrir="calca-branca"><span>Ver a calça</span> <span>R$ 289,00</span></button>
+          </article>
+      </div>
+
+      <div class="miniaturas" id="miniaturas" role="group" aria-label="Trocar de peça">
+        <button type="button" aria-pressed="true" aria-label="Blazer leve"><img src="imagens/hero/blazer-branco-mini.webp" width="152" height="194" alt=""></button>
+        <button type="button" aria-pressed="false" aria-label="Casaco reto"><img src="imagens/hero/casaco-rosado-mini.webp" width="152" height="194" alt=""></button>
+        <button type="button" aria-pressed="false" aria-label="Calça ampla"><img src="imagens/hero/calca-branca-mini.webp" width="152" height="194" alt=""></button>
+      </div>
+      <p class="so-leitor" id="capa-aviso" aria-live="polite"></p>
+    </section>
+
+    <section class="catalogo" id="roupas">
+      <h2 class="so-leitor">Roupas</h2>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de roupa"></div>
+      <p class="so-leitor" id="resultado" aria-live="polite"></p>
+      <ul class="grade" id="grade"></ul>
+    </section>
+
+    <!-- Página dupla -->
+    <section class="dupla">
+      <img src="imagens/pagina-dupla.webp" width="756" height="1008" loading="lazy"
+           alt="Modelo caminhando com calça ampla clara e camisa escura sobre fundo verde">
+      <div class="dupla-texto">
+        <p class="dupla-frase">Roupa boa é a que você veste muitas vezes.</p>
+        <button class="comprar" type="button" data-abrir="calca-branca"><span>Ver a calça ampla</span> <span>R$ 289,00</span></button>
+      </div>
+    </section>
+
+    <!-- Carta da editora -->
+    <section class="carta" id="sobre">
+      <h2>Sobre nós</h2>
+      <div class="carta-texto">
+        <p>Olá,</p>
+        <p>Fazemos poucas peças, em cores que combinam entre si. A ideia é você abrir o armário, pegar o que estiver na frente e sair bem vestida.</p>
+        <p>Esta é a nossa primeira edição. Escolha o que gostar e fale com a gente pelo WhatsApp: a compra é por conversa.</p>
+        <svg class="assinatura" role="img" aria-label="Lume"><use href="#logo"/></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© 2026 Lume</p>
+    <a href="#inicio">Voltar à capa</a>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-nome">
+    <div class="modal-corpo">
+      <button class="fechar" type="button" id="fechar" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.500"/></svg>
+      </button>
+      <div class="modal-foto" id="modal-foto"></div>
+      <form class="modal-info" id="pedido" novalidate>
+        <h2 id="modal-nome"></h2>
+        <p class="modal-preco" id="modal-preco"></p>
+        <fieldset id="campo-tamanho">
+          <legend>Tamanho <span id="tamanho-escolhido"></span></legend>
+          <button class="ver-medidas" type="button" id="ver-medidas" aria-expanded="false" aria-controls="medidas">Ver medidas</button>
+          <div class="opcoes" id="tamanhos"></div>
+          <div class="medidas" id="medidas" hidden>
+            <table>
+              <caption>Medidas do corpo, em centímetros</caption>
+              <thead id="medidas-topo"></thead>
+              <tbody id="medidas-linhas"></tbody>
+            </table>
+            <p>Meça com a fita justa, sem apertar. Entre dois tamanhos, escolha o maior.</p>
+          </div>
+        </fieldset>
+
+        <fieldset id="campo-cor">
+          <legend>Cor <span id="cor-escolhida"></span></legend>
+          <div class="opcoes" id="cores"></div>
+        </fieldset>
+
+        <p class="modal-descricao" id="modal-descricao"></p>
+        <p class="compra" id="compra"></p>
+
+        <div class="pedir">
+          <p id="aviso" aria-live="polite"></p>
+          <button class="botao" type="submit" id="pedir" aria-disabled="true" aria-describedby="aviso">Pedir agora</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

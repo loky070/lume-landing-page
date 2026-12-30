@@ -48,43 +48,44 @@ const CORES = {
 };
 
 // Para trocar ou incluir uma peça, edite esta lista.
-// - id: também é o nome da foto original em /imagens (id + ".jpg")
+// - id: também é o nome da foto em /imagens/roupas, em 3 larguras (id + "-480.webp", "-800.webp" e "-1200.webp")
 // - a primeira cor é a da foto original
-// - as outras cores são a mesma foto recolorida: id + "--" + cor + ".jpg"
-//   (exemplo: blazer-branco--preto.jpg). Só liste cores que têm foto.
+// - as outras cores são a mesma foto recolorida: id + "--" + cor
+//   (exemplo: blazer-branco--preto-800.webp). Só liste cores que têm foto.
+// - a primeira peça da lista é o destaque do catálogo
 // - foco e zoom ajustam o corte da foto (opcionais)
 // - fonte: página original da foto no Unsplash
 const PECAS = [
-  { id: "blazer-branco", nome: "Blazer leve", tipo: "Blazers", preco: 429, tamanhos: LETRAS, cores: ["Branco", "Preto", "Camel"],
-    descricao: "Blazer leve, de caimento solto, com manga franzida no punho e bolsos embutidos. Vai bem com alfaiataria ou jeans.",
-    alt: "Modelo com blazer branco sobre blusa preta", foco: "60% 30%", fonte: "https://unsplash.com/photos/XG7kxV95Oqs" },
-  { id: "sobretudo-camel", nome: "Sobretudo clássico", tipo: "Casacos", preco: 689, tamanhos: LETRAS, cores: ["Camel", "Preto", "Cinza"],
-    descricao: "Sobretudo reto na altura do joelho, com lapela e botões frontais. Uma camada só já resolve o frio.",
-    alt: "Modelo com sobretudo camel sobre vestido oliva, encostada em parede branca", foco: "56% 68%", zoom: 1.35, fonte: "https://unsplash.com/photos/DsKcWDk6NEU" },
-  { id: "vestido-branco", nome: "Vestido com cinto", tipo: "Vestidos", preco: 319, tamanhos: LETRAS, cores: ["Off-white", "Preto", "Azul"],
-    descricao: "Vestido curto de manga curta, com cinto de amarrar que marca a cintura e barra dupla.",
-    alt: "Vestido branco curto com cinto de corda", foco: "50% 35%", fonte: "https://unsplash.com/photos/qSA-x_pTHqQ" },
-  { id: "calca-branca", nome: "Calça ampla", tipo: "Calças", preco: 289, tamanhos: NUMEROS, cores: ["Branco", "Preto", "Marinho"],
-    descricao: "Calça de cintura alta e perna ampla, com comprimento até o tornozelo.",
-    alt: "Modelo com calça branca ampla e camisa escura", foco: "50% 60%", fonte: "https://unsplash.com/photos/0nbgOr6XyFY" },
-  { id: "blazer-preto", nome: "Blazer alongado", tipo: "Blazers", preco: 459, tamanhos: LETRAS, cores: ["Preto", "Marinho"],
-    descricao: "Blazer de ombro marcado e modelagem alongada. Funciona fechado, como peça única, ou aberto sobre uma camiseta.",
-    alt: "Modelo sentada com blazer preto", foco: "50% 40%", fonte: "https://unsplash.com/photos/cgt4WTkCycM" },
-  { id: "casaco-cinza", nome: "Casaco longo", tipo: "Casacos", preco: 649, tamanhos: LETRAS, cores: ["Cinza", "Preto", "Camel"],
-    descricao: "Casaco longo com abotoamento duplo e cinto. Largo o bastante para usar com tricô por baixo.",
-    alt: "Modelo com casaco cinza longo sobre os ombros", foco: "56% 60%", fonte: "https://unsplash.com/photos/DHKfrGIvb_w" },
   { id: "vestido-coral", nome: "Vestido chemise", tipo: "Vestidos", preco: 339, tamanhos: LETRAS, cores: ["Coral", "Off-white", "Oliva"],
     descricao: "Chemise de manga curta com botões, bolsos na frente e faixa para amarrar na cintura.",
     alt: "Vestido chemise coral com faixa na cintura", foco: "50% 35%", fonte: "https://unsplash.com/photos/6_LidIGnJqU" },
+  { id: "casaco-cinza", nome: "Casaco longo", tipo: "Casacos", preco: 649, tamanhos: LETRAS, cores: ["Cinza", "Preto", "Camel"],
+    descricao: "Casaco longo com abotoamento duplo e cinto. Largo o bastante para usar com tricô por baixo.",
+    alt: "Modelo com casaco cinza longo sobre os ombros", foco: "56% 60%", fonte: "https://unsplash.com/photos/DHKfrGIvb_w" },
   { id: "blazer-off-white", nome: "Blazer acinturado", tipo: "Blazers", preco: 439, tamanhos: LETRAS, cores: ["Off-white", "Cinza", "Camel"],
     descricao: "Blazer acinturado de um botão, com bolsos de aba. Fica bem com calça de alfaiataria.",
     alt: "Modelo com blazer off-white sobre blusa azul", foco: "50% 40%", fonte: "https://unsplash.com/photos/RhwM8yiGzeo" },
+  { id: "calca-branca", nome: "Calça ampla", tipo: "Calças", preco: 289, tamanhos: NUMEROS, cores: ["Branco", "Preto", "Marinho"],
+    descricao: "Calça de cintura alta e perna ampla, com comprimento até o tornozelo.",
+    alt: "Modelo com calça branca ampla e camisa escura", foco: "50% 60%", fonte: "https://unsplash.com/photos/0nbgOr6XyFY" },
+  { id: "vestido-branco", nome: "Vestido com cinto", tipo: "Vestidos", preco: 319, tamanhos: LETRAS, cores: ["Off-white", "Preto", "Azul"],
+    descricao: "Vestido curto de manga curta, com cinto de amarrar que marca a cintura e barra dupla.",
+    alt: "Vestido branco curto com cinto de corda", foco: "50% 35%", fonte: "https://unsplash.com/photos/qSA-x_pTHqQ" },
+  { id: "sobretudo-camel", nome: "Sobretudo clássico", tipo: "Casacos", preco: 689, tamanhos: LETRAS, cores: ["Camel", "Preto", "Cinza"],
+    descricao: "Sobretudo reto na altura do joelho, com lapela e botões frontais. Uma camada só já resolve o frio.",
+    alt: "Modelo com sobretudo camel sobre vestido oliva, encostada em parede branca", foco: "56% 68%", zoom: 1.35, fonte: "https://unsplash.com/photos/DsKcWDk6NEU" },
+  { id: "blazer-preto", nome: "Blazer alongado", tipo: "Blazers", preco: 459, tamanhos: LETRAS, cores: ["Preto", "Marinho"],
+    descricao: "Blazer de ombro marcado e modelagem alongada. Funciona fechado, como peça única, ou aberto sobre uma camiseta.",
+    alt: "Modelo sentada com blazer preto", foco: "50% 40%", fonte: "https://unsplash.com/photos/cgt4WTkCycM" },
   { id: "calca-pantalona", nome: "Calça pantalona", tipo: "Calças", preco: 299, tamanhos: NUMEROS, cores: ["Branco", "Camel", "Preto"],
     descricao: "Pantalona de cintura alta e tecido fluido, com barra longa para usar com salto ou tênis.",
     alt: "Modelo com calça pantalona branca em frente a um prédio de vidro", foco: "56% 78%", zoom: 1.3, fonte: "https://unsplash.com/photos/qX4pr5NoswM" },
   { id: "casaco-rosado", nome: "Casaco reto", tipo: "Casacos", preco: 599, tamanhos: LETRAS, cores: ["Rosado", "Camel", "Cinza"],
     descricao: "Casaco reto abaixo do joelho, com bolsos grandes. Fica bem com tricô e botas.",
     alt: "Modelo com casaco rosado longo diante de montanhas", foco: "46% 62%", zoom: 1.5, fonte: "https://unsplash.com/photos/wrNvb91xj4Q" },
+  { id: "blazer-branco", nome: "Blazer leve", tipo: "Blazers", preco: 429, tamanhos: LETRAS, cores: ["Branco", "Preto", "Camel"],
+    descricao: "Blazer leve, de caimento solto, com manga franzida no punho e bolsos embutidos. Vai bem com alfaiataria ou jeans.",
+    alt: "Modelo com blazer branco sobre blusa preta", foco: "60% 30%", fonte: "https://unsplash.com/photos/XG7kxV95Oqs" },
   { id: "vestido-azul", nome: "Vestido ombro a ombro", tipo: "Vestidos", preco: 279, tamanhos: LETRAS, cores: ["Azul", "Off-white"],
     descricao: "Vestido curto com babado no decote ombro a ombro e corte reto.",
     alt: "Vestido azul ombro a ombro visto de costas", foco: "50% 25%", fonte: "https://unsplash.com/photos/3IAdFazpbHM" },
@@ -94,6 +95,7 @@ const PECAS = [
 ];
 
 const $ = (id) => document.getElementById(id);
+const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
 const dinheiro = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
 function criar(tag, props = {}, ...filhos) {
@@ -104,7 +106,18 @@ function criar(tag, props = {}, ...filhos) {
 
 function arquivoDaCor(peca, cor) {
   const original = cor === peca.cores[0];
-  return `imagens/${peca.id}${original ? "" : "--" + cor.toLowerCase()}.jpg`;
+  return `imagens/roupas/${peca.id}${original ? "" : "--" + cor.toLowerCase()}`;
+}
+
+// O navegador escolhe o tamanho da foto pela largura em que ela aparece.
+function criarFoto(peca, cor, sizes) {
+  const arquivo = arquivoDaCor(peca, cor);
+  const img = criar("img", { decoding: "async", width: 1200, height: 1800,
+    alt: cor === peca.cores[0] ? peca.alt : `${peca.nome} na cor ${cor.toLowerCase()}` });
+  img.sizes = sizes;
+  img.srcset = [480, 800, 1200].map((l) => `${arquivo}-${l}.webp ${l}w`).join(", ");
+  ajustarCorte(img, peca);
+  return img;
 }
 
 function ajustarCorte(img, peca) {
@@ -115,20 +128,23 @@ function ajustarCorte(img, peca) {
 /* ---------- Catálogo e filtro ---------- */
 
 const itens = PECAS.map((peca) => {
-  const img = criar("img", { src: `imagens/${peca.id}.jpg`, alt: peca.alt, loading: "lazy", width: 1200, height: 1800 });
-  ajustarCorte(img, peca);
+  const zoom = peca.zoom || 1;
+  const img = criarFoto(peca, peca.cores[0], "");
+  img.loading = "lazy";
 
   const botao = criar("button", { type: "button", className: "peca" },
     criar("span", { className: "peca-foto" }, img),
-    criar("span", { className: "peca-nome", textContent: peca.nome }),
-    criar("span", { className: "peca-preco", textContent: dinheiro.format(peca.preco) })
+    criar("span", { className: "peca-legenda" },
+      criar("span", { className: "peca-nome", textContent: peca.nome }), " ",
+      criar("span", { className: "peca-preco", textContent: dinheiro.format(peca.preco) }), " ",
+      criar("span", { className: "peca-texto", textContent: peca.descricao }))
   );
   botao.setAttribute("aria-haspopup", "dialog");
-  botao.addEventListener("click", () => abrirModal(peca));
+  botao.addEventListener("click", () => abrirModal(peca, img));
 
   const li = criar("li", {}, botao);
   $("grade").append(li);
-  return { peca, li };
+  return { peca, li, img, zoom };
 });
 
 const botoesFiltro = ["Todas", ...TIPOS].map((tipo) => {
@@ -139,25 +155,218 @@ const botoesFiltro = ["Todas", ...TIPOS].map((tipo) => {
   return botao;
 });
 
+// Define o tamanho de cada foto na página, para as fileiras fecharem alinhadas.
+// Também informa a largura de cada foto, para baixar o arquivo do tamanho certo.
+function diagramar(visiveis) {
+  const n = visiveis.length;
+  visiveis.forEach((li, i) => {
+    li.className = "";
+    if (n === PECAS.length) {
+      if (i === 0) li.classList.add("destaque", "capitular");
+      else if (i >= 5 && i <= 7) li.classList.add("media");
+      if (i === 5) li.classList.add("capitular");
+    } else {
+      if (n === 3) li.classList.add("media");
+      if (n === 2) li.classList.add("metade");
+      if (n % 2 && i === 0) li.classList.add("capitular");
+    }
+    const { img, zoom } = itens.find((item) => item.li === li);
+    const tem = (classe) => li.classList.contains(classe);
+    const largo = tem("destaque") || tem("metade") ? 48 : tem("media") ? 32 : 24;
+    const estreito = tem("capitular") ? 94 : 47;
+    img.sizes = `(min-width: 760px) ${Math.round(largo * zoom)}vw, ${Math.round(estreito * zoom)}vw`;
+  });
+}
+
 function filtrar(tipo) {
-  let total = 0;
+  const visiveis = [];
   itens.forEach(({ peca, li }) => {
     li.hidden = tipo !== "Todas" && peca.tipo !== tipo;
-    if (!li.hidden) total++;
+    if (!li.hidden) visiveis.push(li);
   });
+  const total = visiveis.length;
+  diagramar(visiveis);
   botoesFiltro.forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === tipo)));
   $("resultado").textContent = `${total} peças em ${tipo}`;
 
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (!semMovimento.matches) {
     $("grade").animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 280, easing: "ease-out" });
   }
 }
+
+diagramar(itens.map(({ li }) => li));
+
+/* ---------- Capas do hero ---------- */
+
+const hero = $("inicio");
+const capas = [...document.querySelectorAll(".capa")];
+const miniaturas = [...$("miniaturas").children];
+let capaAtual = 0;
+let virada = null;
+
+const VIRADA = 900; // milissegundos
+const QUADROS = 40;
+
+// Começo suave e chegada macia, sem passar do ponto.
+function ritmo(t) {
+  const s = t * t * (3 - 2 * t);
+  return s + (1 - Math.pow(1 - t, 2) - s) * t * 0.4;
+}
+
+// Inclinação do papel, de 0 (deitado) a 180 graus (virado), num ponto da folha.
+// lugar: 0 na lombada, 1 na borda solta. A borda começa antes e a lombada acompanha.
+function inclinacao(lugar, p) {
+  const t = Math.min(1, Math.max(0, (p * 0.7 - 0.42 * (1 - lugar)) / 0.58));
+  return 180 * t * t * (3 - 2 * t);
+}
+
+// Monta uma cópia da capa em faixas e devolve a folha, a sombra e as animações.
+// area: onde a folha vira (o perspective dela no CSS precisa ser 2,6 vezes a largura).
+function criarFolha(capa, voltando, area = $("capas")) {
+  const largura = area.clientWidth;
+  const altura = area.clientHeight;
+  const total = largura < 700 ? 8 : 12;
+  const folha = criar("div", { className: "folha", inert: true });
+  const sombra = criar("div", { className: "folha-sombra" });
+  folha.setAttribute("aria-hidden", "true");
+  sombra.setAttribute("aria-hidden", "true");
+
+  const modelo = capa.cloneNode(true);
+  modelo.classList.remove("atual", "embaixo", "na-folha");
+  modelo.style.width = `${largura}px`;
+  modelo.style.height = `${altura}px`;
+  // usa as fotos que já estão na tela, sem escolher nem baixar de novo
+  const fotos = [...capa.querySelectorAll("img")].map((img) => img.currentSrc);
+  modelo.querySelectorAll("picture").forEach((p, i) => p.replaceWith(criar("img", { src: fotos[i], alt: "", decoding: "sync" })));
+
+  const bordas = Array.from({ length: total + 1 }, (_, i) => Math.round((i * largura) / total));
+  const faixas = [];
+  let presa = folha;
+  for (let i = 0; i < total; i++) {
+    const w = bordas[i + 1] - bordas[i];
+    const sobra = i < total - 1 ? 1 : 0; // 1px por baixo da próxima, para não aparecer emenda
+    const faixa = criar("div", { className: `faixa ${[...capa.classList].find((c) => c.startsWith("capa-")) || ""}` });
+    faixa.style.left = `${i ? bordas[i] - bordas[i - 1] : 0}px`;
+    faixa.style.width = `${w}px`;
+    const pedaco = modelo.cloneNode(true);
+    pedaco.style.left = `${-bordas[i]}px`;
+    const luzes = [criar("div", { className: "faixa-luz" }), criar("div", { className: "faixa-luz" })];
+    const frente = criar("div", { className: "faixa-frente" }, pedaco, luzes[0]);
+    const verso = criar("div", { className: "faixa-verso" }, luzes[1]);
+    frente.style.width = verso.style.width = `${w + sobra}px`;
+    luzes.forEach((luz) => { luz.style.width = `${w}px`; });
+    faixa.append(frente, verso);
+    presa.append(faixa);
+    presa = faixa;
+    faixas.push({ faixa, luzes, w, giro: [], luzFrente: [], luzVerso: [] });
+  }
+
+  // Calcula a curva quadro a quadro.
+  const distancia = largura * 2.6; // igual ao perspective do CSS
+  const naSombra = [];
+  for (let q = 0; q <= QUADROS; q++) {
+    const t = q / QUADROS;
+    const p = voltando ? 1 - ritmo(t) : ritmo(t);
+    let antes = 0;
+    let x = 0;
+    let z = 0;
+    let direita = 0;
+    faixas.forEach((f, i) => {
+      const angulo = inclinacao((i + 0.5) / total, p);
+      f.giro.push({ transform: `rotateY(${antes - angulo}deg)` });
+      antes = angulo;
+
+      // a luz varia dentro da faixa, da inclinação de uma borda até a da outra
+      const de = inclinacao(i / total, p);
+      const ate = Math.max(de + 1.5, inclinacao((i + 1) / total, p));
+      const escala = 180 / (ate - de);
+      const desvio = (-de * f.w) / (ate - de);
+      f.luzFrente.push({ transform: `translateX(${desvio}px) scaleX(${escala})` });
+      f.luzVerso.push({ transform: `translateX(${f.w - desvio}px) scaleX(${-escala})` });
+
+      const rad = (angulo * Math.PI) / 180;
+      x += Math.cos(rad) * f.w;
+      z += Math.sin(rad) * f.w;
+      direita = Math.max(direita, largura / 2 + ((x - largura / 2) * distancia) / (distancia - z));
+    });
+    // a sombra acompanha a dobra e some nas duas pontas do movimento
+    naSombra.push({
+      transform: `translateX(${Math.min(direita, largura) - 2}px)`,
+      opacity: Math.min(1, p * 5) * Math.min(1, (1 - p) * 2.2)
+    });
+  }
+
+  const tempo = { duration: VIRADA, fill: "both" };
+  const animar = () => {
+    faixas.forEach((f) => {
+      f.faixa.animate(f.giro, tempo);
+      f.luzes[0].animate(f.luzFrente, tempo);
+      f.luzes[1].animate(f.luzVerso, tempo);
+    });
+    return sombra.animate(naSombra, tempo);
+  };
+  return { folha, sombra, animar };
+}
+
+// Vira a página: para a frente, a capa atual se curva até a lombada e revela a próxima;
+// para trás, a capa anterior volta por cima, no movimento contrário.
+function mostrarCapa(nova) {
+  if (nova === capaAtual) return;
+  virada?.terminar();
+
+  const avancar = nova > capaAtual;
+  const sai = capas[capaAtual];
+  const entra = capas[nova];
+
+  capaAtual = nova;
+  hero.dataset.capa = nova;
+  miniaturas.forEach((m, i) => m.setAttribute("aria-pressed", String(i === nova)));
+  $("capa-aviso").textContent = entra.dataset.nome;
+  sai.classList.remove("atual");
+  entra.classList.add("atual");
+  if (semMovimento.matches) return;
+
+  const naFolha = avancar ? sai : entra;
+  const { folha, sombra, animar } = criarFolha(naFolha, !avancar);
+  naFolha.classList.add("na-folha");
+  sai.classList.add("embaixo");
+  $("capas").append(sombra, folha);
+
+  const terminar = () => {
+    if (virada?.terminar !== terminar) return;
+    virada = null;
+    naFolha.classList.remove("na-folha");
+    sai.classList.remove("embaixo");
+    folha.remove();
+    sombra.remove();
+  };
+  virada = { terminar };
+  animar().onfinish = terminar;
+}
+
+addEventListener("resize", () => virada?.terminar());
+
+miniaturas.forEach((m, i) => m.addEventListener("click", () => mostrarCapa(i)));
+
+// No celular, deslizar o dedo para o lado também vira a capa.
+let toque = null;
+hero.addEventListener("touchstart", (e) => { toque = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+hero.addEventListener("touchend", (e) => {
+  if (!toque) return;
+  const dx = e.changedTouches[0].clientX - toque.clientX;
+  const dy = e.changedTouches[0].clientY - toque.clientY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    mostrarCapa(Math.min(capas.length - 1, Math.max(0, capaAtual + (dx < 0 ? 1 : -1))));
+  }
+}, { passive: true });
 
 /* ---------- Modal e pedido ---------- */
 
 const modal = $("modal");
 const pedido = $("pedido");
+const TAMANHO_MODAL = "(min-width: 820px) 500px, 100vw";
 let pecaAberta;
+let pedidoDeFoto = 0;
 
 function criarOpcao(grupo, valor, cor) {
   const rotulo = criar("span");
@@ -171,26 +380,104 @@ function criarOpcao(grupo, valor, cor) {
     criar("input", { type: "radio", name: grupo, value: valor }), rotulo);
 }
 
-function abrirModal(peca) {
+// miniatura: a foto do catálogo que cresce até virar a foto do modal (opcional)
+function abrirModal(peca, miniatura) {
   $("modal-nome").textContent = peca.nome;
   $("modal-preco").textContent = dinheiro.format(peca.preco);
   $("modal-descricao").textContent = peca.descricao;
   $("compra").textContent = COMPRA;
 
-  const foto = $("modal-foto");
   pecaAberta = peca;
-  foto.src = arquivoDaCor(peca, peca.cores[0]);
-  foto.alt = peca.alt;
-  ajustarCorte(foto, peca);
+  pedidoDeFoto++;
+  const foto = criarFoto(peca, peca.cores[0], TAMANHO_MODAL);
+  // enquanto a foto grande carrega, a do catálogo fica por baixo
+  const base = miniatura?.currentSrc ? criar("img", { src: miniatura.currentSrc, alt: "" }) : null;
+  if (base) {
+    ajustarCorte(base, peca);
+    foto.decode().catch(() => {}).then(() => base.remove());
+  }
+  $("modal-foto").replaceChildren(...(base ? [base, foto] : [foto]));
 
   $("cores").replaceChildren(...peca.cores.map((c) => criarOpcao("cor", c, CORES[c])));
   $("tamanhos").replaceChildren(...peca.tamanhos.map((t) => criarOpcao("tamanho", t)));
 
   montarMedidas(peca);
   atualizarPedido();
+  const origem = miniatura?.parentElement.getBoundingClientRect();
   modal.showModal();
   modal.scrollTop = 0;
   pedido.scrollTop = 0;
+  if (!semMovimento.matches) animarAbertura(peca, miniatura, origem);
+
+  // deixa as outras cores prontas para a troca ser imediata
+  setTimeout(() => {
+    if (pecaAberta === peca && modal.open) peca.cores.slice(1).forEach((c) => criarFoto(peca, c, TAMANHO_MODAL));
+  }, 600);
+}
+
+// Onde a foto inteira fica quando preenche uma caixa (o mesmo cálculo do object-fit: cover).
+function enquadrar(caixa, proporcao, foco, zoom) {
+  const [fx, fy] = foco.split(" ").map((v) => parseFloat(v) / 100);
+  const w = Math.max(caixa.width, caixa.height * proporcao);
+  const h = w / proporcao;
+  const px = caixa.width * fx;
+  const py = caixa.height * fy;
+  return {
+    x: px + ((caixa.width - w) * fx - px) * zoom,
+    y: py + ((caixa.height - h) * fy - py) * zoom,
+    w: w * zoom,
+    h: h * zoom
+  };
+}
+
+function animarAbertura(peca, miniatura, de) {
+  const suave = "cubic-bezier(.3, .7, .1, 1)";
+  const empilhado = matchMedia("(max-width: 819px)").matches;
+  pedido.animate(
+    [{ clipPath: empilhado ? "inset(0 0 100% 0)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }],
+    { duration: 380, delay: miniatura ? 220 : 80, easing: suave, fill: "backwards" });
+  if (!miniatura?.naturalWidth) {
+    $("modal-foto").animate([{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)" }], { duration: 380, easing: suave });
+    return;
+  }
+
+  const para = $("modal-foto").getBoundingClientRect();
+  const proporcao = miniatura.naturalWidth / miniatura.naturalHeight;
+  const foco = peca.foco || "50% 30%";
+  const a = enquadrar(de, proporcao, foco, peca.zoom || 1);
+  const b = enquadrar(para, proporcao, foco, 1);
+
+  const img = criar("img", { src: miniatura.currentSrc, alt: "" });
+  img.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
+  const voo = criar("div", { className: "voo" }, img);
+  voo.style.cssText = `left:${para.left}px;top:${para.top}px;width:${para.width}px;height:${para.height}px`;
+
+  // A moldura muda de proporção e a foto compensa, sem deformar.
+  // Só transform: o celular não precisa recalcular a página a cada quadro.
+  const moldura = [];
+  const dentro = [];
+  const entre = (x, y, t) => x + (y - x) * t;
+  for (let i = 0; i <= 30; i++) {
+    const t = 1 - Math.pow(1 - i / 30, 3.2);
+    const sx = entre(de.width, para.width, t) / para.width;
+    const sy = entre(de.height, para.height, t) / para.height;
+    moldura.push({ transform: `translate(${entre(de.left - para.left, 0, t)}px, ${entre(de.top - para.top, 0, t)}px) scale(${sx}, ${sy})` });
+    dentro.push({ transform: `translate(${entre(a.x, b.x, t) / sx - b.x}px, ${entre(a.y, b.y, t) / sy - b.y}px) scale(${entre(a.w, b.w, t) / sx / b.w}, ${entre(a.h, b.h, t) / sy / b.h})` });
+  }
+
+  // Desfaz tudo mesmo se a pessoa fechar no meio do caminho.
+  const terminar = () => {
+    voo.remove();
+    modal.classList.remove("voando");
+    miniatura.style.visibility = "";
+  };
+  const tempo = { duration: 520, fill: "both" };
+  miniatura.style.visibility = "hidden";
+  modal.classList.add("voando");
+  modal.append(voo);
+  img.animate(dentro, tempo);
+  voo.animate(moldura, tempo).onfinish = terminar;
+  modal.addEventListener("close", terminar, { once: true });
 }
 
 function montarMedidas(peca) {
@@ -216,10 +503,18 @@ function mostrarMedidas(abrir) {
 
 $("ver-medidas").addEventListener("click", () => mostrarMedidas($("medidas").hidden));
 
-function trocarFoto(cor) {
-  const foto = $("modal-foto");
-  foto.src = arquivoDaCor(pecaAberta, cor);
-  foto.alt = cor === pecaAberta.cores[0] ? pecaAberta.alt : `${pecaAberta.nome} na cor ${cor.toLowerCase()}`;
+// A foto da nova cor aparece por cima da atual, só depois de carregada.
+async function trocarFoto(cor) {
+  const vez = ++pedidoDeFoto;
+  const quadro = $("modal-foto");
+  const nova = criarFoto(pecaAberta, cor, TAMANHO_MODAL);
+  await nova.decode().catch(() => {});
+  if (vez !== pedidoDeFoto) return;
+
+  quadro.append(nova);
+  const limpar = () => { while (nova.previousSibling) nova.previousSibling.remove(); };
+  if (semMovimento.matches) return limpar();
+  nova.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }).onfinish = limpar;
 }
 
 function escolhas() {
@@ -274,3 +569,135 @@ modal.addEventListener("click", (evento) => {
 document.querySelectorAll("[data-abrir]").forEach((botao) => {
   botao.addEventListener("click", () => abrirModal(PECAS.find((p) => p.id === botao.dataset.abrir)));
 });
+
+/* ---------- Faça a sua capa ---------- */
+
+// Uma capa por peça. A foto e o recorte da modelo ficam em /imagens/capas
+// (id + ".webp" e id + "-modelo.webp"). Cada chamada tem título e complemento;
+// duas são sorteadas a cada vez.
+const CAPAS = [
+  { id: "casaco-cinza", tintaEdicao: "--giz", tinta: "--verde", falas: [
+    ["Cinza nada básico", "vai com o armário inteiro"],
+    ["Longo e marcante", "todo mundo olha"],
+    ["Cabe um tricô", "e ainda sobra espaço"],
+    ["Abotoe duas vezes", "ou jogue nos ombros"]
+  ] },
+  { id: "calca-branca", fundo: "--verde", tinta: "--marfim", falas: [
+    ["Ande como quem chega", "perna ampla, passo leve"],
+    ["Cintura lá em cima", "pernas que não acabam"],
+    ["Conforto com pose", "para o dia inteiro"],
+    ["Salto ou tênis?", "os dois"]
+  ] },
+  { id: "blazer-off-white", tinta: "--cobalto", falas: [
+    ["Cintura no lugar", "um botão resolve"],
+    ["Sorria, é off-white", "clareia qualquer look"],
+    ["Reunião às nove", "festa às nove da noite"],
+    ["Alfaiataria leve", "sem cara de escritório"]
+  ] },
+  { id: "casaco-rosado", fundo: "--vinho", tinta: "--rosa", falas: [
+    ["Rosa também é neutro", "combina com quase tudo"],
+    ["O forro rouba a cena", "coral, a cada passo"],
+    ["Frio com charme", "bolsos grandes e gola alta"],
+    ["Entre e fique", "ninguém vai querer tirar"]
+  ] },
+  { id: "sobretudo-camel", tinta: "--vinho", falas: [
+    ["Camel para sempre", "não sai do armário"],
+    ["Uma camada só", "e o frio está resolvido"],
+    ["Vista e saia", "ele faz o look sozinho"],
+    ["Mãos nos bolsos", "pose pronta"]
+  ] },
+  { id: "blazer-branco", fundo: "--cobalto", corpo: "12cqw", tinta: "--giz", falas: [
+    ["Branco que ilumina", "do café da manhã ao jantar"],
+    ["Manga para mostrar", "franzida, com laço no punho"],
+    ["Aberto ou fechado", "fica bonito dos dois jeitos"],
+    ["Um só, muitos looks", "com jeans ou alfaiataria"]
+  ] },
+  { id: "casaco-camel", tinta: "--rosa", falas: [
+    ["Nos ombros, sim", "o jeito mais bonito de usar"],
+    ["Lapela de respeito", "elegância sem esforço"],
+    ["Do verde ao preto", "combina com tudo"],
+    ["Fique mais um pouco", "a noite pede casaco"]
+  ] }
+];
+
+const sortear = (lista) => lista.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((par) => par[1]);
+const mesa = $("mesa");
+let fila = [...CAPAS];
+let revista = null;
+let capaMontada = null;
+let montando = false;
+
+function criarRevista(capa) {
+  const peca = PECAS.find((p) => p.id === capa.id);
+  const [primeira, ...resto] = peca.nome.split(" ");
+  const foto = criar("img", { src: `imagens/capas/${capa.id}.webp`, alt: `Capa da Lume com ${peca.nome.toLowerCase()}` });
+  const modelo = criar("img", { src: `imagens/capas/${capa.id}-modelo.webp`, alt: "" });
+  const logo = document.querySelector(".abertura svg").cloneNode(true);
+  logo.setAttribute("class", "revista-logo");
+  logo.setAttribute("aria-hidden", "true");
+
+  const folha = criar("article", { className: "revista" }, foto, logo, modelo,
+    criar("ul", { className: "revista-chamadas" }, ...sortear(capa.falas).slice(0, 2).map(([titulo, texto]) =>
+      criar("li", {}, criar("strong", { textContent: titulo }), " ", criar("span", { textContent: texto })))),
+    criar("p", { className: "revista-nome" }, criar("span", { textContent: primeira }), " ", criar("span", { textContent: resto.join(" ") })),
+    criar("p", { className: "revista-edicao", textContent: "Edição 01" }));
+  folha.style.setProperty("--tinta", `var(${capa.tinta})`);
+  folha.style.setProperty("--fundo", `var(${capa.fundo || "--giz"})`); // cor do verso da folha
+  if (capa.corpo) folha.style.setProperty("--corpo", capa.corpo);
+  if (capa.tintaEdicao) folha.style.setProperty("--tinta-edicao", `var(${capa.tintaEdicao})`);
+  return { folha, peca, capa, pronta: Promise.all([foto.decode(), modelo.decode()]).catch(() => {}) };
+}
+
+// Todas as capas aparecem antes de alguma repetir.
+function proximaCapa() {
+  if (!fila.length) {
+    fila = sortear(CAPAS);
+    if (fila[0] === capaMontada) fila.push(fila.shift());
+  }
+  return criarRevista(fila.shift());
+}
+
+let proxima = null;
+async function montarCapa(avisar) {
+  if (montando) return;
+  montando = true;
+  const nova = proxima || proximaCapa();
+  await nova.pronta;
+
+  const sai = revista;
+  revista = nova.folha;
+  capaMontada = nova.capa;
+  mesa.prepend(nova.folha);
+  $("ver-peca").textContent = `Ver ${nova.peca.tipo === "Calças" ? "a" : "o"} ${nova.peca.nome.toLowerCase()}`;
+  $("ver-peca").onclick = () => abrirModal(nova.peca);
+  if (avisar) $("monte-aviso").textContent = `Capa com ${nova.peca.nome.toLowerCase()}`;
+
+  // a mesma folha de papel do hero
+  if (sai && !semMovimento.matches) {
+    mesa.style.perspective = `${mesa.clientWidth * 2.6}px`;
+    const { folha, sombra, animar } = criarFolha(sai, false, mesa);
+    folha.style.setProperty("--fundo", sai.style.getPropertyValue("--fundo"));
+    sai.remove();
+    mesa.append(sombra, folha);
+    const animacao = animar();
+    const parar = () => animacao.finish();
+    addEventListener("resize", parar);
+    await animacao.finished.catch(() => {});
+    removeEventListener("resize", parar);
+    folha.remove();
+    sombra.remove();
+  } else {
+    sai?.remove();
+  }
+  proxima = proximaCapa(); // já carrega a seguinte
+  montando = false;
+}
+
+$("montar").addEventListener("click", () => montarCapa(true));
+
+// As fotos das capas só são baixadas quando a pessoa chega perto desta parte.
+new IntersectionObserver((entradas, observador) => {
+  if (!entradas.some((e) => e.isIntersecting)) return;
+  observador.disconnect();
+  montarCapa(false);
+}, { rootMargin: "600px" }).observe(mesa);

@@ -410,6 +410,13 @@ function abrirModal(peca, miniatura) {
   $("modal-foto").replaceChildren(...(base ? [base, foto] : [foto]));
 
   $("cores").replaceChildren(...peca.cores.map((c) => criarOpcao("cor", c, CORES[c])));
+  $("atalho-cores").replaceChildren(...peca.cores.map((c) => {
+    const amostra = criar("i");
+    amostra.style.background = CORES[c];
+    const botao = criar("button", { type: "button", value: c, title: c }, amostra);
+    botao.setAttribute("aria-label", c);
+    return botao;
+  }));
   $("tamanhos").replaceChildren(...peca.tamanhos.map((t) => criarOpcao("tamanho", t)));
   pedido.querySelectorAll("input").forEach((opcao) => { opcao.checked = antes[opcao.name] === opcao.value; });
 
@@ -541,6 +548,7 @@ function atualizarPedido() {
   $("tamanho-escolhido").textContent = tamanho || "";
   document.querySelectorAll("#medidas-linhas tr").forEach((linha) =>
     linha.classList.toggle("escolhido", linha.dataset.tamanho === tamanho));
+  $("atalho-cores").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.value === cor)));
   $("campo-cor").classList.remove("falta");
   $("campo-tamanho").classList.remove("falta");
 
@@ -548,9 +556,16 @@ function atualizarPedido() {
   $("aviso").textContent =
     !cor && !tamanho ? "Escolha o tamanho e a cor para pedir." :
     !cor ? "Falta escolher a cor." :
-    !tamanho ? "Falta escolher o tamanho." :
+    !tamanho ? `Cor ${cor.toLowerCase()}. Falta escolher o tamanho.` :
     `Tamanho ${tamanho}, cor ${cor.toLowerCase()}.`;
 }
+
+// O atalho sobre a foto marca a mesma cor do formulário.
+$("atalho-cores").addEventListener("click", (evento) => {
+  const botao = evento.target.closest("button");
+  const opcao = botao && [...pedido.elements.cor].find((o) => o.value === botao.value);
+  if (opcao && !opcao.checked) opcao.click();
+});
 
 pedido.addEventListener("change", (evento) => {
   if (evento.target.name === "cor") trocarFoto(evento.target.value);
@@ -571,7 +586,7 @@ pedido.addEventListener("submit", (evento) => {
   $("campo-cor").classList.toggle("falta", !cor);
   $("campo-tamanho").classList.toggle("falta", !tamanho);
   const campo = $(tamanho ? "campo-cor" : "campo-tamanho");
-  campo.scrollIntoView({ block: "center" });
+  campo.scrollIntoView({ block: "center", behavior: semMovimento.matches ? "auto" : "smooth" });
   campo.querySelector("input").focus({ preventScroll: true });
 });
 

@@ -380,6 +380,15 @@ function criarOpcao(grupo, valor, cor) {
     criar("input", { type: "radio", name: grupo, value: valor }), rotulo);
 }
 
+// Tamanho e cor escolhidos em cada peça, guardados até a pessoa fechar a aba.
+let guardadas = {};
+try { guardadas = JSON.parse(sessionStorage.getItem("lume-escolhas")) || {}; } catch {}
+
+function guardarEscolhas() {
+  guardadas[pecaAberta.id] = escolhas();
+  try { sessionStorage.setItem("lume-escolhas", JSON.stringify(guardadas)); } catch {}
+}
+
 // miniatura: a foto do catálogo que cresce até virar a foto do modal (opcional)
 function abrirModal(peca, miniatura) {
   $("modal-nome").textContent = peca.nome;
@@ -389,7 +398,9 @@ function abrirModal(peca, miniatura) {
 
   pecaAberta = peca;
   pedidoDeFoto++;
-  const foto = criarFoto(peca, peca.cores[0], TAMANHO_MODAL);
+  const antes = guardadas[peca.id] || {};
+  const corInicial = peca.cores.includes(antes.cor) ? antes.cor : peca.cores[0];
+  const foto = criarFoto(peca, corInicial, TAMANHO_MODAL);
   // enquanto a foto grande carrega, a do catálogo fica por baixo
   const base = miniatura?.currentSrc ? criar("img", { src: miniatura.currentSrc, alt: "" }) : null;
   if (base) {
@@ -400,18 +411,20 @@ function abrirModal(peca, miniatura) {
 
   $("cores").replaceChildren(...peca.cores.map((c) => criarOpcao("cor", c, CORES[c])));
   $("tamanhos").replaceChildren(...peca.tamanhos.map((t) => criarOpcao("tamanho", t)));
+  pedido.querySelectorAll("input").forEach((opcao) => { opcao.checked = antes[opcao.name] === opcao.value; });
 
   montarMedidas(peca);
   atualizarPedido();
   const origem = miniatura?.parentElement.getBoundingClientRect();
   modal.showModal();
+  marcarNoHistorico();
   modal.scrollTop = 0;
   pedido.scrollTop = 0;
   if (!semMovimento.matches) animarAbertura(peca, miniatura, origem);
 
   // deixa as outras cores prontas para a troca ser imediata
   setTimeout(() => {
-    if (pecaAberta === peca && modal.open) peca.cores.slice(1).forEach((c) => criarFoto(peca, c, TAMANHO_MODAL));
+    if (pecaAberta === peca && modal.open) peca.cores.filter((c) => c !== corInicial).forEach((c) => criarFoto(peca, c, TAMANHO_MODAL));
   }, 600);
 }
 
@@ -542,6 +555,7 @@ function atualizarPedido() {
 pedido.addEventListener("change", (evento) => {
   if (evento.target.name === "cor") trocarFoto(evento.target.value);
   atualizarPedido();
+  guardarEscolhas();
 });
 
 pedido.addEventListener("submit", (evento) => {
@@ -565,6 +579,36 @@ $("fechar").addEventListener("click", () => modal.close());
 modal.addEventListener("click", (evento) => {
   if (evento.target === modal) modal.close();
 });
+
+// O "voltar" do celular ou do navegador fecha só o modal, sem sair da página.
+// Abrir a peça cria um passo no histórico; fechar de outro jeito desfaz esse passo.
+let desfazendo = false;
+
+function marcarNoHistorico() {
+  if (desfazendo || history.state?.peca === pecaAberta.id) return;
+  // se outra peça acabou de fechar, aproveita o passo dela
+  history[history.state?.peca ? "replaceState" : "pushState"]({ peca: pecaAberta.id }, "");
+}
+
+function acertarModal() {
+  const peca = PECAS.find((p) => p.id === history.state?.peca);
+  if (peca && !modal.open) abrirModal(peca);
+  if (!peca && modal.open) modal.close();
+}
+
+modal.addEventListener("close", () => {
+  if (modal.open || desfazendo || !history.state?.peca) return;
+  desfazendo = true;
+  history.back();
+});
+
+addEventListener("popstate", () => {
+  if (!desfazendo) return acertarModal();
+  desfazendo = false;
+  if (modal.open) marcarNoHistorico(); // abriu outra peça logo depois de fechar
+});
+
+acertarModal(); // ao recarregar a página com uma peça aberta, ela volta aberta
 
 document.querySelectorAll("[data-abrir]").forEach((botao) => {
   botao.addEventListener("click", () => abrirModal(PECAS.find((p) => p.id === botao.dataset.abrir)));

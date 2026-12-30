@@ -404,11 +404,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fechar svg { width: 22px; height: 22px; }
 .fechar:hover { background: var(--vinho); color: var(--rosa); }
 
-/* a foto ocupa o que sobra depois do nome, do preço e dos tamanhos */
+/* a foto ocupa o que sobra depois do nome, das condições, das escolhas e do começo da descrição */
 .modal-foto {
   position: relative;
   flex: none;
-  height: clamp(31vh, 100vh - 440px, 54vh);
+  height: clamp(23vh, 100vh - 516px, 50vh);
+  height: clamp(23svh, 100svh - 516px, 50svh);
   background: var(--nevoa);
   overflow: hidden;
 }
@@ -435,6 +436,11 @@ legend span { font-weight: 400; }
   padding: 0 12px;
   border: 1px solid var(--vinho);
 }
+/* tamanhos e cores em uma linha só em telas estreitas */
+@media (max-width: 380px) {
+  .opcoes { gap: 6px; }
+  .opcao span { min-width: 48px; padding-inline: 9px; gap: 6px; }
+}
 .opcao i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--vinho); }
 .opcao input:hover + span { box-shadow: inset 0 0 0 1px var(--vinho); }
 .opcao input:checked + span { background: var(--vinho); color: var(--rosa); }
@@ -459,7 +465,7 @@ legend span { font-weight: 400; }
 .medidas tr.escolhido { background: var(--vinho); color: var(--rosa); }
 .medidas p { margin-top: 10px; }
 .modal-descricao { margin-top: 24px; }
-.compra { margin-top: 12px; font-size: .95rem; }
+.compra { margin-top: 6px; font-size: .9rem; line-height: 1.4; }
 
 .pedir {
   position: sticky; bottom: 0;
@@ -499,7 +505,9 @@ legend span { font-weight: 400; }
   .fechar { position: absolute; }
   .modal-info { min-height: 0; padding: 40px 40px 0; overflow-y: auto; }
   .modal-info h2 { padding-right: 32px; font-size: 4.4rem; }
-  .pedir { margin-inline: -40px; padding: 18px 40px 32px; }
+  /* no computador cabe tudo: as condições ficam depois da descrição */
+  .compra { order: 1; margin-top: 12px; font-size: .95rem; line-height: inherit; }
+  .pedir { order: 2; margin-inline: -40px; padding: 18px 40px 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

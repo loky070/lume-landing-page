@@ -46,25 +46,23 @@ Nas capas de "Faça a sua capa", a modelo cobre parte da logo.
 
 ### Cores principais
 
-Os nomes são os da paleta. Os seis códigos HEX da paleta são iguais aos do site.
+Os nomes e os códigos HEX são os mesmos na paleta e no site.
 
 | Nome | HEX | No código | Onde é usada |
 |---|---|---|---|
-| Rosa antigo | `#EAB9B2` | `--rosa` | Fundo do catálogo, da janela da peça, do pedido e de "Faça a sua capa". Texto sobre o vinho. |
-| Azul-cobalto | `#0B3F94` | `--cobalto` | Primeira capa, abertura, "Sobre nós", rodapé e ícone. |
+| Rosa antigo | `#EAB9B2` | `--rosa-antigo` | Fundo do catálogo, da janela da peça, do pedido e de "Faça a sua capa". Texto sobre o vinho. |
+| Azul-cobalto | `#0B3F94` | `--azul-cobalto` | Primeira capa, abertura, "Sobre nós", rodapé e ícone. |
 | Vinho | `#4B0E1B` | `--vinho` | Textos, bordas e botões sobre o rosa. Segunda capa. Itens selecionados. |
-| Verde-garrafa | `#103D2F` | `--verde` | Terceira capa. Texto e botão sobre o marfim. |
+| Verde-garrafa | `#103D2F` | `--verde-garrafa` | Terceira capa. Texto e botão sobre o marfim. |
 | Marfim | `#EFE8D6` | `--marfim` | Fundo da frase "Roupa boa é a que você veste muitas vezes." Texto sobre o verde. |
-| Giz | `#F4F3EE` | `--giz` | Texto e botão sobre o azul. Contorno das amostras sobre fotos. |
+| Giz | `#F4F3EE` | `--giz` | Texto e botão sobre o azul. Contorno das amostras sobre fotos. Fundo das fotos da janela da peça e do pedido, enquanto carregam. |
 
-### Cores de apoio, fora da paleta
+### Apoio, fora da paleta
 
 | Cor | HEX | No código | Onde é usada |
 |---|---|---|---|
 | Branco | `#FFFFFF` | `--branco` | Fundo geral da página e das fotos do catálogo |
-| Cinza muito claro | `#EEEFED` | `--nevoa` | Atrás das fotos da janela da peça e do pedido, enquanto carregam |
-| Grafite | `#202427` | `--grafite` | Texto padrão. Na prática, só no atalho "Pular para as roupas" |
-| Vinho mais escuro | `#33070F` | `--vinho-escuro` | Botão vinho com o mouse em cima. Com 72% de opacidade, escurece a página atrás das janelas |
+| Véu | `#4B0E1B` a 80% | `--veu` | É o vinho, transparente. Escurece a página atrás das janelas |
 
 ### Pares de fundo e texto
 
@@ -93,44 +91,48 @@ São as cores das bolinhas, não da marca.
 As duas vêm do Google Fonts:
 
 - **Sofia Sans Extra Condensed, peso 900:** todos os títulos, nomes grandes e filtros.
-- **Kumbh Sans, pesos 400 a 700:** todo o resto. 400 em textos, 500 em alguns preços e nas capas de revista, 600 em botões e nomes de peças, 700 só no nome da peça dentro do pedido.
+- **Kumbh Sans, pesos 400 a 700:** todo o resto. 400 em textos, 500 em alguns preços e nas capas de revista, 600 em botões e nomes de peças.
 
 ### Títulos (Sofia Sans Extra Condensed)
 
 | Onde | Celular | Computador | Altura da linha |
 |---|---|---|---|
-| Título das capas do topo | 152 px | 325 px | 0,70 a 0,76 |
-| Frases curtas das capas | 22 px | 36 px | 0,86 a 0,88 |
+| Título das capas do topo | 124 a 152 px | 308 a 325 px | 0,70 a 0,76 |
+| Frases curtas das capas | 22 px | 36 px | 0,84 |
 | Filtros | 26 px | 94 px | 0,84 |
 | Nome da peça em destaque | 42 px | 68 px | 0,84 |
-| "Roupa boa é a que você veste…" | 101 px | 134 px | 0,87 a 0,93 |
-| "Faça a sua capa" | 64 px | 118 px | 0,82 |
+| "Roupa boa é a que você veste…" | 101 px | 134 px | 0,84 |
+| "Faça a sua capa" | 64 px | 118 px | 0,84 |
 | Nome na capa de revista | 52 px | 63 px | 0,80 |
 | Frases da capa de revista | 24 px | 29 px | 0,86 |
 | Nome na janela da peça | 47 px | 70 px | 0,84 |
 | "Seu pedido" | 47 px | 64 px | 0,84 |
-| "Sobre nós" | 64 px | 150 px | 0,80 |
-| Títulos do rodapé | 24 px | 22 px | 1,00 |
+| "Sobre nós" | 64 px | 150 px | 0,84 |
+| Títulos do rodapé | 24 px | 24 px | 0,84 |
+
+A altura de linha padrão é 0,84 (`--entre-titulo`). Só fogem dela as capas de revista e os títulos das capas do topo. Neles, "Leve e solto" usa 0,70; os outros dois usam 0,76, para o pingo do "i" não encostar na linha de cima.
 
 Os títulos têm letras levemente aproximadas: -0,01 a -0,025 em. Os do rodapé e o das medidas ficam no espaçamento normal.
 
 ### Textos (Kumbh Sans)
 
+São três tamanhos: **14 px** (`--texto-menor`), **16 px** (`--texto`) e **18 px** (`--texto-maior`). As exceções são o "Sobre nós" e as capas de revista, que acompanham a tela. Em telas grandes, a lista do rodapé também cresce, até 19,2 px.
+
 | Onde | Celular | Computador | Peso |
 |---|---|---|---|
-| Menu | 14,4 px | 16 px | 400 |
+| Menu | 14 px | 16 px | 400 |
 | "Edição 01" no topo | 14 px | 16 px | 400 |
-| Botões | 17,6 px | 17,6 px | 600 |
+| Botões | 18 px | 18 px | 600 |
 | Linha menor do botão da capa | 14 px | 14 px | 400 |
 | Nome da peça no catálogo | 16 px | 16 px | 600 |
 | Preço no catálogo | 16 px | 16 px | 400 |
-| Preço no destaque e na janela da peça | 18,4 px | 18,4 px | 500 |
+| Preço no destaque e na janela da peça | 18 px | 18 px | 500 |
 | Descrição, tamanhos e cores | 16 px | 16 px | 400 |
-| Condições de compra | 14,4 px | 15,2 px | 400 |
-| Aviso acima do botão | 15,2 px | 15,2 px | 400 |
-| Barra "Ver pedido" | 16,8 px | 16,8 px | 600 |
+| Condições de compra | 14 px | 14 px | 400 |
+| Aviso acima do botão | 16 px | 16 px | 400 |
+| Barra "Ver pedido" | 18 px | 18 px | 600 |
 | Texto do "Sobre nós" | 18,7 px | 18,9 px | 400 |
-| Rodapé | 14,8 px | 14 px | 400 |
+| Rodapé | 14 px | 14 px | 400 |
 | Texto menor da capa de revista | 11 px | 12,5 px | 500 |
 
 ## 5. Espaços, bordas e sombras
@@ -138,10 +140,11 @@ Os títulos têm letras levemente aproximadas: -0,01 a -0,025 em. Os do rodapé 
 ### Espaços
 
 - **Margem lateral:** 16 px no celular e 46 px no computador, até o máximo de 64 px (`--margem`).
-- **Entre as peças do catálogo:** 8 px na horizontal e 24 px na vertical no celular; 12 px e 32 px a partir de 760 px de largura.
+- **Entre as peças do catálogo:** 8 px na horizontal e 24 px na vertical no celular; 12 px e 32 px a partir de 820 px de largura.
 - **Entre opções de cor e tamanho:** 8 px, ou 6 px em telas de até 380 px.
-- **Colunas do catálogo:** 2 no celular e uma grade de 12 colunas a partir de 760 px.
-- **Mudança para o layout de computador:** 820 px de largura.
+- **Colunas do catálogo:** 2 no celular e uma grade de 12 colunas a partir de 820 px.
+- **Mudança para o layout de computador:** 820 px de largura, em todo o site.
+- **Altura mínima do que se toca:** 44 px em links e ícones, 48 px em filtros e opções, 60 px em botões.
 - **Telas cheias:** no computador, a capa, a página dupla, "Faça a sua capa" e "Sobre nós" ocupam uma tela cada, com alturas mínimas para telas muito baixas.
 
 Não existe uma escala única de espaços: os valores são definidos em cada parte.
@@ -163,14 +166,16 @@ Não existe uma escala única de espaços: os valores são definidos em cada par
 
 **Foco pelo teclado:** o padrão é um contorno de 2 px, afastado 3 px do item. A cor acompanha a área: a cor do texto da capa no topo, vinho sobre o rosa, verde-garrafa sobre o marfim e giz sobre o azul.
 
+**Mouse em cima dos botões:** a regra é uma só. As duas cores do botão trocam de lugar. No celular isso não acontece, para o botão não ficar trocado depois do toque.
+
 ### Botão principal (`.botao`)
 
 **Quando usar:** ações como "Adicionar ao pedido", "Enviar pelo WhatsApp" e "Montar outra capa".
 
 | Estado | Como fica |
 |---|---|
-| Normal | Fundo vinho, texto rosa, altura mínima de 58 px, largura toda do espaço |
-| Mouse em cima | Fundo vinho mais escuro |
+| Normal | Fundo vinho, texto rosa, altura mínima de 60 px, largura toda do espaço |
+| Mouse em cima | Fundo rosa, texto e contorno interno em vinho |
 | Selecionado | Não existe |
 | Foco | Contorno vinho |
 | Erro | O botão não muda. O aviso aparece acima dele |
@@ -208,9 +213,9 @@ Na janela da peça, o texto diz o próximo passo: "Escolher tamanho e cor", "Esc
 | Estado | Como fica |
 |---|---|
 | Normal | Fixa embaixo, fundo vinho, texto rosa, linha rosa de 1 px |
-| Mouse em cima | Fundo vinho mais escuro |
+| Mouse em cima | Fundo rosa, texto e contorno interno em vinho |
 | Selecionado | Não existe |
-| Foco | Contorno duplo, giz e vinho |
+| Foco | O contorno padrão em giz, sobre uma faixa vinho, porque a barra passa por cima de todas as cores do site |
 | Erro | Não existe |
 
 ### Filtros
@@ -295,6 +300,8 @@ O atalho some em telas com até 520 px de altura.
 - As capas usam dois arquivos: a foto e um recorte da modelo com fundo transparente, que fica por cima do título.
 - As outras cores de uma peça são a mesma foto recolorida.
 - As fotos do catálogo vêm do Unsplash. O endereço de cada uma está no `script.js`, em `fonte`.
+- As fotos das capas do topo foram geradas com o Gemini.
+- Os arquivos originais, que o site não carrega, estão em `imagens/originais`.
 
 ## 8. Animações
 
@@ -320,7 +327,7 @@ O atalho some em telas com até 520 px de altura.
 
 | Característica | Exemplo do site |
 |---|---|
-| Frase curta, com jeito de revista | "Leve e solto" |
+| Frase curta, com jeito de revista | "Leve e solto", "Para o frio", "Alta e fluida" |
 | Próximo, falando com a cliente | "Você pede pelo WhatsApp" |
 | Opinião simples sobre roupa | "Roupa boa é a que você veste muitas vezes." |
 | Detalhe real da peça | "Forro coral" e, embaixo, "aparece no movimento" |
@@ -351,45 +358,10 @@ O "Sobre nós" tem forma de carta: começa com "Olá," e termina com a logo como
 4. Não estique, incline ou redesenhe a logo.
 5. Não prometa prazo, desconto ou resultado que a loja não possa cumprir.
 
-## Inconsistências encontradas
+## O que continua diferente
 
-Nada foi corrigido. A lista serve para decidir depois.
+As outras inconsistências da primeira versão deste documento foram corrigidas. Estas ficaram:
 
-**Cores**
-
-1. Giz (`#F4F3EE`) e o cinza muito claro (`#EEEFED`) são quase iguais. Giz, branco e marfim também são próximos.
-2. Vinho (`#4B0E1B`) e vinho mais escuro (`#33070F`) são próximos, mas o segundo serve para mostrar o mouse em cima.
-3. O grafite é a cor padrão do texto, mas quase não aparece.
-4. A paleta mostra 6 cores e o site define 10. As 4 de apoio estão na parte 3.
-5. Os nomes da paleta são mais completos que os do código: "Rosa antigo" é `--rosa` e "Verde-garrafa" é `--verde`.
-
-**Textos e tamanhos**
-
-6. Há muitos tamanhos quase iguais de texto: 14; 14,4; 14,8; 15,2; 16; 16,8; 17,6 e 18,4 px.
-7. As alturas de linha dos títulos variam entre 0,70 e 1,00, sem um padrão.
-8. O nome da peça tem peso 600 no catálogo e 700 no pedido.
-9. Na tela de 1366 px, os títulos e textos do rodapé ficam menores que no celular.
-10. A primeira capa tem um título de revista ("Leve e solto"); as outras duas mostram o nome da peça.
-11. O botão da primeira capa diz o nome completo ("Ver o blazer leve"); os outros, não ("Ver o casaco", "Ver a calça").
-
-**Componentes**
-
-12. As alturas mínimas de botões e opções variam: 44, 48, 54, 58, 60 e 64 px.
-13. Os botões reagem ao mouse de três jeitos: escurecer, preencher ou inverter as cores.
-14. O contorno de foco da barra "Ver pedido" é diferente do padrão.
-15. O catálogo muda de layout em 760 px, e o resto do site em 820 px.
-
-**Leitura**
-
-16. Em "Faça a sua capa", alguns textos ficam difíceis de ler sobre a foto. O contorno que resolvia isso foi retirado por escolha visual.
-
-**Fotos e arquivos**
-
-17. As fotos do catálogo misturam fundo branco, estúdio, rua e paisagem.
-18. Os arquivos `logo/comparacao.html` e `logo/hero-com-logo.html` são testes antigos, e o site não os usa.
-19. As pastas `imagens/melhoradas` e `imagens/png` e as fotos JPEG soltas em `imagens` são originais que o site não carrega.
-20. A origem das fotos do topo não está registrada no código, ao contrário das do catálogo.
-
-**Dados**
-
-21. Frete, prazos, trocas, medidas, horários e perfis das redes são fictícios e estão marcados assim no `script.js`.
+1. **Capas de revista:** alguns textos são mais difíceis de ler sobre a foto. Ficou assim por escolha, para parecer capa de revista de verdade.
+2. **Fotos do catálogo:** misturam fundo branco, estúdio, rua e paisagem. Só fotos novas resolvem.
+3. **Dados da loja:** frete, prazos, trocas, medidas, horários e perfis das redes são fictícios e estão marcados assim no `script.js`. Troque pelos reais antes de publicar.

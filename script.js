@@ -81,7 +81,8 @@ const CORES = {
 // - foco e zoom ajustam o corte da foto (opcionais)
 // - estudio: descrição da foto de capa, para as peças que têm uma em /imagens/hero
 //   (id + "-celular-640.webp" e "-celular-900.webp", "-celular-1200.webp" e "-mini.webp"). Ela aparece no modal junto da foto do catálogo.
-// - fonte: página original da foto no Unsplash
+// - fonte: página original da foto do catálogo no Unsplash.
+//   As fotos de capa (/imagens/hero) foram geradas com o Gemini.
 const PECAS = [
   { id: "vestido-coral", nome: "Vestido chemise", tipo: "Vestidos", preco: 339, tamanhos: LETRAS, cores: ["Coral", "Off-white", "Oliva"],
     descricao: "Chemise de manga curta com botões, bolsos na frente e faixa para amarrar na cintura.",
@@ -216,7 +217,7 @@ function diagramar(visiveis) {
     const tem = (classe) => li.classList.contains(classe);
     const largo = tem("destaque") || tem("metade") ? 48 : tem("media") ? 32 : 24;
     const estreito = tem("capitular") ? 94 : 47;
-    img.sizes = `(min-width: 760px) ${Math.round(largo * zoom)}vw, ${Math.round(estreito * zoom)}vw`;
+    img.sizes = `(min-width: 820px) ${Math.round(largo * zoom)}vw, ${Math.round(estreito * zoom)}vw`;
   });
 }
 
@@ -973,25 +974,25 @@ document.querySelectorAll("[data-abrir]").forEach((botao) => {
 // (id + ".webp" e id + "-modelo.webp"). Cada chamada tem título e complemento;
 // duas são sorteadas a cada vez.
 const CAPAS = [
-  { id: "casaco-cinza", tintaEdicao: "--giz", tinta: "--verde", falas: [
+  { id: "casaco-cinza", tintaEdicao: "--giz", tinta: "--verde-garrafa", falas: [
     ["Cinza nada básico", "vai com o armário inteiro"],
     ["Longo e marcante", "com cinto para fechar"],
     ["Cabe um tricô", "e ainda sobra espaço"],
     ["Abotoe duas vezes", "ou jogue nos ombros"]
   ] },
-  { id: "calca-branca", fundo: "--verde", tinta: "--marfim", falas: [
+  { id: "calca-branca", fundo: "--verde-garrafa", tinta: "--marfim", falas: [
     ["Ande como quem chega", "perna ampla, passo leve"],
     ["Cintura lá em cima", "perna ampla até o tornozelo"],
     ["Conforto com pose", "para o dia inteiro"],
     ["Salto ou tênis?", "os dois"]
   ] },
-  { id: "blazer-off-white", tinta: "--cobalto", falas: [
+  { id: "blazer-off-white", tinta: "--azul-cobalto", falas: [
     ["Cintura no lugar", "um botão resolve"],
     ["Sorria, é off-white", "clareia qualquer look"],
     ["Reunião às nove", "festa às nove da noite"],
     ["Alfaiataria leve", "sem cara de escritório"]
   ] },
-  { id: "casaco-rosado", fundo: "--vinho", tinta: "--rosa", falas: [
+  { id: "casaco-rosado", fundo: "--vinho", tinta: "--rosa-antigo", falas: [
     ["Rosa também é neutro", "combina com quase tudo"],
     ["O forro rouba a cena", "coral, a cada passo"],
     ["Frio com charme", "bolsos grandes e gola alta"],
@@ -1003,13 +1004,13 @@ const CAPAS = [
     ["Vista e saia", "ele faz o look sozinho"],
     ["Mãos nos bolsos", "pose pronta"]
   ] },
-  { id: "blazer-branco", fundo: "--cobalto", corpo: "12cqw", tinta: "--giz", falas: [
+  { id: "blazer-branco", fundo: "--azul-cobalto", corpo: "12cqw", tinta: "--giz", falas: [
     ["Branco que ilumina", "do café da manhã ao jantar"],
     ["Manga para mostrar", "franzida, com laço no punho"],
     ["Aberto ou fechado", "fica bonito dos dois jeitos"],
     ["Um só, muitos looks", "com jeans ou alfaiataria"]
   ] },
-  { id: "casaco-camel", tinta: "--rosa", falas: [
+  { id: "casaco-camel", tinta: "--rosa-antigo", falas: [
     ["Nos ombros, sim", "o jeito mais bonito de usar"],
     ["Lapela de respeito", "com bolsos de aba"],
     ["Do verde ao preto", "combina com tudo"],

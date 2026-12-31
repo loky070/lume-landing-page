@@ -115,8 +115,7 @@ As duas vêm do Google Fonts:
 | "Seu pedido", na ficha | 54 px | 74 px | 0,84 |
 | "Olá," | 242 px | 553 px | 0,82 |
 | "Sobre nós" | 54 px | 96 px | 0,84 |
-| "Expediente" | 54 px | 74 px | 0,84 |
-| Número da página | 42 px | 63 px | 0,70 |
+| "Informações" (rodapé) | 54 px | 74 px | 0,84 |
 | Títulos do rodapé | 24 px | 24 px | 0,84 |
 
 A altura de linha padrão é 0,84 (`--entre-titulo`). Fogem dela as capas de revista, o "Olá,", os números e os títulos das capas do topo. Nas capas do topo, "Leve e solto" usa 0,70; os outros dois usam 0,76, para o pingo do "i" não encostar na linha de cima.
@@ -267,15 +266,15 @@ Escolher uma cor troca a foto do card, e a janela da peça abre nessa cor. Mudar
 
 ### Páginas
 
-| Página | Seção | Fundo | O que passa para a página vizinha |
-|---|---|---|---|
-| 3 | "Roupa boa é…" e "Nesta edição" | Marfim | A modelo pisa no catálogo |
-| 4 a 7 | Catálogo | Rosa antigo | Recebe os pés da modelo |
-| 8 | Como pedir | Marfim | Recebe a carta |
-| 10 | Sobre nós | Azul-cobalto | A carta sobe sobre "Como pedir" |
-| 11 | A próxima capa é sua | Rosa antigo | A revista aparece inteira, acima do rodapé |
+| Seção | Fundo | O que passa para a página vizinha |
+|---|---|---|
+| "Roupa boa é…" e "Nesta edição" | Marfim | A modelo pisa no catálogo |
+| Catálogo | Rosa antigo | Recebe os pés da modelo |
+| Como pedir | Marfim | Recebe a carta |
+| Sobre nós | Azul-cobalto | A carta sobe sobre "Como pedir" |
+| A próxima capa é sua | Rosa antigo | A revista aparece inteira, acima do rodapé |
 
-A lista "Nesta edição" e parte dos números de página só aparecem no computador.
+A lista "Nesta edição" só aparece no computador. As páginas não têm número.
 
 ### Ficha "Seu pedido"
 

@@ -803,16 +803,96 @@ function somarPedido() {
   return { linhas, pecas, frete, total: pecas + frete, quantas: linhas.reduce((soma, { qtd }) => soma + qtd, 0) };
 }
 
-function adicionar(peca, tamanho, cor) {
+function incluir(peca, tamanho, cor) {
   const igual = itensPedido.find((item) => item.id === peca.id && item.tamanho === tamanho && item.cor === cor);
   if (igual) igual.qtd++;
   else itensPedido.push({ id: peca.id, tamanho, cor, qtd: 1 });
+}
+
+function adicionar(peca, tamanho, cor) {
+  incluir(peca, tamanho, cor);
   salvarPedido();
   // a lista ocupa o lugar da peça: "voltar" leva direto à página
   if (history.state?.peca) history.replaceState({ lista: true }, "");
   modal.close();
   abrirLista();
 }
+
+/* ---------- As duas peças de uma combinação ---------- */
+
+// O botão diz as peças e as cores da foto: data-duas="id:Cor,id:Cor". Aqui a pessoa só escolhe os tamanhos.
+const duas = $("duas");
+const botoesDuas = [...document.querySelectorAll("[data-duas]")];
+let pecasDuas = [];
+
+function abrirDuas(indice) {
+  pecasDuas = botoesDuas[indice].dataset.duas.split(",").map((parte) => {
+    const [id, cor] = parte.split(":");
+    return { peca: PECAS.find((p) => p.id === id), cor };
+  });
+  $("duas-pecas").replaceChildren(...pecasDuas.map(({ peca, cor }, i) => {
+    const foto = criarFoto(peca, cor, "84px");
+    foto.alt = "";
+    const tamanhos = criar("fieldset", {}, criar("legend", { className: "so-leitor", textContent: `Tamanho: ${peca.nome}` }),
+      criar("div", { className: "opcoes" }, ...peca.tamanhos.map((t) => criarOpcao(`tamanho-${i}`, t))));
+    tamanhos.querySelectorAll("input").forEach((opcao) => { opcao.checked = guardadas[peca.id]?.tamanho === opcao.value; });
+    return criar("li", {},
+      criar("div", { className: "lista-foto" }, foto),
+      criar("div", { className: "lista-texto" },
+        criar("strong", { textContent: peca.nome }),
+        criar("span", { textContent: `Cor ${cor.toLowerCase()}` }),
+        criar("span", { textContent: dinheiro.format(peca.preco) })),
+      tamanhos);
+  }));
+  atualizarDuas();
+  duas.showModal();
+  duas.scrollTop = 0;
+  $("duas-titulo").focus();
+  marcarNoHistorico({ duas: indice });
+}
+
+const tamanhosDuas = () => pecasDuas.map((_, i) => new FormData($("duas-pedido")).get(`tamanho-${i}`));
+const faltaDuas = () => pecasDuas.filter((_, i) => !tamanhosDuas()[i]).map(({ peca }) => peca.nome.toLowerCase());
+
+function atualizarDuas() {
+  const falta = faltaDuas();
+  $("duas-pecas").querySelectorAll(".falta").forEach((campo) => campo.classList.remove("falta"));
+  $("duas-aviso").textContent = falta.length === 1 ? `Falta o tamanho: ${falta[0]}.` : "";
+  $("duas-pedir").textContent = falta.length === 2 ? "Escolher os tamanhos" : falta.length ? "Escolher o outro tamanho"
+    : `Adicionar as duas: ${dinheiro.format(pecasDuas.reduce((soma, { peca }) => soma + peca.preco, 0))}`;
+}
+
+$("duas-pedido").addEventListener("change", () => {
+  tamanhosDuas().forEach((tamanho, i) => { if (tamanho) guardarEscolhas(pecasDuas[i].peca, { tamanho }); });
+  atualizarDuas();
+});
+
+$("duas-pedido").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const tamanhos = tamanhosDuas();
+  const falta = faltaDuas();
+  if (falta.length) {
+    // diz o que falta e leva a pessoa até lá
+    $("duas-aviso").textContent = falta.length === 2 ? "Escolha o tamanho de cada peça." : `Falta o tamanho: ${falta[0]}.`;
+    const campos = [...$("duas-pecas").querySelectorAll("fieldset")];
+    campos.forEach((campo, i) => campo.classList.toggle("falta", !tamanhos[i]));
+    const campo = campos.find((_, i) => !tamanhos[i]);
+    campo.scrollIntoView({ block: "center", behavior: semMovimento.matches ? "auto" : "smooth" });
+    campo.querySelector("input").focus({ preventScroll: true });
+    return;
+  }
+  pecasDuas.forEach(({ peca, cor }, i) => incluir(peca, tamanhos[i], cor));
+  salvarPedido();
+  if (history.state?.duas !== undefined) history.replaceState({ lista: true }, "");
+  duas.close();
+  abrirLista();
+});
+
+botoesDuas.forEach((botao, i) => botao.addEventListener("click", () => abrirDuas(i)));
+$("fechar-duas").addEventListener("click", () => duas.close());
+duas.addEventListener("click", (evento) => { if (evento.target === duas) duas.close(); });
+
+/* ---------- Guardar e desenhar o pedido ---------- */
 
 function salvarPedido() {
   try { localStorage.setItem("lume-pedido", JSON.stringify(itensPedido)); } catch {}
@@ -994,7 +1074,7 @@ function marcarNoHistorico(estado) {
   const atual = history.state;
   if (desfazendo || JSON.stringify(atual) === JSON.stringify(estado)) return;
   // se outra janela acabou de fechar, aproveita o passo dela; as medidas ficam sobre a peça
-  if ((atual?.peca || atual?.lista) && !estado.medidas) return history.replaceState(estado, "");
+  if ((atual?.peca || atual?.lista || atual?.duas !== undefined) && !estado.medidas) return history.replaceState(estado, "");
   // ao fechar, a página fica onde está, mesmo se o endereço tiver #roupas ou #sobre
   history.scrollRestoration = "manual";
   history.pushState(estado, "");
@@ -1007,6 +1087,8 @@ function acertarJanelas() {
   if (!estado.medidas && medidas.matches(":modal")) mostrarMedidas(false);
   if (!estado.lista && lista.open) lista.close();
   if (!peca && modal.open) modal.close();
+  if (estado.duas === undefined && duas.open) duas.close();
+  if (botoesDuas[estado.duas] && !duas.open) abrirDuas(estado.duas);
   if (peca && !modal.open) abrirModal(peca, null, estado.daCapa);
   if (peca && estado.medidas) mostrarMedidas(true);
   if (estado.lista) abrirLista();
@@ -1014,13 +1096,14 @@ function acertarJanelas() {
 
 function aoFechar(janela, chave) {
   janela.addEventListener("close", () => {
-    if (janela.open || desfazendo || !history.state?.[chave]) return;
+    if (janela.open || desfazendo || history.state?.[chave] === undefined) return;
     desfazendo = true;
     history.back();
   });
 }
 aoFechar(modal, "peca");
 aoFechar(lista, "lista");
+aoFechar(duas, "duas");
 aoFechar(medidas, "medidas");
 medidas.addEventListener("close", () => { if (!medidas.open) mostrarMedidas(false); }); // fechou com Esc
 

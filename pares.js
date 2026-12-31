@@ -8,12 +8,14 @@
   const pares = [...secao.querySelectorAll(".par")];
 
   // Onde cada par começa na página. Não dá para medir o próprio par: preso, ele acompanha a tela.
-  const lugar = (i) => secao.getBoundingClientRect().top + scrollY + pares.slice(0, i).reduce((soma, par) => soma + par.offsetHeight, 0);
+  const lugar = (i) => secao.getBoundingClientRect().top + scrollY
+    + pares.slice(0, i).reduce((soma, par) => soma + par.offsetHeight + parseFloat(getComputedStyle(par).marginBottom), 0);
 
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     // Se o par for mais alto que a tela, ele só para depois de mostrar os botões.
     const prender = () => pares.forEach((par) => { par.style.top = `${Math.min(0, innerHeight - par.offsetHeight)}px`; });
     pares.forEach((par) => par.classList.add("empilhado"));
+    secao.classList.add("empilhada");
     prender();
 
     const sombras = pares.slice(1).map((par, i) => {
@@ -58,6 +60,7 @@
       medir.disconnect();
       secao.removeEventListener("focusin", mostrar);
       sombras.forEach(({ sombra }) => sombra.remove());
+      secao.classList.remove("empilhada");
       pares.forEach((par) => { par.classList.remove("empilhado"); par.style.top = ""; });
     };
   });

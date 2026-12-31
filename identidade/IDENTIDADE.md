@@ -300,7 +300,7 @@ O atalho some em telas com até 520 px de altura.
 - As capas usam dois arquivos: a foto e um recorte da modelo com fundo transparente, que fica por cima do título.
 - As outras cores de uma peça são a mesma foto recolorida.
 - As fotos do catálogo vêm do Unsplash. O endereço de cada uma está no `script.js`, em `fonte`.
-- As fotos das capas do topo foram geradas com o Gemini.
+- As fotos das capas do topo e a da página dupla ("Roupa boa é…") foram geradas com o Gemini.
 - Os arquivos originais, que o site não carrega, estão em `imagens/originais`.
 
 ## 8. Animações

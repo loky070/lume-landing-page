@@ -82,7 +82,7 @@ const CORES = {
 // - estudio: descrição da foto de capa, para as peças que têm uma em /imagens/hero
 //   (id + "-celular-640.webp" e "-celular-900.webp", "-celular-1200.webp" e "-mini.webp"). Ela aparece no modal junto da foto do catálogo.
 // - fonte: página original da foto do catálogo no Unsplash.
-//   As fotos de capa (/imagens/hero) foram geradas com o Gemini.
+//   As fotos de capa (/imagens/hero) e a da página dupla (/imagens/pagina-dupla.webp) foram geradas com o Gemini.
 const PECAS = [
   { id: "vestido-coral", nome: "Vestido chemise", tipo: "Vestidos", preco: 339, tamanhos: LETRAS, cores: ["Coral", "Off-white", "Oliva"],
     descricao: "Chemise de manga curta com botões, bolsos na frente e faixa para amarrar na cintura.",

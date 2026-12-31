@@ -28,7 +28,7 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não precisa instala
 
 ## Feito com
 
-HTML, CSS e JavaScript. As cenas que acompanham a rolagem (pôster, combinações, forro e ficha do pedido) usam o [GSAP](https://gsap.com) com o ScrollTrigger, que ficam na pasta `bibliotecas`.
+HTML, CSS e JavaScript. As cenas que acompanham a rolagem (pôster, combinações, forro, ficha do pedido e troca de seções) usam o [GSAP](https://gsap.com) com o ScrollTrigger, que ficam na pasta `bibliotecas`.
 
 ## Como foi feito
 

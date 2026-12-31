@@ -522,7 +522,7 @@ html:where(.pronta) { scroll-behavior: smooth; }
 }
 
 /* O forro do casaco: duas folhas de papel. O forro.js põe a aba fechada sobre a foto e a levanta uma vez */
-.forro { --tinta: var(--rosa-antigo); --fundo: var(--vinho); --l: min(100vw - 2 * var(--margem), 560px); --a: min(36svh, calc(var(--l) * .95)); position: relative; display: grid; justify-content: center; gap: 14px; overflow-x: clip; padding: 56px var(--margem); background: var(--fundo); color: var(--tinta); }
+.forro { --tinta: var(--rosa-antigo); --fundo: var(--vinho); --l: min(100vw - 2 * var(--margem), 560px); --a: min(36svh, calc(var(--l) * .95)); position: relative; display: grid; justify-content: center; gap: 14px; align-content: center; min-height: 100vh; min-height: 100svh; overflow-x: clip; padding: 56px var(--margem); background: var(--fundo); color: var(--tinta); }
 .forro :focus-visible { outline-color: var(--tinta); }
 .forro .comprar { position: relative; z-index: 1; gap: 12px; padding: 0 18px; } /* a aba passa por baixo do botão */
 .forro-folhas { position: relative; display: grid; grid-template-rows: var(--a) var(--a); width: var(--l); }
@@ -539,7 +539,7 @@ html:where(.pronta) { scroll-behavior: smooth; }
 .forro-face .forro-foto { object-position: 50% 45%; }
 .forro-luz { inset: 0; background: #000; opacity: 0; }
 @media (min-width: 820px) {
-  .forro { --a: max(min(66svh, 48vw), 320px); --l: calc(var(--a) * .75); align-content: center; min-height: 100svh; }
+  .forro { --a: max(min(66svh, 48vw), 320px); --l: calc(var(--a) * .75); }
   .forro-folhas { grid-template: var(--a) / var(--l) var(--l); width: auto; }
   .forro :is(h2, .forro-antes) { font-size: calc(var(--l) * .3); }
   .forro-papel, .forro-antes { padding: calc(var(--l) * .07); }
@@ -574,6 +574,10 @@ a.botao { display: grid; place-items: center; text-align: center; text-decoratio
 .ficha strong { display: block; font-weight: 600; }
 .ficha .ficha-total { display: flex; justify-content: space-between; margin-top: 8px; font-size: var(--texto-maior); font-weight: 600; }
 
+/* Troca de seção (folhas.js): a que chega fica por cima e faz sombra na anterior */
+.por-cima { position: relative; z-index: 1; }
+.folha-borda { position: absolute; inset: auto 0 100%; height: 26svh; background: linear-gradient(to top, rgb(75 14 27 / .36), rgb(75 14 27 / .1) 40%, transparent); opacity: 0; pointer-events: none; }
+
 /* Sobre nós: carta */
 .carta { --tinta: var(--giz); --fundo: var(--azul-cobalto); padding: 40px 0 56px; }
 .ola { margin-left: -.03em; font: 900 min(62vw, 24rem) / .82 var(--titulo); letter-spacing: -.03em; white-space: nowrap; }
@@ -584,16 +588,32 @@ a.botao { display: grid; place-items: center; text-align: center; text-decoratio
 .assinatura { display: block; height: 44px; aspect-ratio: 3176 / 1014; margin-top: 32px; }
 
 /* ---------- Contracapa: Faça a sua capa ---------- */
-.monte { position: relative; display: grid; gap: 28px; padding: clamp(48px, 6vw, 96px) var(--margem) 40px; background: var(--rosa-antigo); color: var(--vinho); }
-.monte :focus-visible { outline-color: var(--vinho); }
-.monte h2 { font: 900 clamp(5rem, 24vw, 9rem) / var(--entre-titulo) var(--titulo); letter-spacing: -.02em; }
+/* As cores são as da capa que está na mesa (CAPAS, no script.js); estas são as da primeira.
+   Tudo cabe em uma tela: --letra é o título, --pe o espaço embaixo, e a capa fica com o que sobrar. */
+.monte {
+  --cinza-casaco: #cfd8d5; --camel: #cba57a; /* tirados das fotos */
+  --fundo: var(--cinza-casaco); --tinta: var(--verde-garrafa);
+  --letra: min(24vw, 10.5svh); --pe: 24px;
+  position: relative; display: grid; grid-template-rows: auto 1fr auto; align-items: center; gap: 18px;
+  min-height: 100vh; min-height: 100svh; padding: 28px var(--margem) var(--pe);
+  background: var(--fundo); color: var(--tinta);
+}
+.tem-pedido .monte { --pe: 96px; } /* lugar da barra "Ver pedido" */
+.monte.mudando, .monte.mudando .botao { transition: background-color .8s, color .8s, box-shadow .8s; }
+.monte :focus-visible { outline-color: var(--tinta); }
+.monte .botao { padding: 8px 12px; background: var(--tinta); color: var(--fundo); font-size: var(--texto); line-height: 1.25; }
+.monte .botao-linha { background: none; box-shadow: inset 0 0 0 2px var(--tinta); color: var(--tinta); }
+@media (hover: hover) {
+  .monte .botao:hover { background: var(--fundo); color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+  .monte .botao-linha:hover { background: var(--tinta); color: var(--fundo); }
+}
+.monte h2 { font: 900 var(--letra) / var(--entre-titulo) var(--titulo); letter-spacing: -.02em; }
 .monte h2 span { display: block; white-space: nowrap; }
-.monte-texto p { max-width: 34ch; margin-top: 18px; font-size: var(--texto-maior); }
-.monte-botoes { display: grid; gap: 10px; }
-.botao-linha { background: none; box-shadow: inset 0 0 0 2px var(--vinho); color: var(--vinho); }
+.monte-texto p { max-width: 34ch; margin-top: 10px; line-height: 1.4; }
+.monte-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 /* A capa se mede por ela mesma (cqw), então fica igual em qualquer tamanho */
-.mesa { position: relative; width: min(100%, 78svh); min-width: min(100%, 280px); aspect-ratio: 3 / 4; margin-inline: auto; overflow: hidden; }
+.mesa { position: relative; width: min(100%, (100svh - 1.68 * var(--letra) - 180px - var(--pe)) * .75); min-width: 186px; aspect-ratio: 3 / 4; margin-inline: auto; overflow: hidden; }
 .revista { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; color: var(--tinta); isolation: isolate; will-change: transform; background: var(--vinho); }
 .revista img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .revista-logo { position: absolute; left: 4%; top: 3%; width: 92%; aspect-ratio: 2781 / 1014; }
@@ -854,11 +874,12 @@ legend span { font-weight: 400; }
   .carta-papel h2 { font-size: min(7vw, 13svh); }
   .assinatura { height: clamp(30px, 6svh, 56px); }
 
-  .monte { grid-template: "texto mesa" 1fr "botoes mesa" auto / 1.25fr 1fr; gap: 24px clamp(32px, 5vw, 80px); --topo: clamp(24px, 6svh, 64px); height: calc(100svh - 40px); min-height: 500px; padding-block: var(--topo) 40px; }
-  .monte h2 { font-size: min(14.2vw, 27svh); }
+  .monte { grid-template: "texto mesa" 1fr "botoes mesa" auto / 1.25fr 1fr; gap: 24px clamp(32px, 5vw, 80px); --topo: clamp(24px, 6svh, 64px); --letra: min(14.2vw, 27svh); --pe: var(--topo); align-items: start; height: 100svh; min-height: 500px; padding-block: var(--topo) var(--pe); }
+  .monte-texto p { margin-top: 18px; font-size: var(--texto-maior); }
+  .monte .botao { font-size: var(--texto-maior); }
   .monte-texto { grid-area: texto; }
-  .monte-botoes { grid-area: botoes; width: min(100%, 340px); }
-  .mesa { grid-area: mesa; align-self: end; --lado: min(100%, (100svh - var(--topo) - 80px) * .75); width: var(--lado); width: round(down, var(--lado), 12px); min-width: 324px; }
+  .monte-botoes { grid-area: botoes; grid-template-columns: 1fr; width: min(100%, 340px); }
+  .mesa { grid-area: mesa; align-self: end; --lado: min(100%, (100svh - var(--topo) - var(--pe)) * .75); width: var(--lado); width: round(down, var(--lado), 12px); min-width: 324px; }
 
   .rodape { padding-block: 36px 16px; }
   .rodape > h2 { min-height: 1em; font-size: clamp(3.4rem, 5.4vw, 6rem); }
@@ -929,7 +950,9 @@ legend span { font-weight: 400; }
 /* tela em pé: as páginas ficam da altura do conteúdo */
 @media (min-width: 820px) and (max-aspect-ratio: 1/1) {
   .como-pedir { min-height: 0; padding-bottom: 20svh; }
-  .monte { height: auto; min-height: 0; }
+  .monte { grid-template: "texto" auto "mesa" 1fr "botoes" auto / 1fr; --letra: min(20vw, 10.5svh); --pe: 40px; }
+  .monte-botoes { grid-template-columns: 1fr 1fr; width: 100%; }
+  .mesa { --lado: min(100%, (100svh - 1.68 * var(--letra) - var(--topo) - 190px - var(--pe)) * .75); align-self: center; }
   .carta { height: 70svh; }
   .ola { bottom: 3svh; font-size: 44vw; }
   .carta-papel { width: 52vw; font-size: var(--texto-maior); }

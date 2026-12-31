@@ -1023,17 +1023,18 @@ desenharPedido();
 
 /* ---------- Encaixe das telas, só no computador ---------- */
 
-// Capa, editorial, "Como pedir", "Sobre nós" e contracapa ocupam uma tela cada.
+// Capa, editorial, forro, "Como pedir", "Sobre nós" e contracapa ocupam uma tela cada.
 // Se a rolagem para perto do começo de uma delas, a página termina o caminho.
-// Só ajuda no sentido em que a pessoa já ia: quem está saindo de uma tela nunca é puxado de volta.
-const telas = document.querySelectorAll(".hero, .editorial, .como-pedir, .carta, .monte");
+// Só ajuda no sentido em que a pessoa já ia: quem está saindo de uma tela não é puxado de volta.
+// A exceção é a sobra: se faltou ou passou só um fio da tela, ela se acerta.
+const telas = document.querySelectorAll(".hero, .editorial, .forro, .como-pedir, .carta, .monte");
 const telaLarga = matchMedia("(min-width: 820px) and (hover: hover)");
 let parada = scrollY; // onde a página estava antes deste movimento
 let rolando = false; // a pessoa rolou (e não um link ou filtro)
 
 addEventListener("wheel", (evento) => { if (!evento.ctrlKey) rolando = true; }, { passive: true });
 addEventListener("keydown", (evento) => {
-  if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(evento.key)) rolando = true;
+  if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(evento.key)) rolando = "tecla";
 });
 addEventListener("pointerdown", (evento) => { rolando = evento.target === document.documentElement; }); // barra de rolagem
 
@@ -1041,6 +1042,7 @@ function encaixar() {
   const andou = scrollY - parada;
   parada = scrollY;
   if (!rolando || !andou) return;
+  const porTecla = rolando === "tecla"; // as setas andam pouco: acertar a sobra não as deixaria sair do lugar
   rolando = false;
   if (!telaLarga.matches || document.querySelector("dialog:modal")) return;
 
@@ -1049,7 +1051,9 @@ function encaixar() {
     const margem = parseFloat(getComputedStyle(tela).scrollMarginTop) || 0; // a carta para um pouco abaixo do topo
     const falta = (tela.getBoundingClientRect().top - margem) * sentido; // negativo: passou do começo
     const faltava = falta + Math.abs(andou);
-    if (Math.abs(falta) < 2 || faltava < 3) continue; // já está encaixada, ou saiu dela agora
+    if (Math.abs(falta) < 2) continue; // já está encaixada
+    const sobra = !porTecla && Math.abs(falta) < innerHeight * 0.06;
+    if (faltava < 3 && !sobra) continue; // saiu dela agora
     if (falta < innerHeight * 0.25 && falta > innerHeight * -0.12) {
       scrollTo({ top: Math.ceil(scrollY + falta * sentido + 0.5), behavior: semMovimento.matches ? "instant" : "smooth" });
       return;
@@ -1141,44 +1145,45 @@ document.querySelectorAll("[data-abrir]").forEach((botao) => {
 // Uma capa por peça. A foto e o recorte da modelo ficam em /imagens/capas
 // (id + ".webp" e id + "-modelo.webp"). Cada chamada tem título e complemento;
 // duas são sorteadas a cada vez.
+// "pagina": fundo e letras da seção, tirados da foto. O fundo é sempre claro, para se separar da carta azul e do rodapé vinho.
 const CAPAS = [
-  { id: "casaco-cinza", tintaEdicao: "--giz", tinta: "--verde-garrafa", falas: [
+  { id: "casaco-cinza", pagina: ["--cinza-casaco", "--verde-garrafa"], tintaEdicao: "--giz", tinta: "--verde-garrafa", falas: [
     ["Cinza nada básico", "vai com o armário inteiro"],
     ["Longo e marcante", "com cinto para fechar"],
     ["Cabe um tricô", "e ainda sobra espaço"],
     ["Abotoe duas vezes", "ou jogue nos ombros"]
   ] },
-  { id: "calca-branca", fundo: "--verde-garrafa", tinta: "--marfim", falas: [
+  { id: "calca-branca", pagina: ["--marfim", "--verde-garrafa"], fundo: "--verde-garrafa", tinta: "--marfim", falas: [
     ["Ande como quem chega", "perna ampla, passo leve"],
     ["Cintura lá em cima", "perna ampla até o tornozelo"],
     ["Conforto com pose", "para o dia inteiro"],
     ["Salto ou tênis?", "os dois"]
   ] },
-  { id: "blazer-off-white", tinta: "--azul-cobalto", falas: [
+  { id: "blazer-off-white", pagina: ["--marfim", "--azul-cobalto"], tinta: "--azul-cobalto", falas: [
     ["Cintura no lugar", "um botão resolve"],
     ["Sorria, é off-white", "clareia qualquer look"],
     ["Reunião às nove", "festa às nove da noite"],
     ["Alfaiataria leve", "sem cara de escritório"]
   ] },
-  { id: "casaco-rosado", fundo: "--vinho", tinta: "--rosa-antigo", falas: [
+  { id: "casaco-rosado", pagina: ["--rosa-antigo", "--vinho"], fundo: "--vinho", tinta: "--rosa-antigo", falas: [
     ["Rosa também é neutro", "combina com quase tudo"],
     ["O forro rouba a cena", "coral, a cada passo"],
     ["Frio com charme", "bolsos grandes e gola alta"],
     ["Entre e fique", "ninguém vai querer tirar"]
   ] },
-  { id: "sobretudo-camel", tinta: "--vinho", falas: [
+  { id: "sobretudo-camel", pagina: ["--camel", "--vinho"], tinta: "--vinho", falas: [
     ["Camel para sempre", "não sai do armário"],
     ["Uma camada só", "e o frio está resolvido"],
     ["Vista e saia", "ele faz o look sozinho"],
     ["Mãos nos bolsos", "pose pronta"]
   ] },
-  { id: "blazer-branco", fundo: "--azul-cobalto", corpo: "12cqw", tinta: "--giz", falas: [
+  { id: "blazer-branco", pagina: ["--giz", "--azul-cobalto"], fundo: "--azul-cobalto", corpo: "12cqw", tinta: "--giz", falas: [
     ["Branco que ilumina", "do café da manhã ao jantar"],
     ["Manga para mostrar", "franzida, com laço no punho"],
     ["Aberto ou fechado", "fica bonito dos dois jeitos"],
     ["Um só, muitos looks", "com jeans ou alfaiataria"]
   ] },
-  { id: "casaco-camel", tinta: "--rosa-antigo", falas: [
+  { id: "casaco-camel", pagina: ["--rosa-antigo", "--verde-garrafa"], tinta: "--rosa-antigo", falas: [
     ["Nos ombros, sim", "o jeito mais bonito de usar"],
     ["Lapela de respeito", "com bolsos de aba"],
     ["Do verde ao preto", "combina com tudo"],
@@ -1246,7 +1251,13 @@ async function montarCapa(avisar) {
   revista = nova.folha;
   capaMontada = nova.capa;
   mesa.prepend(nova.folha);
-  if (!sai) assentarMesa();
+  assentarMesa();
+
+  // a página acompanha a capa; as cores passam de uma para a outra enquanto a folha vira
+  const pagina = $("monte");
+  pagina.classList.toggle("mudando", Boolean(sai) && !semMovimento.matches);
+  pagina.style.setProperty("--fundo", `var(${nova.capa.pagina[0]})`);
+  pagina.style.setProperty("--tinta", `var(${nova.capa.pagina[1]})`);
   $("ver-peca").textContent = `Ver ${nova.peca.tipo === "Calças" ? "a" : "o"} ${nova.peca.nome.toLowerCase()}`;
   $("ver-peca").onclick = () => abrirModal(nova.peca, null, true);
   if (avisar) $("monte-aviso").textContent = `Capa com ${nova.peca.nome.toLowerCase()}`;
@@ -1267,6 +1278,7 @@ async function montarCapa(avisar) {
   } else {
     sai?.remove();
   }
+  pagina.classList.remove("mudando");
   assentarMesa();
   proxima = proximaCapa(); // já carrega a seguinte
   montando = false;

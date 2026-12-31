@@ -215,7 +215,8 @@ diagramar(itens.map(({ li }) => li));
 function mostrarInicioDoCatalogo() {
   const barra = $("filtros").getBoundingClientRect();
   if (barra.top > 0) return;
-  scrollBy({ top: $("grade").getBoundingClientRect().top - barra.height - 12, behavior: "instant" });
+  const destino = scrollY + $("grade").getBoundingClientRect().top - barra.height - 12;
+  scrollTo({ top: destino, behavior: "instant" });
 }
 
 /* ---------- Capas do hero ---------- */
@@ -670,7 +671,12 @@ let desfazendo = false;
 function marcarNoHistorico() {
   if (desfazendo || history.state?.peca === pecaAberta.id) return;
   // se outra peça acabou de fechar, aproveita o passo dela
-  history[history.state?.peca ? "replaceState" : "pushState"]({ peca: pecaAberta.id, daCapa: verEstudio }, "");
+  const estado = { peca: pecaAberta.id, daCapa: verEstudio };
+  if (history.state?.peca) return history.replaceState(estado, "");
+  // ao fechar, a página fica onde está, mesmo se o endereço tiver #roupas ou #sobre
+  history.scrollRestoration = "manual";
+  history.pushState(estado, "");
+  history.scrollRestoration = "auto";
 }
 
 function acertarModal() {

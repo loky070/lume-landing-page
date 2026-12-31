@@ -26,6 +26,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 body {
   margin: 0;
+  overflow-anchor: none; /* ao filtrar, o navegador não reposiciona a página por conta própria */
   background: var(--branco);
   color: var(--grafite);
   font: 400 1rem/1.6 "Kumbh Sans", "Century Gothic", "Segoe UI", sans-serif;

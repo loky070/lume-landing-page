@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lume | Roupas femininas</title>
+  <meta name="description" content="Blazers, casacos, vestidos e calças em cores que combinam entre si. Escolha e peça pelo WhatsApp.">
+  <meta name="theme-color" content="#0b3f94">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@200..700&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Marca a primeira visita antes de a página aparecer
+    try {
+      if (!localStorage.getItem("lume-visitou")) {
+        document.documentElement.classList.add("primeira-visita");
+        localStorage.setItem("lume-visitou", "1");
+      }
+    } catch (erro) {}
+  </script>
+</head>
+<body>
+  <a class="pular" href="#roupas">Pular para as roupas</a>
+
+  <!-- Logo: a pequena tem traços finos reforçados (até uns 60 px de altura). Arquivos na pasta /logo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo-grande" viewBox="0 0 2781 1014"><path fill="currentColor" fill-rule="evenodd" d="M320,0v17l-62,0v966l120,0c113,0 192,-132.6 208.4,-265.3c-0.3,-5.5 -0.4,-11.1 -0.4,-16.7h0v-684l-62,0v-17h320v17h-62v683c0,180 52.9,270 139.3,270c124.4,0 200.7,-96 200.7,-270v-683h-62v-17h410.5l162.4,658.6l261.1,-658.6h850v258h-13.6c-4.8,-116.1 -73.5,-241 -179.9,-241l-139.5,0v459.5h139.1c49.7,0 71.9,-53.7 76.7,-111.5h13.6v240h-13.6c-4.8,-57.8 -27,-111.5 -76.7,-111.5l-139.1,0v489.5l155,0c118.3,0 196.6,-148 201.4,-283h13.6v300h-932v-17h62v-966l-3.3,0l-389.7,983h-20.4l-229.6,-931.1v914.1l62,0v17h-141v-17h62v-966l-112,0v684c-0.4,185.5 -121.9,313 -276.5,313c-109.2,0 -218.5,-79.9 -259.5,-205.2v191.2h-603v-17h62v-966l-62,0v-17zM2215,17l-108,0v966l108,0z"/></symbol>
+    <symbol id="logo" viewBox="0 0 3176 1014"><path fill="currentColor" fill-rule="evenodd" d="M333,0v72l-64,0v856h180c132,0 162.2,-115 182.4,-268h7.6v-588l-64,0v-72h333v72l-64,0v608c0,192 66.5,242 175,242c114.7,0 185,-56.4 185,-242v-608h-64v-72h505.6l199.8,671.1l268.6,-671.1h1020v275.2h-57.6c-20.2,-123.8 -35.6,-203.2 -149.4,-203.2l-171,0v377h138c67.3,0 62.9,-30.3 78.3,-114h44.1v300h-44.1c-15.4,-83.7 -11,-114 -78.3,-114h-138v407h190c126.5,0 152.2,-104 172.4,-248h57.6v320h-1054v-72h64v-856l-14.4,0l-371.4,928h-86.4l-225.8,-758.2v686.2l64,0v72h-200v-72h64v-856l-140,0v609c-0.5,197.9 -140.4,333 -318.5,333c-104.5,0 -209,-58.4 -268.5,-154.6v140.6h-689v-72h64v-856l-64,0v-72zM2551,72l-160,0v856h160z"/></symbol>
+  </svg>
+
+  <!-- Abertura: só na primeira visita -->
+  <div class="abertura" aria-hidden="true"><svg><use href="#logo-grande"/></svg></div>
+
+  <main>
+    <section class="hero" id="inicio" data-capa="0" aria-label="Destaques da edição">
+      <h1 class="so-leitor">Lume, roupas femininas</h1>
+      <header class="topo">
+        <a class="marca" href="#inicio" aria-label="Lume, voltar ao início">
+          <svg aria-hidden="true"><use href="#logo"/></svg>
+        </a>
+        <p class="edicao">Edição 01</p>
+        <nav aria-label="Principal">
+          <a href="#roupas">Roupas</a>
+          <a href="#sobre">Sobre nós</a>
+          <button type="button" data-ver-pedido hidden></button>
+        </nav>
+      </header>
+
+      <!-- Fotos das capas geradas com o Gemini -->
+      <div class="capas" id="capas">
+          <article class="capa capa-blazer atual" data-nome="Blazer leve">
+            <div class="palco"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/blazer-branco-celular-640.webp 640w, imagens/hero/blazer-branco-celular-900.webp 900w, imagens/hero/blazer-branco-celular-1200.webp 1200w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/blazer-branco-2000.webp" srcset="imagens/hero/blazer-branco-2000.webp 2000w, imagens/hero/blazer-branco-2880.webp 2880w" sizes="max(125vw, 222vh)" alt="Modelo com blazer branco de mangas franzidas sobre fundo azul" fetchpriority="high" decoding="sync">
+            </picture></div>
+            <h2><span>Leve e</span> <span>solto</span></h2>
+            <div class="palco palco-modelo" aria-hidden="true"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/blazer-branco-celular-640-modelo.webp 640w, imagens/hero/blazer-branco-celular-900-modelo.webp 900w, imagens/hero/blazer-branco-celular-1200-modelo.webp 1200w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/blazer-branco-2000-modelo.webp" srcset="imagens/hero/blazer-branco-2000-modelo.webp 2000w, imagens/hero/blazer-branco-2880-modelo.webp 2880w" sizes="max(125vw, 222vh)" alt="" fetchpriority="high" decoding="sync">
+            </picture></div>
+            <ul class="chamadas">
+              <li><strong>Tecido leve</strong> <span>não pesa nos dias quentes</span></li>
+              <li><strong>Manga franzida</strong> <span>com laço no punho</span></li>
+              <li><strong>Caimento solto</strong> <span>vai aberto ou fechado</span></li>
+            </ul>
+            <button class="comprar" type="button" data-abrir="blazer-branco"><span>Ver o blazer leve <small>Você pede pelo WhatsApp</small></span> <span>R$ 429,00</span></button>
+          </article>
+          <article class="capa capa-casaco" data-nome="Casaco reto">
+            <div class="palco"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/casaco-rosado-celular-640.webp 640w, imagens/hero/casaco-rosado-celular-900.webp 900w, imagens/hero/casaco-rosado-celular-1200.webp 1200w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/casaco-rosado-2000.webp" srcset="imagens/hero/casaco-rosado-2000.webp 2000w, imagens/hero/casaco-rosado-2880.webp 2880w" sizes="max(125vw, 222vh)" alt="Modelo com casaco rosado longo e forro coral sobre fundo vinho" fetchpriority="low" decoding="sync">
+            </picture></div>
+            <h2><span>Para o</span> <span>frio</span></h2>
+            <div class="palco palco-modelo" aria-hidden="true"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/casaco-rosado-celular-640-modelo.webp 640w, imagens/hero/casaco-rosado-celular-900-modelo.webp 900w, imagens/hero/casaco-rosado-celular-1200-modelo.webp 1200w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/casaco-rosado-2000-modelo.webp" srcset="imagens/hero/casaco-rosado-2000-modelo.webp 2000w, imagens/hero/casaco-rosado-2880-modelo.webp 2880w" sizes="max(125vw, 222vh)" alt="" fetchpriority="low" decoding="sync">
+            </picture></div>
+            <ul class="chamadas">
+              <li><strong>Tecido encorpado</strong> <span>para os dias frios</span></li>
+              <li><strong>Forro coral</strong> <span>aparece no movimento</span></li>
+              <li><strong>Caimento reto</strong> <span>passa do joelho</span></li>
+            </ul>
+            <button class="comprar" type="button" data-abrir="casaco-rosado"><span>Ver o casaco reto <small>Você pede pelo WhatsApp</small></span> <span>R$ 599,00</span></button>
+          </article>
+          <article class="capa capa-calca" data-nome="Calça ampla">
+            <div class="palco"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/calca-branca-celular-640.webp 640w, imagens/hero/calca-branca-celular-900.webp 900w, imagens/hero/calca-branca-celular-1200.webp 1200w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/calca-branca-2000.webp" srcset="imagens/hero/calca-branca-2000.webp 2000w, imagens/hero/calca-branca-2880.webp 2880w" sizes="max(125vw, 222vh)" alt="Modelo caminhando com calça ampla clara sobre fundo verde" fetchpriority="low" decoding="sync">
+            </picture></div>
+            <h2><span>Alta e</span> <span>fluida</span></h2>
+            <div class="palco palco-modelo" aria-hidden="true"><picture>
+              <source media="(max-aspect-ratio: 4/5)" srcset="imagens/hero/calca-branca-celular-640-modelo.webp 640w, imagens/hero/calca-branca-celular-900-modelo.webp 900w, imagens/hero/calca-branca-celular-1200-modelo.webp 1200w" sizes="max(100vw, 57vh)">
+              <img src="imagens/hero/calca-branca-2000-modelo.webp" srcset="imagens/hero/calca-branca-2000-modelo.webp 2000w, imagens/hero/calca-branca-2880-modelo.webp 2880w" sizes="max(125vw, 222vh)" alt="" fetchpriority="low" decoding="sync">
+            </picture></div>
+            <ul class="chamadas">
+              <li><strong>Tecido fluido</strong> <span>acompanha o passo</span></li>
+              <li><strong>Cintura alta</strong> <span>alonga as pernas</span></li>
+              <li><strong>Perna ampla</strong> <span>do quadril à barra</span></li>
+            </ul>
+            <button class="comprar" type="button" data-abrir="calca-branca"><span>Ver a calça ampla <small>Você pede pelo WhatsApp</small></span> <span>R$ 289,00</span></button>
+          </article>
+      </div>
+
+      <div class="miniaturas" id="miniaturas" role="group" aria-label="Trocar de peça">
+        <button type="button" aria-pressed="true" aria-label="Blazer leve"><img src="imagens/hero/blazer-branco-mini.webp" width="152" height="194" alt=""></button>
+        <button type="button" aria-pressed="false" aria-label="Casaco reto"><img src="imagens/hero/casaco-rosado-mini.webp" width="152" height="194" alt=""></button>
+        <button type="button" aria-pressed="false" aria-label="Calça ampla"><img src="imagens/hero/calca-branca-mini.webp" width="152" height="194" alt=""></button>
+      </div>
+      <p class="so-leitor" id="capa-aviso" aria-live="polite"></p>
+    </section>
+
+    <section class="catalogo" id="roupas">
+      <h2 class="so-leitor">Roupas</h2>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de roupa"></div>
+      <p class="so-leitor" id="resultado" aria-live="polite"></p>
+      <ul class="grade" id="grade"></ul>
+    </section>
+
+    <!-- Página dupla. Foto gerada com o Gemini -->
+    <section class="dupla">
+      <img src="imagens/pagina-dupla.webp" width="1200" height="1600" loading="lazy"
+           alt="Modelo caminhando com calça ampla clara e camisa escura sobre fundo verde">
+      <div class="dupla-texto">
+        <p class="dupla-frase"><span>Roupa boa</span> <span>é a que você</span> <span>veste muitas</span> <span>vezes.</span></p>
+        <button class="comprar" type="button" data-abrir="calca-branca"><span>Ver a calça ampla</span> <span>R$ 289,00</span></button>
+      </div>
+    </section>
+
+    <!-- Faça a sua capa: as fotos e chamadas ficam em CAPAS, no script.js -->
+    <section class="monte" id="monte" aria-labelledby="monte-titulo">
+      <div class="monte-texto">
+        <h2 id="monte-titulo">Faça a sua capa</h2>
+        <p>Toque no botão e veja outra peça na capa da Lume.</p>
+      </div>
+      <div class="mesa" id="mesa"></div>
+      <div class="monte-botoes">
+        <button class="botao" type="button" id="montar">Montar outra capa</button>
+        <button class="botao botao-linha" type="button" id="ver-peca">Ver a peça</button>
+      </div>
+      <p class="so-leitor" id="monte-aviso" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <!-- Sobre nós e rodapé: no computador, cabem juntos em uma tela -->
+  <div class="fim" id="sobre">
+    <section class="carta">
+      <h2>Sobre nós</h2>
+      <div class="carta-texto">
+        <p>Olá,</p>
+        <p>Fazemos poucas peças, em cores que combinam entre si. A ideia é você abrir o armário, pegar o que estiver na frente e sair bem vestida.</p>
+        <p>Esta é a nossa primeira edição. Escolha as peças, monte o pedido e envie pelo WhatsApp. A conversa continua por lá.</p>
+        <svg class="assinatura" role="img" aria-label="Lume"><use href="#logo"/></svg>
+      </div>
+    </section>
+
+    <!-- Preenchido pelo script.js, em LOJA -->
+    <footer class="rodape">
+      <div class="colunas" id="colunas"></div>
+      <div class="rodape-fim">
+        <ul class="redes" id="redes" aria-label="Lume nas redes"></ul>
+        <p>© 2026 Lume</p>
+        <a href="#inicio">Voltar ao topo</a>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-nome">
+    <div class="modal-corpo">
+      <button class="fechar" type="button" id="fechar" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.500"/></svg>
+      </button>
+      <div class="modal-quadro">
+        <div class="modal-foto" id="modal-foto"></div>
+        <button class="outra-foto" type="button" id="outra-foto" aria-label="Ver outra foto da peça" hidden></button>
+        <div class="atalho-cores" id="atalho-cores" role="group" aria-label="Ver em outra cor"></div>
+      </div>
+      <form class="modal-info" id="pedido" novalidate>
+        <h2 id="modal-nome"></h2>
+        <p class="modal-preco" id="modal-preco"></p>
+        <p class="compra" id="compra"></p>
+        <fieldset id="campo-tamanho">
+          <legend>Tamanho <span id="tamanho-escolhido"></span></legend>
+          <button class="ver-medidas" type="button" id="ver-medidas" aria-expanded="false" aria-controls="medidas">Ver medidas</button>
+          <div class="opcoes" id="tamanhos"></div>
+          <!-- No celular abre em tela cheia; no computador, aqui mesmo -->
+          <dialog class="medidas" id="medidas" aria-label="Medidas">
+            <button class="fechar" type="button" id="fechar-medidas" aria-label="Fechar medidas">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.500"/></svg>
+            </button>
+            <table>
+              <caption>Medidas do corpo, em centímetros</caption>
+              <thead id="medidas-topo"></thead>
+              <tbody id="medidas-linhas"></tbody>
+            </table>
+            <p>Meça com a fita justa, sem apertar. Entre dois tamanhos, escolha o maior.</p>
+          </dialog>
+        </fieldset>
+
+        <fieldset id="campo-cor">
+          <legend>Cor <span id="cor-escolhida"></span></legend>
+          <div class="opcoes" id="cores"></div>
+        </fieldset>
+
+        <p class="modal-descricao" id="modal-descricao"></p>
+
+        <div class="pedir">
+          <p id="aviso" aria-live="polite"></p>
+          <button class="botao" type="submit" id="pedir" aria-describedby="aviso">Escolher tamanho e cor</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Lista do pedido -->
+  <button class="ver-pedido" type="button" id="barra-pedido" data-ver-pedido hidden></button>
+
+  <dialog class="lista" id="lista" aria-labelledby="lista-titulo">
+    <button class="fechar" type="button" id="fechar-lista" aria-label="Fechar pedido">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.500"/></svg>
+    </button>
+    <h2 id="lista-titulo" tabindex="-1">Seu pedido</h2>
+    <p id="lista-vazia">Nenhuma peça por aqui. Escolha uma para começar.</p>
+    <ul class="lista-pecas" id="lista-pecas"></ul>
+    <div class="lista-fim">
+      <dl class="contas" id="contas" aria-live="polite"></dl>
+      <button class="botao" type="button" id="enviar">Enviar pelo WhatsApp<span class="so-leitor"> (abre em nova aba)</span></button>
+      <button class="botao botao-linha" type="button" id="continuar">Continuar escolhendo</button>
+    </div>
+  </dialog>
+
+  <!-- Ícones das redes: Simple Icons (domínio público, CC0) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="rede-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+    <symbol id="rede-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+    <symbol id="rede-pinterest" viewBox="0 0 24 24"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></symbol>
+    <symbol id="rede-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>

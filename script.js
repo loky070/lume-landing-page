@@ -854,6 +854,48 @@ new IntersectionObserver(([entrada]) => {
 
 desenharPedido();
 
+/* ---------- Encaixe das telas, só no computador ---------- */
+
+// Capa, página dupla, "Faça a sua capa" e "Sobre nós" ocupam uma tela cada.
+// Se a rolagem para perto do começo de uma delas, a página termina o caminho.
+// Só ajuda no sentido em que a pessoa já ia: quem está saindo de uma tela nunca é puxado de volta.
+const telas = document.querySelectorAll(".hero, .dupla, .monte, .fim");
+const telaLarga = matchMedia("(min-width: 820px) and (hover: hover)");
+let parada = scrollY; // onde a página estava antes deste movimento
+let rolando = false; // a pessoa rolou (e não um link ou filtro)
+
+addEventListener("wheel", (evento) => { if (!evento.ctrlKey) rolando = true; }, { passive: true });
+addEventListener("keydown", (evento) => {
+  if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(evento.key)) rolando = true;
+});
+addEventListener("pointerdown", (evento) => { rolando = evento.target === document.documentElement; }); // barra de rolagem
+
+function encaixar() {
+  const andou = scrollY - parada;
+  parada = scrollY;
+  if (!rolando || !andou) return;
+  rolando = false;
+  if (!telaLarga.matches || document.querySelector("dialog:modal")) return;
+
+  const sentido = Math.sign(andou);
+  for (const tela of telas) {
+    const falta = tela.getBoundingClientRect().top * sentido; // negativo: passou do começo
+    const faltava = falta + Math.abs(andou);
+    if (Math.abs(falta) < 2 || faltava < 3) continue; // já está encaixada, ou saiu dela agora
+    if (falta < innerHeight * 0.25 && falta > innerHeight * -0.12) {
+      scrollTo({ top: Math.ceil(scrollY + falta * sentido + 0.5), behavior: semMovimento.matches ? "instant" : "smooth" });
+      return;
+    }
+  }
+}
+
+if ("onscrollend" in window) {
+  addEventListener("scrollend", encaixar);
+} else {
+  let espera;
+  addEventListener("scroll", () => { clearTimeout(espera); espera = setTimeout(encaixar, 150); }, { passive: true });
+}
+
 /* ---------- Voltar do celular e do navegador ---------- */
 
 // O "voltar" fecha só o que está aberto (peça, medidas ou pedido), sem sair da página.
@@ -903,6 +945,12 @@ addEventListener("popstate", () => {
 });
 
 acertarJanelas(); // ao recarregar a página com algo aberto, ele volta aberto
+
+// Ao recarregar, o navegador volta para onde a pessoa estava. Com rolagem suave ele animaria essa volta
+// e poderia guardar uma posição do meio do caminho; por isso ela só é ligada depois.
+function ligarRolagemSuave() { setTimeout(() => document.documentElement.classList.add("pronta"), 100); }
+if (document.readyState === "complete") ligarRolagemSuave();
+else addEventListener("load", ligarRolagemSuave);
 
 document.querySelectorAll("[data-abrir]").forEach((botao) => {
   botao.addEventListener("click", () => abrirModal(PECAS.find((p) => p.id === botao.dataset.abrir), null, true));

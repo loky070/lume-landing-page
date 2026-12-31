@@ -18,7 +18,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
   scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
 }
@@ -338,6 +337,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .destaque .peca-foto img { position: absolute; inset: 0; }
 }
 
+/* rolagem suave só depois de abrir (ver script.js) */
+html:where(.pronta) { scroll-behavior: smooth; }
+
 /* ---------- Página dupla ---------- */
 .dupla { --tinta: var(--verde); --fundo: var(--marfim); background: var(--fundo); color: var(--tinta); }
 .dupla img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--verde); }
@@ -376,7 +378,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .revista-chamadas span { display: block; margin-top: 1.4cqw; font-size: max(11px, 2.9cqw); font-weight: 500; line-height: 1.2; }
 
 /* ---------- Sobre nós: carta da editora ---------- */
-.fim { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--cobalto); color: var(--giz); box-shadow: 0 -1px var(--cobalto); }
+.fim { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--cobalto); color: var(--giz); }
 .carta { flex: 1; padding: clamp(40px, 9vw, 72px) var(--margem) 32px; }
 .carta h2 { font: 900 clamp(4rem, 11vw, 11rem) / .8 var(--titulo); letter-spacing: -.02em; }
 .carta-texto { max-width: 34em; margin-top: 36px; font-size: clamp(1.15rem, 1rem + .7vw, 1.6rem); line-height: 1.5; }
@@ -589,15 +591,23 @@ legend span { font-weight: 400; }
   .edicao, .topo nav :is(a, button) { font-size: 1rem; }
   .topo nav { gap: 36px; }
 
-  .dupla { display: grid; grid-template-columns: 1fr 1fr; }
-  .dupla img { height: 100%; }
-  .dupla-texto { padding: clamp(40px, 5vw, 88px) clamp(32px, 4vw, 80px); }
-  .dupla-frase { line-height: .87; font-size: 11.3vw; }
+  /* 2px a mais em cada tela: com zoom, a borda cai no meio de um pixel e apareceria um fio da vizinha */
+  .fim { min-height: calc(100vh + 2px); min-height: calc(100svh + 2px); }
 
-  .monte { grid-template: "texto mesa" 1fr "botoes mesa" auto / 1fr 1fr; gap: 32px clamp(32px, 6vw, 96px); }
+  /* uma tela: a frase acompanha a largura e a altura da janela */
+  .dupla { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); height: calc(100vh + 2px); height: calc(100svh + 2px); min-height: 420px; }
+  .dupla img { height: 100%; aspect-ratio: auto; object-position: 50% 6%; }
+  .dupla { --topo: clamp(28px, 7svh, 80px); --pe: var(--topo); }
+  .tem-pedido .dupla { --pe: 94px; } /* lugar da barra "Ver pedido" */
+  .dupla-texto { gap: 24px; padding: var(--topo) clamp(32px, 4vw, 80px) var(--pe); }
+  .dupla-frase { line-height: .87; font-size: min((42vw - 8px) / 4.15, (100svh - var(--topo) - var(--pe) - 90px) / 3.5); }
+  .dupla-frase span { display: block; white-space: nowrap; }
+
+  .monte { grid-template: "texto mesa" 1fr "botoes mesa" auto / 1fr 1fr; gap: 24px clamp(32px, 6vw, 96px); --topo: clamp(24px, 5svh, 64px); height: calc(100vh + 2px); height: calc(100svh + 2px); min-height: 500px; padding-block: var(--topo); }
+  .monte h2 { font-size: min(8.6vw, 19svh, 10rem); }
   .monte-texto { grid-area: texto; }
   .monte-botoes { grid-area: botoes; width: min(100%, 340px); }
-  .mesa { grid-area: mesa; width: min(100%, 66svh); width: round(down, min(100%, 66svh), 12px); min-width: 336px; }
+  .mesa { grid-area: mesa; align-self: center; --lado: min(100%, (100svh - 2 * var(--topo)) * .75); width: var(--lado); width: round(down, var(--lado), 12px); min-width: 324px; }
 
   /* tudo em uma tela: letras e espaços acompanham também a altura da janela */
   .carta { display: grid; grid-template-columns: 1fr 1fr; align-content: center; padding-block: clamp(20px, 5svh, 72px); }

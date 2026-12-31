@@ -1,0 +1,60 @@
+# Lume
+
+Landing page de uma loja de roupas femininas, com visual de revista de moda. A pessoa escolhe as peças, monta o pedido e continua a compra pelo WhatsApp.
+
+> **A Lume é uma loja fictícia, criada para estudo.** Nada está à venda. Preços, frete, prazos, trocas, medidas, endereço e contatos são inventados, e os links do WhatsApp e das redes sociais abrem só a página inicial de cada serviço.
+
+![Capa do site no computador, com o título "Leve e solto" atrás da modelo de blazer branco](imagens/readme/computador.webp)
+
+![Quatro telas do celular: capa, catálogo, janela da peça e pedido](imagens/readme/celular.webp)
+
+## O que o site faz
+
+- **Capas que viram como papel:** três destaques no topo, trocados com um toque ou deslizando o dedo.
+- **Catálogo com filtros:** 12 peças, separadas por tipo de roupa.
+- **Janela da peça:** foto grande, cores, tamanhos e tabela de medidas.
+- **Pedido:** soma as peças, calcula o frete e leva para o WhatsApp.
+- **Faça a sua capa:** monta capas de revista com as peças da loja.
+- **Celular e computador:** o layout se adapta à tela.
+- **Acessibilidade:** uso pelo teclado, foco visível, textos para leitor de tela e versão sem animações para quem prefere.
+
+## Como abrir
+
+Baixe o projeto e abra o arquivo `index.html` no navegador. Não precisa instalar nada. A internet só é usada para carregar as fontes.
+
+## Feito com
+
+HTML, CSS e JavaScript, sem bibliotecas.
+
+## Como foi feito
+
+Projeto idealizado e dirigido por Luick Vieira Sousa, com uso de IA. O código e os textos foram escritos com o Claude Code, a partir das suas decisões de design, revisões e testes. As fotos das capas e da página "Roupa boa é…" foram geradas com o Gemini.
+
+## Onde mudar as coisas
+
+| Para mudar | Onde |
+|---|---|
+| Peças, preços, cores e tamanhos | `PECAS`, no `script.js` |
+| Link do WhatsApp | `LINK_PEDIDO`, no `script.js` |
+| Frete, prazos e dados da loja | Começo do `script.js` |
+| Cores e tamanhos de texto | Começo do `style.css` |
+
+Com um endereço `https://wa.me/55DDDNUMERO` em `LINK_PEDIDO`, a lista do pedido já vai escrita na mensagem.
+
+A identidade visual está documentada em [identidade/IDENTIDADE.md](identidade/IDENTIDADE.md).
+
+## Créditos
+
+**Fotos geradas com o Gemini:** capas do topo e página "Roupa boa é a que você veste muitas vezes."
+
+**Fotos do Unsplash:** [Vestido chemise](https://unsplash.com/photos/6_LidIGnJqU), [Casaco longo](https://unsplash.com/photos/DHKfrGIvb_w), [Blazer acinturado](https://unsplash.com/photos/RhwM8yiGzeo), [Calça ampla](https://unsplash.com/photos/0nbgOr6XyFY), [Vestido com cinto](https://unsplash.com/photos/qSA-x_pTHqQ), [Sobretudo clássico](https://unsplash.com/photos/DsKcWDk6NEU), [Blazer alongado](https://unsplash.com/photos/cgt4WTkCycM), [Calça pantalona](https://unsplash.com/photos/qX4pr5NoswM), [Casaco reto](https://unsplash.com/photos/wrNvb91xj4Q), [Blazer leve](https://unsplash.com/photos/XG7kxV95Oqs), [Vestido ombro a ombro](https://unsplash.com/photos/3IAdFazpbHM), [Casaco de lapela](https://unsplash.com/photos/vj-_S20w04o). As outras cores de cada peça são a mesma foto recolorida.
+
+**"Faça a sua capa":** usa essas mesmas fotos, do Gemini e do Unsplash.
+
+**Fontes:** [Sofia Sans Extra Condensed](https://fonts.google.com/specimen/Sofia+Sans+Extra+Condensed) e [Kumbh Sans](https://fonts.google.com/specimen/Kumbh+Sans), do Google Fonts.
+
+**Ícones das redes sociais:** [Simple Icons](https://simpleicons.org).
+
+## Licença
+
+© 2026 Luick Vieira Sousa. Todos os direitos reservados. O projeto está público para consulta e portfólio; para usar qualquer parte dele, peça autorização. As fotos do Unsplash, as fontes e os ícones seguem as licenças de seus autores. Veja o arquivo [LICENSE](LICENSE).

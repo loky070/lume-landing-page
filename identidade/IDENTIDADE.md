@@ -129,6 +129,7 @@ As duas vêm do Google Fonts:
 | Frases curtas das capas | 22 px | 36 px | 0,84 |
 | Filtros | 26 px | 94 px; 49 px quando presos no topo | 0,84 |
 | "As roupas" | 82 px | 169 px | 0,84 |
+| "Melhor em dupla.", no fim do catálogo | 52 px | 200 px | 0,84 |
 | "Ver peça", na dobra da foto | Não aparece | 26 px | 1 |
 | "Roupa boa é a que você veste…" | 92 px | 159 px | 0,90 e 0,88 |
 | "Perna ampla", no pôster | 85 px | 344 px | 0,84 |
@@ -167,6 +168,7 @@ São três tamanhos: **14 px** (`--texto-menor`), **16 px** (`--texto`) e **18 p
 | Nome da peça no catálogo | 16 px | 16 px | 600 |
 | Preço no catálogo | 18 px | 18 px | 400 |
 | "Ver e pedir", no catálogo | 14 px | 14 px | 400 |
+| Frase do frete, no fim do catálogo | 14 px | 18 px | 400 |
 | Preço na janela da peça | 18 px | 18 px | 500 |
 | Descrição, tamanhos e cores | 16 px | 16 px | 400 |
 | Condições de compra | 14 px | 14 px | 400 |
@@ -315,6 +317,16 @@ Todas as fotos têm o mesmo tamanho, com ou sem filtro. Pelo teclado, a dobra ta
 
 Escolher uma cor troca a foto do card, e a janela da peça abre nessa cor. Mudar a cor na janela também muda o card.
 
+### Chamada do catálogo
+
+**Quando usar:** só no fim do catálogo, quando a última linha não se completa. Ela preenche as colunas livres e prepara as combinações, que vêm logo depois. Com a linha completa, ela some e não cria uma linha nova. Vale para todos os filtros e para 2, 3 ou 4 colunas.
+
+- **Texto:** "Melhor em dupla." e, embaixo, "Junte R$ 500,00 em peças e o frete sai grátis." O valor vem de `FRETE_GRATIS`, no `script.js`.
+- **Visual:** título gigante em vinho sobre o rosa. Sem caixa, borda, foto ou botão, para não parecer mais uma peça.
+- **Tamanho:** a altura da foto ao lado. As letras começam no alto da foto e o texto pequeno termina na base dela.
+- **Linhas:** duas, "Melhor" e "em dupla.". Em colunas de até 240 px, como no celular, são três, sem cortar palavras.
+- **Leitor de tela:** ela é lida depois das peças, fora da lista, e não entra na contagem.
+
 ### Páginas
 
 Na ordem em que aparecem:
@@ -340,7 +352,7 @@ A lista "Nesta edição" só aparece no computador. As páginas não têm númer
 - **No computador:** é uma página dupla de revista. Começa em uma foto estreita, com a modelo no centro da tela e nenhuma letra. Duas dobras de cada lado saem de trás dela: a primeira completa a foto e a segunda leva o verde até as bordas da tela. O título está impresso no papel, então aparece conforme ele abre; perto da modelo, as letras saem de trás dela.
 - **Legendas:** as três notas têm um fio fino que termina na coxa, na barra e na camisa. Os fios se desenham quando o papel termina de abrir, uma vez só. Eles não cruzam o rosto, o título nem uns aos outros.
 - **No celular:** o papel começa dobrado e se abre até mostrar a calça inteira, com o título no alto, de um lado ao outro, e a cabeça da modelo na frente dele, como em capa de revista. As notas ficam em lista, sem fios, e aparecem quando ele termina de abrir.
-- **Nos dois:** a modelo fica na frente das letras e cobre só um pedaço delas. "Perna" e "ampla" têm a mesma margem até as bordas da tela, no computador. A ponta de um sapato passa um pouco da borda de baixo do papel.
+- **Nos dois:** a modelo fica na frente das letras e cobre só um pedaço delas. "Perna" e "ampla" têm a mesma margem até as bordas da tela, no computador. O sapato da frente passa da borda de baixo do papel: no computador, mais da metade dele fica sobre o rosa do catálogo, e o de trás se apoia na borda; no celular, só a ponta sai.
 
 ### Combinações
 
@@ -454,7 +466,7 @@ Entre o pôster e o catálogo, entre o catálogo e as combinações, e entre a c
 | Cores da contracapa | Junto com a capa nova | 800 ms |
 | Abertura com a logo | Só na primeira visita | 950 ms no total |
 | Cor do menu | Acompanha a virada de capa | 400 ms, depois de 250 ms |
-| Troca de filtro | As peças que ficam deslizam até o novo lugar; as outras somem ou aparecem | 460 ms para deslizar, 180 ms para sumir e 300 ms para aparecer, depois de 120 ms |
+| Troca de filtro | As peças que ficam deslizam até o novo lugar; as outras somem ou aparecem, e a chamada do fim aparece junto com elas | 460 ms para deslizar, 180 ms para sumir e 300 ms para aparecer, depois de 120 ms |
 | Dobra da foto | Mouse ou foco do teclado em uma peça | 420 ms |
 | Troca de cor no card | A foto nova aparece por cima | 220 ms |
 | Foto cresce até a janela | Ao abrir uma peça pelo catálogo | 520 ms |
@@ -466,6 +478,8 @@ Entre o pôster e o catálogo, entre o catálogo e as combinações, e entre a c
 **Virada de capa:** a folha se curva como papel, dividida em 8 faixas em áreas com menos de 700 px de largura e 12 nas maiores. Para a frente, a capa atual vira; para trás, a anterior volta por cima. Ela nunca vira sozinha. Na contracapa, as nove capas passam uma vez cada, sempre na mesma ordem. Depois a ordem é sorteada a cada volta.
 
 **Encaixe da rolagem:** no computador, a página termina o movimento quando a pessoa para perto do começo da capa, de "Roupa boa é…", do forro, de "Como pedir", de "Sobre nós" ou da contracapa. Se sobrar só um fio da tela vizinha, ela também se acerta. A duração é a do próprio navegador.
+
+**Links para o catálogo:** no computador, a página para um pouco abaixo do começo dele, logo depois da ponta do sapato do pôster. A distância acompanha o tamanho do sapato.
 
 **Pelo teclado:** se o foco cair em um botão coberto por outra seção, a página volta até ele aparecer. Se cair na ficha durante a queda, ela pousa na hora.
 

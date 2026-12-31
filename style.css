@@ -306,7 +306,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .filtros button[aria-pressed="true"] { background: var(--vinho); color: var(--rosa-antigo); box-shadow: none; }
 
 /* Grade regular: 2 colunas no celular, 3 no tablet e 4 no computador. Todas as fotos em 3:4. */
-.grade { position: relative; z-index: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 6px; list-style: none; }
+.grade { --colunas: 2; --vao: 6px; position: relative; z-index: 0; display: grid; grid-template-columns: repeat(var(--colunas), minmax(0, 1fr)); gap: 22px var(--vao); }
+.grade ul { display: contents; list-style: none; }
 .grade .saindo { position: absolute; z-index: -1; pointer-events: none; }
 .peca { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
 .peca-foto { container-type: inline-size; position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--branco); }
@@ -332,6 +333,30 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .peca-cores [aria-pressed="true"] i { box-shadow: 0 0 0 3px var(--rosa-antigo), 0 0 0 5px var(--vinho); }
 .peca-cores button:focus-visible { outline-offset: -3px; }
 
+/* Chamada que preenche o fim da última linha. O script.js diz quantas colunas estão livres (--livres).
+   Ela tem a altura da foto ao lado: as letras começam no alto dela e o texto pequeno termina na base.
+   Os números do título são medidas da fonte: largura da linha mais longa e altura de todas as linhas. */
+.chamada { container-type: inline-size; grid-column: span var(--livres); }
+.chamada > div {
+  --foto: calc((100cqw - (var(--livres) - 1) * var(--vao)) / var(--livres) * 4 / 3);
+  --recuo: clamp(8px, 4.5cqw, 44px);
+  display: flex; flex-direction: column; justify-content: space-between;
+  height: var(--foto); padding-left: var(--recuo);
+}
+.chamada p { font-size: var(--texto-maior); line-height: 1.4; text-wrap: balance; margin-bottom: -.08em; }
+.chamada .chamada-titulo {
+  margin: -.035em 0 0 -.025em;
+  font: 900 min((100cqw - var(--recuo)) / 2.95, (var(--foto) - 72px) / 1.71) / var(--entre-titulo) var(--titulo);
+  letter-spacing: -.02em; white-space: nowrap;
+}
+.chamada-titulo > span { display: block; }
+/* coluna estreita, como no celular: três linhas */
+@container (max-width: 240px) {
+  .chamada p { font-size: var(--texto-menor); }
+  .chamada .chamada-titulo { font-size: min((100cqw - var(--recuo)) / 2.16, (var(--foto) - 92px) / 2.55); }
+  .chamada-titulo span { display: block; }
+}
+
 /* O canto da foto se levanta como uma folha e mostra a página rosa embaixo.
    As duas partes são desenhadas em um quadrado preso ao canto, que cresce de 0 a 1. */
 .dobra { position: absolute; right: -1px; bottom: -1px; width: 49%; aspect-ratio: 1; transform: scale(0); transform-origin: 100% 100%; transition: transform .42s cubic-bezier(.3, .7, .2, 1); pointer-events: none; }
@@ -347,10 +372,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 @media (min-width: 600px) {
-  .grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 8px; }
+  .grade { --colunas: 3; --vao: 8px; row-gap: 28px; }
 }
 @media (min-width: 1100px) {
-  .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 8px; }
+  .grade { --colunas: 4; row-gap: 30px; }
 }
 @media (min-width: 820px) {
   .filtros {
@@ -470,10 +495,15 @@ html:where(.pronta) { scroll-behavior: smooth; }
 /* Computador: a página dupla ocupa uma tela e passa sem prender. As mesmas condições estão no poster.js e no index.html */
 @media (min-width: 820px) and (min-aspect-ratio: 13/10) and (min-height: 520px) {
   .poster { padding-top: 16svh; }
-  .poster-tela {
+  .poster-tela, .catalogo {
     --k: calc(100svh / 32);
     --k: round(up, 100svh / 32, 1px);
+  }
+  /* a ponta do sapato passa 0,88k para dentro do catálogo: os links param logo depois dela */
+  .catalogo { scroll-margin-top: calc(var(--k) * -1.1); }
+  .poster-tela {
     --topo: 0px;
+    --alto: calc(var(--k) * 30.3); /* o sapato da frente sai mais da metade; o de trás se apoia na borda */
     --largura: 100vw; /* o poster.js troca pela largura sem a barra de rolagem */
     /* a modelo está a 13k da borda da foto: é ela que fica no meio da tela */
     --esq: calc(var(--largura) / 2 - var(--k) * 13);
@@ -483,6 +513,7 @@ html:where(.pronta) { scroll-behavior: smooth; }
     position: relative; display: block; height: var(--alto); padding: 0; color: var(--tinta);
   }
   .poster-lugar { position: absolute; left: calc(50% - var(--k) * 13); }
+  .poster-sapato { width: calc(var(--k) * 4.4); } /* até o salto */
   /* "Perna" e "ampla" somam 3,59 vezes o tamanho da letra. Entre elas sobram 3,4k, atrás da modelo */
   .poster-titulo { --letra: min((var(--largura) - var(--margem) * 2 - var(--k) * 3.4) / 3.59, var(--k) * 13); --lado: calc((var(--largura) - var(--letra) * 3.59 - var(--k) * 3.4) / 2); }
   .poster-titulo span { top: calc(var(--k) * 13.2 - var(--letra) * .72); }

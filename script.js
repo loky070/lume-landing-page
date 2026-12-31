@@ -232,7 +232,7 @@ const itens = PECAS.map((peca) => {
   cores.setAttribute("aria-label", `Cores: ${peca.nome}`);
 
   const li = criar("li", {}, botao, cores);
-  $("grade").append(li);
+  $("pecas").append(li);
   const item = { peca, li, img, cor, cores };
   botao.addEventListener("click", () => abrirModal(peca, item.img));
   return item;
@@ -253,6 +253,18 @@ async function mostrarCor(item, cor) {
   antiga.remove();
 }
 
+// O que sobra na última linha vira uma chamada para as combinações. Sem sobra, ela some.
+const chamada = $("chamada");
+$("chamada-frete").textContent = `Junte ${dinheiro.format(FRETE_GRATIS)} em peças e o frete sai grátis.`;
+
+function preencherUltimaLinha() {
+  const colunas = Number(getComputedStyle($("grade")).getPropertyValue("--colunas"));
+  const naLinha = itens.filter(({ li }) => !li.hidden && !li.classList.contains("saindo")).length % colunas;
+  chamada.hidden = !naLinha;
+  chamada.style.setProperty("--livres", colunas - naLinha);
+}
+new ResizeObserver(preencherUltimaLinha).observe($("grade")); // roda ao abrir e quando a largura muda
+
 const botoesFiltro = ["Todas", ...TIPOS].map((tipo) => {
   const botao = criar("button", { type: "button", textContent: tipo });
   botao.setAttribute("aria-pressed", String(tipo === "Todas"));
@@ -272,8 +284,13 @@ function filtrar(tipo, depois) {
   });
   botoesFiltro.forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === tipo)));
   $("resultado").textContent = `${itens.filter(({ li }) => !li.hidden).length} peças em ${tipo}`;
+  preencherUltimaLinha();
   depois?.();
+  chamada.getAnimations().forEach((a) => a.cancel());
   if (semMovimento.matches) return;
+
+  const aparecer = (el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 120, easing: "ease-out", fill: "backwards" });
+  if (!chamada.hidden) aparecer(chamada);
 
   const grade = lugar($("grade"));
   const naTela = (r) => r && r.bottom > 0 && r.top < innerHeight;
@@ -285,7 +302,7 @@ function filtrar(tipo, depois) {
       li.animate([{ transform: `translate(${de.left - para.left}px, ${de.top - para.top}px)` }, { transform: "none" }],
         { duration: 460, easing: "cubic-bezier(.3, .7, .1, 1)" });
     } else if (para) {
-      li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 120, easing: "ease-out", fill: "backwards" });
+      aparecer(li);
     } else if (naTela(de)) {
       li.hidden = false;
       li.classList.add("saindo");

@@ -164,7 +164,16 @@
       <h2>As roupas</h2>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de roupa"></div>
       <p class="so-leitor" id="resultado" aria-live="polite"></p>
-      <ul class="grade" id="grade"></ul>
+      <div class="grade" id="grade">
+        <ul id="pecas"></ul>
+        <!-- só aparece quando sobra espaço na última linha (ver script.js) -->
+        <div class="chamada" id="chamada" hidden>
+          <div>
+            <p class="chamada-titulo"><span>Melhor</span> <span>em <span>dupla.</span></span></p>
+            <p id="chamada-frete"></p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Combinações: três páginas duplas, uma cobrindo a outra (pares.js). Preços iguais aos de PECAS, no script.js -->

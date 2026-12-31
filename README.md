@@ -2,6 +2,8 @@
 
 Landing page de uma loja de roupas femininas, com visual de revista de moda. A pessoa escolhe as peças, monta o pedido e continua a compra pelo WhatsApp.
 
+**[Ver o site no ar](https://loky070.github.io/lume-landing-page/)**
+
 > **A Lume é uma loja fictícia, criada para estudo.** Nada está à venda. Preços, frete, prazos, trocas, medidas, endereço e contatos são inventados, e os links do WhatsApp e das redes sociais abrem só a página inicial de cada serviço.
 
 ![Capa do site no computador, com o título "Leve e solto" atrás da modelo de blazer branco](imagens/readme/computador.webp)

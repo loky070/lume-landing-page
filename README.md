@@ -14,11 +14,14 @@ Landing page de uma loja de roupas femininas, com visual de revista de moda. A p
 
 - **Capas que viram como papel:** três destaques no topo, trocados com um toque ou deslizando o dedo.
 - **Catálogo com filtros:** 17 peças, separadas por tipo de roupa. A cor pode ser trocada na própria lista, e o canto da foto se dobra ao passar o mouse.
+- **Pôster desdobrável:** a foto da calça ampla se abre como papel conforme a pessoa rola.
+- **Combinações:** três pares de peças em páginas duplas, com um botão para pedir as duas de uma vez.
+- **Forro do casaco:** uma aba de papel se levanta e mostra o forro coral.
 - **Janela da peça:** foto grande, cores, tamanhos e tabela de medidas.
 - **Pedido:** soma as peças, calcula o frete e leva para o WhatsApp.
 - **Páginas de revista:** editorial com sumário, "Como pedir", carta e contracapa, cada uma com um desenho próprio.
 - **Ficha do pedido:** "Como pedir" mostra as peças que a pessoa já escolheu.
-- **A próxima capa é sua:** monta capas de revista com as peças da loja.
+- **A próxima capa é sua:** monta nove capas de revista com as peças da loja, e a página muda de cor com cada uma.
 - **Celular e computador:** o layout se adapta à tela.
 - **Acessibilidade:** uso pelo teclado, foco visível, textos para leitor de tela e versão sem animações para quem prefere.
 

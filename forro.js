@@ -66,12 +66,12 @@
     };
     posar(0);
 
-    papel.style.visibility = "hidden";
+    papel.style.opacity = "0"; // some só da vista: o leitor de tela continua achando o texto
     folhas.append(antes, aba);
     const limpar = () => {
       antes.remove();
       aba.remove();
-      papel.style.visibility = "";
+      papel.style.opacity = "";
     };
 
     const estado = { t: 0 };

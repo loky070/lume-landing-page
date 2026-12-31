@@ -320,6 +320,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .peca-legenda { display: block; padding-top: 10px; line-height: 1.4; }
 .peca-nome { display: block; font-weight: 600; }
+.peca-compra { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: clamp(3px, 40vw - 141px, 14px); }
+.peca-preco { font-size: var(--texto-maior); }
+.peca-pedir { font-size: var(--texto-menor); text-decoration: underline; text-underline-offset: 4px; } /* faz parte do botão da foto */
 
 /* a bolinha tem 22 px, mas a área de toque tem 44 */
 .peca-cores { display: flex; margin: 0 0 0 -11px; }
@@ -352,9 +355,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (min-width: 820px) {
   .filtros {
     justify-content: flex-start; gap: clamp(4px, .8vw, 12px);
+    --grande: clamp(3.2rem, 6.9vw, 8rem);
+    --pequena: clamp(3rem, 3.6vw, 4rem);
     margin-bottom: clamp(18px, 2.4vw, 38px);
   }
-  .filtros button { font-size: clamp(3.2rem, 6.9vw, 8rem); }
+  .filtros button { font-size: var(--grande); }
+  /* presos no topo, diminuem. O que eles perdem de altura vira margem, para as peças não saírem do lugar */
+  .filtros.presos { margin-bottom: calc(clamp(18px, 2.4vw, 38px) + var(--grande) - var(--pequena)); }
+  .filtros.presos button { font-size: var(--pequena); }
   .peca { scroll-margin-top: 160px; }
   .catalogo { --fim: clamp(80px, 8vw, 120px); padding-top: clamp(36px, 8svh, 88px); }
   .catalogo > h2 { margin-bottom: 30px; font-size: min(13.5vw, 26svh); }
@@ -371,7 +379,10 @@ html:where(.pronta) { scroll-behavior: smooth; }
 
 /* Editorial e sumário */
 .editorial { --tinta: var(--vinho); --fundo: var(--marfim); z-index: 1; min-height: 100svh; padding: 44px var(--margem) 32px; }
-.editorial-frase { position: relative; font: 900 min(27vw, 11rem) / var(--entre-titulo) var(--titulo); letter-spacing: -.025em; text-wrap: wrap; }
+.editorial-frase { position: relative; font: 900 min(23.5vw, 11rem) / .9 var(--titulo); letter-spacing: -.025em; }
+/* sempre nas quatro linhas do HTML: em outra quebra, o acento de "você" encosta no "q" de cima. O espaço entre linhas é maior que nos outros títulos para o "q" não tocar no "t" */
+.editorial-frase span { display: block; white-space: nowrap; }
+.editorial-frase .palavra { display: inline; }
 .editorial-modelo { position: absolute; z-index: 1; right: 1vw; bottom: -44px; width: auto; max-width: none; height: 112vw; pointer-events: none; }
 .sumario { display: none; }
 .sumario ul { list-style: none; }
@@ -381,18 +392,240 @@ html:where(.pronta) { scroll-behavior: smooth; }
 .editorial-texto { position: relative; margin-top: 22px; width: 44vw; max-width: 270px; }
 .editorial .comprar { margin-top: 16px; padding: 10px 16px; gap: 0; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; }
 
+/* Pôster desdobrável
+   A foto mede 24 x 32 "k", e k é sempre um pixel inteiro: assim as dobras (poster.js) se encontram sem fresta.
+   No celular, o papel tem mais 3k no alto (--topo), para o título ficar atrás da cabeça da modelo.
+   O papel acaba um pouco antes da foto (--alto): só a ponta do sapato passa dele.
+   No computador, o papel é uma página dupla: --esq e --dir são o que sobra de cada lado da foto, até a borda da tela.
+   Sem .dobravel, que só o poster.js coloca, vale o pôster aberto e pronto. */
+.poster { --tinta: var(--verde-garrafa); --fundo: var(--marfim); position: relative; overflow-x: clip; background: var(--fundo); color: var(--tinta); }
+.poster :focus-visible { outline-color: var(--tinta); }
+.poster-tela {
+  --k: min((100vw - 24px) / 24, max(80svh, 440px) / 35);
+  --k: round(down, min((100vw - 24px) / 24, max(80svh, 440px) / 35), 1px);
+  --topo: calc(var(--k) * 3);
+  --alto: calc(var(--k) * 30.6 + var(--topo));
+  --esq: 0px; --dir: 0px;
+  --foto-x: 0px; --foto-l: calc(var(--k) * 24);
+  display: grid; justify-items: center;
+  padding: 72px var(--margem) 56px;
+}
+.poster-lugar, .poster-folha { width: calc(var(--k) * 24); height: var(--alto); }
+.poster-folha { position: relative; }
+.poster-pagina, .poster-pecas { position: absolute; top: 0; left: calc(var(--esq) * -1); width: calc(var(--k) * 24 + var(--esq) + var(--dir)); height: var(--alto); }
+.poster-pagina { overflow: hidden; }
+.poster-foto, .poster-modelo { position: absolute; max-width: none; }
+.poster-foto { top: 0; height: calc(var(--k) * 32 + var(--topo)); left: calc(var(--esq) + var(--foto-x)); width: var(--foto-l); }
+.poster-modelo { top: var(--topo); height: calc(var(--k) * 32); left: var(--esq); width: calc(var(--k) * 24); }
+.poster-titulo { position: absolute; inset: 0; margin: 0; color: var(--marfim); font: 900 var(--letra) / var(--entre-titulo) var(--titulo); letter-spacing: -.025em; white-space: nowrap; --letra: calc(var(--k) * 6.1); }
+.poster-titulo span { position: absolute; top: calc(var(--topo) + var(--k) * 2.5 - var(--letra) * .72); } /* .72: do alto da linha até o pé das letras */
+.poster-titulo span:first-child { left: calc(var(--k) * .6); }
+.poster-titulo span:last-child { right: calc(var(--k) * .8); }
+.poster-sapato { position: absolute; z-index: 2; left: calc(var(--k) * 5); top: calc(var(--topo) + var(--k) * 30.2); width: calc(var(--k) * 4); height: calc(var(--k) * 1.4); overflow: hidden; pointer-events: none; }
+.poster-sapato img { position: absolute; left: calc(var(--k) * -5); top: calc(var(--k) * -30.2); width: calc(var(--k) * 24); max-width: none; height: calc(var(--k) * 32); }
+.poster-acao { position: relative; z-index: 1; width: calc(var(--k) * 24); margin-top: 14px; }
+.poster-acao .comprar { width: 100%; }
+.poster-notas { width: calc(var(--k) * 24); margin-top: 28px; list-style: none; font-size: var(--texto-maior); line-height: 1.4; }
+.poster-notas li + li { margin-top: 6px; }
+.poster-fio { display: none; }
+
+/* vincos: um fio de luz ao lado de um fio de sombra */
+.poster-vincos { position: absolute; inset: 0; pointer-events: none; }
+.poster-vincos {
+  background-repeat: no-repeat;
+  --v: linear-gradient(transparent, rgb(0 0 0 / .1) 44%, rgb(0 0 0 / .2) 49%, rgb(255 255 255 / .2) 51%, rgb(255 255 255 / .06) 56%, transparent);
+  background-image: var(--v), var(--v);
+  background-size: 100% 14px;
+  background-position: 0 calc(var(--k) * 18 - 7px), 0 calc(var(--k) * 30 - 7px);
+}
+
+.dobravel .poster-folha > .poster-pagina { opacity: .001; will-change: opacity; } /* invisível, mas já desenhada: evita um engasgo na hora de aparecer */
+.dobravel .poster-sapato { visibility: hidden; }
+.poster-pecas { perspective: calc(var(--k) * 80); perspective-origin: 50% 70%; }
+.poster-pecas div { position: absolute; }
+.poster-miolo { overflow: hidden; }
+.poster-dobra, .poster-faixa { transform-style: preserve-3d; }
+.poster-dobra.cima { visibility: hidden; }
+.poster-faixa { will-change: transform; }
+/* cada faixa passa um fio por baixo da vizinha, para o fundo não aparecer entre elas */
+.poster-face { --sobra: .6px; inset: calc(var(--sobra) * -1); overflow: hidden; backface-visibility: hidden; }
+.poster-face.verso { background: var(--giz); } /* papel sem impressão */
+:is(.esquerda, .direita) > .poster-faixa .verso { background: var(--verde-garrafa); } /* da cor da foto: claro, ele deixa um fio nas emendas */
+.poster-chao { box-shadow: 0 calc(var(--k) * .5) calc(var(--k) * 1.6) rgb(75 14 27 / .28); } /* o maço dobrado fica um pouco acima da página */
+/* --borda aponta do vinco para a borda solta */
+.poster-dobra.esquerda { --borda: to left; --avesso: to right; --gira: rotateY(180deg); }
+.poster-dobra.direita { --borda: to right; --avesso: to left; --gira: rotateY(180deg); }
+.poster-dobra.baixo { --borda: to bottom; --avesso: to top; --gira: rotateX(180deg); }
+.poster-dobra.cima { --borda: to top; --avesso: to bottom; --gira: rotateX(180deg); }
+.poster-face.verso { --borda: var(--avesso); transform: var(--gira); }
+.poster-luz { inset: 0; opacity: 0; }
+.poster-luz.perto { background: linear-gradient(var(--borda), #000, transparent); }
+.poster-luz.longe { background: linear-gradient(var(--borda), transparent, #000); }
+/* sombra que a barra joga na parte que não se dobra */
+.poster-projetada { inset: auto 0 0; height: calc(var(--k) * 5); background: linear-gradient(to top, rgb(0 0 0 / .5) 70%, transparent); }
+
+/* daqui para cima, os pés da modelo do editorial descem mais: o pôster começa abaixo deles */
+@media (min-width: 820px) { .poster-tela { padding-top: 17svh; } }
+
+/* Computador: a página dupla ocupa uma tela e passa sem prender. As mesmas condições estão no poster.js e no index.html */
+@media (min-width: 820px) and (min-aspect-ratio: 13/10) and (min-height: 520px) {
+  .poster { padding-top: 16svh; }
+  .poster-tela {
+    --k: calc(100svh / 32);
+    --k: round(up, 100svh / 32, 1px);
+    --topo: 0px;
+    --largura: 100vw; /* o poster.js troca pela largura sem a barra de rolagem */
+    /* a modelo está a 13k da borda da foto: é ela que fica no meio da tela */
+    --esq: calc(var(--largura) / 2 - var(--k) * 13);
+    --dir: calc(var(--largura) / 2 - var(--k) * 11);
+    --foto-x: calc(var(--k) * -26.4); --foto-l: calc(var(--k) * 76.8);
+    --tinta: var(--marfim); --fundo: var(--verde-garrafa);
+    position: relative; display: block; height: var(--alto); padding: 0; color: var(--tinta);
+  }
+  .poster-lugar { position: absolute; left: calc(50% - var(--k) * 13); }
+  /* "Perna" e "ampla" somam 3,59 vezes o tamanho da letra. Entre elas sobram 3,4k, atrás da modelo */
+  .poster-titulo { --letra: min((var(--largura) - var(--margem) * 2 - var(--k) * 3.4) / 3.59, var(--k) * 13); --lado: calc((var(--largura) - var(--letra) * 3.59 - var(--k) * 3.4) / 2); }
+  .poster-titulo span { top: calc(var(--k) * 13.2 - var(--letra) * .72); }
+  .poster-titulo span:first-child { left: calc(var(--lado) - var(--letra) * .034); right: auto; } /* o "P" tem um respiro antes dele */
+  .poster-titulo span:last-child { right: var(--lado); left: auto; }
+
+  /* legendas: cada fio sai do texto e termina na roupa. As medidas em k são pontos da foto */
+  .poster-notas { width: auto; margin: 0; }
+  .poster-notas li { position: absolute; display: flex; align-items: center; height: 0; margin: 0; line-height: 1.35; }
+  .poster-notas span { text-wrap: balance; }
+  .poster-notas li:nth-child(-n+2) { left: var(--margem); }
+  .poster-notas li:nth-child(1) { --dx: 2.8; --fim: 3.75; --giro: -41.8deg; top: calc(var(--k) * 20.4); right: calc(50% + var(--k) * 4.6); }
+  .poster-notas li:nth-child(2) { --dx: 2.35; --fim: 3.15; --giro: 41.8deg; top: calc(var(--k) * 26.2); right: calc(50% + var(--k) * 7.5); }
+  .poster-notas li:nth-child(3) { --dx: 3.9; --fim: 5.3; --giro: 42.7deg; flex-direction: row-reverse; justify-content: flex-end; top: calc(var(--k) * 18.4); left: calc(50% + var(--k) * 2.2); right: var(--margem); }
+  .poster-notas li:nth-child(3) span { max-width: 12em; }
+  .poster-fio { display: block; position: relative; flex: 1 0 calc(var(--k) * (var(--dx) + 1.4)); height: 0; clip-path: inset(calc(var(--k) * -5) 0); }
+  .poster-fio::before, .poster-fio::after { content: ""; position: absolute; top: 0; height: 1px; background: currentColor; }
+  .poster-fio::before { left: 12px; right: calc(var(--k) * var(--dx)); }
+  .poster-fio::after { left: calc(100% - var(--k) * var(--dx)); width: calc(var(--k) * var(--fim)); transform: rotate(var(--giro)); transform-origin: 0 50%; }
+  li:nth-child(3) > .poster-fio { flex-grow: 0; }
+  li:nth-child(3) > .poster-fio::before { left: calc(var(--k) * var(--dx)); right: 12px; }
+  li:nth-child(3) > .poster-fio::after { left: auto; right: calc(100% - var(--k) * var(--dx)); transform-origin: 100% 50%; }
+
+  .poster-acao { position: absolute; right: var(--margem); bottom: calc(5svh + var(--pe, 0px)); width: min(340px, var(--dir) + var(--k) * 3 - var(--margem)); margin: 0; }
+  .poster-acao .comprar { min-height: 76px; padding: 12px 20px; gap: 16px; transition: background-color .2s, color .2s; }
+  .tem-pedido .poster { --pe: 60px; } /* lugar da barra "Ver pedido" */
+
+  /* enquanto o papel abre, o botão ainda está sobre o marfim e as legendas esperam */
+  .dobravel:not(.botao-claro) .poster-acao { --tinta: var(--verde-garrafa); --fundo: var(--marfim); }
+  .dobravel .poster-notas span { transition: opacity .2s; }
+  .dobravel .poster-fio { transition: clip-path .5s .1s ease-out; }
+  .dobravel:not(.aberto) .poster-notas span { opacity: 0; }
+  .dobravel:not(.aberto) .poster-fio { clip-path: inset(calc(var(--k) * -5) 100% calc(var(--k) * -5) 0); }
+  .dobravel:not(.aberto) li:nth-child(3) > .poster-fio { clip-path: inset(calc(var(--k) * -5) 0 calc(var(--k) * -5) 100%); }
+  .dobravel:is(.lido, :not(.aberto)) :is(.poster-notas span, .poster-fio) { transition: none; } /* os fios se desenham uma vez só */
+
+  .poster-miolo { --sobra: 1px; box-sizing: content-box; margin: -1px; padding: 1px; } /* passa um fio por cima dos lados: sem isso, a emenda aparece */
+  .poster-vincos {
+    --v: linear-gradient(to right, transparent, rgb(0 0 0 / .1) 44%, rgb(0 0 0 / .2) 49%, rgb(255 255 255 / .2) 51%, rgb(255 255 255 / .06) 56%, transparent);
+    inset: 0 -7px;
+    background-image: var(--v), var(--v), var(--v), var(--v);
+    background-size: 14px 100%;
+    background-position: 0 0, calc(var(--k) * 7) 0, calc(var(--k) * 19) 0, calc(var(--k) * 24) 0;
+  }
+}
+
+/* Combinações: cada par ocupa uma tela. Com .empilhado (pares.js), a página seguinte cobre a anterior */
+.pares { position: relative; }
+.par { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; overflow: clip; background: var(--fundo); color: var(--tinta); }
+/* --pausa: quanto a pessoa rola com o par inteiro na tela, antes de o próximo chegar.
+   A sombra é da cor da página: cobre o vão quando a barra do navegador do celular some. */
+.pares.empilhada { --pausa: 15svh; }
+.par.empilhado { position: sticky; box-shadow: 0 20svh 0 var(--fundo); }
+.par.empilhado:not(:last-child) { margin-bottom: var(--pausa); }
+.pares.empilhada::after { content: ""; display: block; height: var(--pausa); }
+.par-azul { --tinta: var(--giz); --fundo: var(--azul-cobalto); }
+.par-vinho { --tinta: var(--rosa-antigo); --fundo: var(--vinho); }
+.par-verde { --tinta: var(--marfim); --fundo: var(--verde-garrafa); }
+.par :focus-visible { outline-color: var(--tinta); }
+.par-fotos { flex: 1 1 0; position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 240px; }
+.par-foto { position: relative; overflow: hidden; }
+.par-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.empilhado .par-foto { will-change: transform; }
+/* a dobra do meio da revista: cada página escurece até a costura */
+.par-foto::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 14%; background: linear-gradient(to right, transparent, rgb(0 0 0 / .26)); pointer-events: none; }
+.par-foto + .par-foto::after { inset: 0 auto 0 0; background: linear-gradient(to left, transparent, rgb(0 0 0 / .18)); }
+.par-texto { padding: 18px var(--margem) 16px; }
+.tem-pedido .par-texto { padding-bottom: 84px; } /* lugar da barra "Ver pedido" */
+.par h3 { margin: 0; font: 900 min(24vw, 13svh) / var(--entre-titulo) var(--titulo); letter-spacing: -.025em; white-space: nowrap; }
+.par h3 span:first-child { display: block; }
+.par-texto > p { text-wrap: pretty; margin-top: 12px; max-width: 34em; line-height: 1.4; }
+.par-duas { width: 100%; min-height: 68px; margin-top: 14px; padding: 0 18px; font-size: 1.25rem; }
+/* cada peça sozinha: mais discreta e na mesma ordem das fotos */
+.par-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.par-botoes .comprar { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 68px; padding: 8px 12px; background: none; color: inherit; box-shadow: inset 0 0 0 2px var(--tinta); font-size: var(--texto); }
+@media (hover: hover) { .par-botoes .comprar:hover { background: var(--tinta); color: var(--fundo); } }
+.par-sombra { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+
+@media (min-width: 820px) {
+  .par { display: grid; grid-template-columns: 62fr 38fr; }
+  .par-fotos { min-height: 0; }
+  .par-texto { align-self: center; padding: 24px var(--margem); }
+  .tem-pedido .par-texto { padding-bottom: 84px; }
+  .par-vinho { grid-template-columns: 38fr 62fr; }
+  .par-vinho .par-fotos { order: 1; }
+  .tem-pedido .par-vinho .par-texto { padding-bottom: 24px; }
+  .par h3 { font-size: min(11vw, 19svh); }
+  .par h3 span { display: block; }
+  .par-texto > p { margin-top: 20px; max-width: 26em; font-size: var(--texto-maior); }
+  .par-duas { margin-top: 22px; }
+}
+
+/* O forro do casaco: duas folhas de papel. O forro.js põe a aba fechada sobre a foto e a levanta com a rolagem */
+.forro { --tinta: var(--rosa-antigo); --fundo: var(--vinho); --l: min(100vw - 2 * var(--margem), 560px); --a: min(36svh, calc(var(--l) * .95)); --altura: calc(var(--a) * 2 + 186px); position: relative; overflow-x: clip; background: var(--fundo); color: var(--tinta); }
+.forro-tela { display: grid; justify-content: center; gap: 14px; align-content: center; min-height: 100vh; min-height: 100svh; padding: 56px var(--margem); }
+/* Com .segura (forro.js), a página para no lugar enquanto a aba abre. Em tela baixa, para quando o botão já apareceu. */
+.segura .forro-tela { position: sticky; top: min(0px, 100svh - var(--altura)); }
+.forro.segura::after { content: ""; display: block; height: 70svh; }
+.forro :focus-visible { outline-color: var(--tinta); }
+.forro .comprar { position: relative; z-index: 1; gap: 12px; padding: 0 18px; } /* a aba passa por baixo do botão */
+.forro-folhas { position: relative; display: grid; grid-template-rows: var(--a) var(--a); width: var(--l); }
+.forro-papel { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px; background: var(--giz); color: var(--vinho); }
+.forro :is(h2, .forro-antes) { margin: 0; font: 900 min(21vw, 13svh, 8.4rem) / var(--entre-titulo) var(--titulo); letter-spacing: -.025em; text-wrap: balance; }
+.forro-papel p { text-wrap: balance; max-width: 24em; line-height: 1.4; }
+.forro-foto { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.forro-antes { position: absolute; padding: 20px; }
+@supports (width: round(down, 1.5px, 1px)) { .forro-aba, .forro-folhas { --a: round(down, min(36svh, var(--l) * .95), 1px); } } /* pixel inteiro: a foto de baixo não aparece na borda da aba */
+.forro-aba { position: absolute; left: 0; top: var(--a); width: var(--l); height: var(--a); perspective: 1400px; perspective-origin: 50% 0; pointer-events: none; }
+.forro-aba div { position: absolute; }
+.forro-faixa { transform-style: preserve-3d; will-change: transform; }
+.forro-face { inset: -.6px; overflow: hidden; backface-visibility: hidden; }
+.forro-face > :first-child { position: absolute; width: var(--l); height: var(--a); max-width: none; }
+.forro-face .forro-foto { object-position: 50% 45%; }
+.forro-luz { inset: 0; opacity: 0; }
+.forro-luz.perto { background: linear-gradient(var(--borda), #000, transparent); }
+.forro-luz.longe { background: linear-gradient(var(--borda), transparent, #000); }
+@media (min-width: 820px) {
+  .forro { --a: max(min(66svh, 48vw), 320px); --l: calc(var(--a) * .75); --altura: calc(var(--a) + 186px); }
+  .forro-folhas { grid-template: var(--a) / var(--l) var(--l); width: auto; }
+  .forro :is(h2, .forro-antes) { font-size: calc(var(--l) * .3); }
+  .forro-papel, .forro-antes { padding: calc(var(--l) * .07); }
+  .forro-antes { width: var(--l); }
+  .forro-papel p { font-size: var(--texto-maior); }
+  @supports (width: round(down, 1.5px, 1px)) { .forro-aba, .forro-folhas { --a: round(down, max(min(66svh, 48vw), 320px), 1px); } }
+  .forro-aba { left: var(--l); top: 0; perspective-origin: 0 50%; }
+  .forro .comprar { justify-self: end; width: var(--l); }
+}
+
 /* Como pedir */
 .como-pedir { --tinta: var(--verde-garrafa); --fundo: var(--marfim); padding: 48px var(--margem) 64px; }
 .como-pedir > h2 { font: 900 clamp(5rem, 24vw, 9rem) / var(--entre-titulo) var(--titulo); letter-spacing: -.02em; }
-.passos { margin: 0; padding: 0; list-style: none; counter-reset: passo; }
-.passos li { position: relative; min-height: 116px; margin-top: 28px; padding: 6px 0 0 76px; counter-increment: passo; }
-.passos li:nth-child(2) { margin-left: 9vw; }
-.passos li:nth-child(3) { margin-left: 18vw; }
-.passos li::before { content: counter(passo); position: absolute; left: -.03em; top: 0; font: 900 9.6rem / .74 var(--titulo); letter-spacing: -.04em; }
-.passos h3 { margin: 0; font: 900 2.2rem / var(--entre-titulo) var(--titulo); letter-spacing: -.01em; }
-.passos p { margin-top: 8px; max-width: 26ch; }
+.passos { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: passo; }
+/* cada passo é uma frase: número, verbo grande e o resto */
+.passos li { display: grid; grid-template-columns: min(8vw, 2.2rem) auto 1fr; align-items: baseline; column-gap: 12px; padding: 7px 0 5px; counter-increment: passo; font-size: var(--texto); line-height: 1.3; }
+.passos li + li { border-top: 2px solid var(--tinta); }
+.passos li::before { content: counter(passo); }
+.passos li::before, .passos strong { font: 900 min(13.4vw, 4.2rem) / .9 var(--titulo); letter-spacing: -.02em; }
 /* a única folha torta da revista: uma ficha solta entre as páginas */
-.ficha { --tinta: var(--vinho); position: relative; z-index: 1; margin: 44px 10px 0; padding: 34px 28px 30px; background: var(--rosa-antigo); color: var(--vinho); outline: 2px dashed var(--vinho); outline-offset: -12px; transform: rotate(2.5deg); }
+.ficha-lugar { --torta: 2.5deg; position: relative; z-index: 1; margin: 40px 10px 0; }
+/* enquanto o papel não chega, só o contorno do lugar dele; a sombra encolhe quando ele encosta */
+.ficha-contorno { position: absolute; inset: 12px; outline: 2px dashed var(--tinta); transform: rotate(var(--torta)); }
+.ficha-sombra { position: absolute; inset: 0; background: radial-gradient(closest-side, rgb(75 14 27 / .5), transparent); opacity: 0; }
+.ficha { --tinta: var(--vinho); position: relative; padding: 34px 28px 30px; background: var(--rosa-antigo); color: var(--vinho); outline: 2px dashed var(--vinho); outline-offset: -12px; transform: rotate(var(--torta)); }
 .ficha > h3 { margin: 0 0 .32em; font: 900 3.4rem / var(--entre-titulo) var(--titulo); letter-spacing: -.02em; }
 .ficha .botao { margin-top: 22px; padding-inline: 20px; }
 a.botao { display: grid; place-items: center; text-align: center; text-decoration: none; }
@@ -402,6 +635,10 @@ a.botao { display: grid; place-items: center; text-align: center; text-decoratio
 .ficha li img { flex: none; width: 60px; height: 80px; object-fit: cover; object-position: var(--foco, 50% 30%); background: var(--giz); }
 .ficha strong { display: block; font-weight: 600; }
 .ficha .ficha-total { display: flex; justify-content: space-between; margin-top: 8px; font-size: var(--texto-maior); font-weight: 600; }
+
+/* Troca de seção (folhas.js): a que chega fica por cima e faz sombra na anterior */
+.por-cima { position: relative; z-index: 1; }
+.folha-borda { position: absolute; inset: auto 0 100%; height: 26svh; background: linear-gradient(to top, rgb(75 14 27 / .36), rgb(75 14 27 / .1) 40%, transparent); opacity: 0; pointer-events: none; }
 
 /* Sobre nós: carta */
 .carta { --tinta: var(--giz); --fundo: var(--azul-cobalto); padding: 40px 0 56px; }
@@ -413,16 +650,32 @@ a.botao { display: grid; place-items: center; text-align: center; text-decoratio
 .assinatura { display: block; height: 44px; aspect-ratio: 3176 / 1014; margin-top: 32px; }
 
 /* ---------- Contracapa: Faça a sua capa ---------- */
-.monte { position: relative; display: grid; gap: 28px; padding: clamp(48px, 6vw, 96px) var(--margem) 40px; background: var(--rosa-antigo); color: var(--vinho); }
-.monte :focus-visible { outline-color: var(--vinho); }
-.monte h2 { font: 900 clamp(5rem, 24vw, 9rem) / var(--entre-titulo) var(--titulo); letter-spacing: -.02em; }
+/* As cores são as da capa que está na mesa (CAPAS, no script.js); estas são as da primeira.
+   Tudo cabe em uma tela: --letra é o título, --pe o espaço embaixo, e a capa fica com o que sobrar. */
+.monte {
+  --cinza-casaco: #cfd8d5; --camel: #cba57a; --pedra: #c9c3ae; --areia: #e2d0ae; /* tirados das fotos */
+  --fundo: var(--cinza-casaco); --tinta: var(--verde-garrafa);
+  --letra: min(24vw, 10.5svh); --pe: 24px;
+  position: relative; display: grid; grid-template-rows: auto 1fr auto; align-items: center; gap: 18px;
+  min-height: 100vh; min-height: 100svh; padding: 28px var(--margem) var(--pe);
+  background: var(--fundo); color: var(--tinta);
+}
+.tem-pedido .monte { --pe: 96px; } /* lugar da barra "Ver pedido" */
+.monte.mudando, .monte.mudando .botao { transition: background-color .8s, color .8s, box-shadow .8s; }
+.monte :focus-visible { outline-color: var(--tinta); }
+.monte .botao { padding: 8px 12px; background: var(--tinta); color: var(--fundo); font-size: var(--texto); line-height: 1.25; }
+.monte .botao-linha { background: none; box-shadow: inset 0 0 0 2px var(--tinta); color: var(--tinta); }
+@media (hover: hover) {
+  .monte .botao:hover { background: var(--fundo); color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+  .monte .botao-linha:hover { background: var(--tinta); color: var(--fundo); }
+}
+.monte h2 { font: 900 var(--letra) / var(--entre-titulo) var(--titulo); letter-spacing: -.02em; }
 .monte h2 span { display: block; white-space: nowrap; }
-.monte-texto p { max-width: 34ch; margin-top: 18px; font-size: var(--texto-maior); }
-.monte-botoes { display: grid; gap: 10px; }
-.botao-linha { background: none; box-shadow: inset 0 0 0 2px var(--vinho); color: var(--vinho); }
+.monte-texto p { max-width: 34ch; margin-top: 10px; line-height: 1.4; }
+.monte-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 /* A capa se mede por ela mesma (cqw), então fica igual em qualquer tamanho */
-.mesa { position: relative; width: min(100%, 78svh); min-width: min(100%, 280px); aspect-ratio: 3 / 4; margin-inline: auto; overflow: hidden; }
+.mesa { position: relative; width: min(100%, (100svh - 1.68 * var(--letra) - 180px - var(--pe)) * .75); min-width: 186px; aspect-ratio: 3 / 4; margin-inline: auto; overflow: hidden; }
 .revista { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; color: var(--tinta); isolation: isolate; will-change: transform; background: var(--vinho); }
 .revista img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .revista-logo { position: absolute; left: 4%; top: 3%; width: 92%; aspect-ratio: 2781 / 1014; }
@@ -600,6 +853,10 @@ legend span { font-weight: 400; }
 }
 .ver-pedido span + span { font-weight: 500; }
 .ver-pedido.na-capa { visibility: hidden; }
+@media (max-width: 819px) {
+  .ver-pedido { transition: transform .25s, visibility .25s; }
+  .ver-pedido.recuada:not(:focus-visible) { transform: translateY(150%); visibility: hidden; }
+}
 /* o contorno de sempre, mais um fundo vinho: a barra passa por cima de todas as cores do site */
 .ver-pedido:focus-visible { outline-color: var(--giz); box-shadow: 0 0 0 8px var(--vinho); }
 .tem-pedido .rodape { padding-bottom: 90px; }
@@ -631,6 +888,10 @@ legend span { font-weight: 400; }
 .quantidade button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 1.4rem; line-height: 1; }
 .quantidade span { min-width: 24px; text-align: center; font-weight: 600; }
 .quantidade .tirar { margin-left: auto; font-size: var(--texto); text-decoration: underline; text-underline-offset: 4px; }
+.duas form { display: flex; flex-direction: column; flex: 1; }
+.duas .lista-pecas li { flex-wrap: wrap; }
+.duas fieldset { width: 100%; margin: 0; }
+.duas .lista-fim p:empty { display: none; }
 .lista-fim {
   position: sticky; bottom: 0;
   display: grid; gap: 10px;
@@ -651,23 +912,20 @@ legend span { font-weight: 400; }
 
   /* 2px a mais em cada tela: com zoom, a borda cai no meio de um pixel e apareceria um fio da vizinha */
   .editorial { height: calc(100vh + 2px); height: calc(100svh + 2px); }
-  .editorial { --topo: clamp(28px, 7svh, 72px); --letra: min(15.4vw, (100svh - 2 * var(--topo)) / 3.36); min-height: 460px; padding: var(--topo) var(--margem); }
+  .editorial { --topo: clamp(28px, 7svh, 72px); --letra: min(15.4vw, (100svh - 2 * var(--topo)) / 3.52); min-height: 460px; padding: var(--topo) var(--margem); }
   .tem-pedido .editorial { --pe: 60px; } /* lugar da barra "Ver pedido" */
-  .editorial-frase { font-size: var(--letra); }
-  .editorial-frase span { display: block; white-space: nowrap; }
+  .editorial-frase { font-size: var(--letra); line-height: .88; } /* 4 linhas = os 3.52 de --letra */
   .editorial-modelo { right: auto; left: calc(var(--margem) + 3.75 * var(--letra)); bottom: -13svh; height: 100svh; }
   .sumario { display: block; position: absolute; z-index: 2; right: var(--margem); top: var(--topo); width: 200px; }
   .editorial-texto { position: absolute; margin: 0; right: var(--margem); bottom: calc(var(--topo) + var(--pe, 0px)); width: 200px; }
 
-  .como-pedir { display: grid; grid-template-columns: minmax(0, 1fr) min(31vw, 460px); grid-template-rows: auto 1fr; column-gap: 5vw; align-items: start; min-height: 100svh; padding-block: clamp(36px, 8svh, 88px) 17svh; }
+  .como-pedir { display: grid; grid-template-columns: minmax(0, 1fr) min(35vw, 520px); grid-template-rows: auto 1fr; column-gap: 6vw; align-items: start; padding-block: clamp(36px, 8svh, 88px) 17svh; }
   .como-pedir > h2 { font-size: min(13.5vw, 26svh); }
-  .passos { grid-row: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; margin-top: 2svh; }
-  .passos li, .passos li:nth-child(n) { margin: 0; padding: 0; }
-  .passos li:nth-child(2) { margin-top: 7svh; }
-  .passos li:nth-child(3) { margin-top: 14svh; }
-  .passos li::before { position: static; display: block; margin-bottom: 18px; font-size: min(19vw, 34svh); }
-  .passos h3 { font-size: clamp(2.2rem, 3.3vw, 4rem); }
-  .ficha { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; padding: 48px 40px 42px; transform: rotate(4deg); }
+  .passos { grid-row: 2; margin-top: 3svh; }
+  .passos li { grid-template-columns: min(5vw, 9svh) auto 1fr; column-gap: 1.2vw; padding: 1.4svh 0 1svh; font-size: clamp(var(--texto-maior), 1.7vw, 1.75rem); }
+  .passos li::before, .passos strong { font-size: min(7.4vw, 13.5svh); }
+  .ficha-lugar { --torta: 4deg; grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; }
+  .ficha { padding: 48px 40px 42px; }
   .ficha > h3 { font-size: clamp(3.4rem, 5.4vw, 6rem); }
 
   /* a carta sobe sobre a página anterior: quem chega aqui vê também esse pedaço */
@@ -677,11 +935,12 @@ legend span { font-weight: 400; }
   .carta-papel h2 { font-size: min(7vw, 13svh); }
   .assinatura { height: clamp(30px, 6svh, 56px); }
 
-  .monte { grid-template: "texto mesa" 1fr "botoes mesa" auto / 1.25fr 1fr; gap: 24px clamp(32px, 5vw, 80px); --topo: clamp(24px, 6svh, 64px); height: calc(100svh - 40px); min-height: 500px; padding-block: var(--topo) 40px; }
-  .monte h2 { font-size: min(14.2vw, 27svh); }
+  .monte { grid-template: "texto mesa" 1fr "botoes mesa" auto / 1.25fr 1fr; gap: 24px clamp(32px, 5vw, 80px); --topo: clamp(24px, 6svh, 64px); --letra: min(14.2vw, 27svh); --pe: var(--topo); align-items: start; height: 100svh; min-height: 500px; padding-block: var(--topo) var(--pe); }
+  .monte-texto p { margin-top: 18px; font-size: var(--texto-maior); }
+  .monte .botao { font-size: var(--texto-maior); }
   .monte-texto { grid-area: texto; }
-  .monte-botoes { grid-area: botoes; width: min(100%, 340px); }
-  .mesa { grid-area: mesa; align-self: end; --lado: min(100%, (100svh - var(--topo) - 80px) * .75); width: var(--lado); width: round(down, var(--lado), 12px); min-width: 324px; }
+  .monte-botoes { grid-area: botoes; grid-template-columns: 1fr; width: min(100%, 340px); }
+  .mesa { grid-area: mesa; align-self: end; --lado: min(100%, (100svh - var(--topo) - var(--pe)) * .75); width: var(--lado); width: round(down, var(--lado), 12px); min-width: 324px; }
 
   .rodape { padding-block: 36px 16px; }
   .rodape > h2 { min-height: 1em; font-size: clamp(3.4rem, 5.4vw, 6rem); }
@@ -744,7 +1003,7 @@ legend span { font-weight: 400; }
 
 /* tablet e janela estreita: o texto do editorial vai para baixo da frase, fora do caminho da modelo */
 @media (min-width: 820px) and (max-aspect-ratio: 3/2) {
-  .editorial { --letra: min(13vw, (100svh - 2 * var(--topo) - 200px) / 3.36); }
+  .editorial { --letra: min(13vw, (100svh - 2 * var(--topo) - 200px) / 3.52); }
   .editorial-modelo { height: min(90svh, 88vw); }
   .editorial-texto { left: var(--margem); right: auto; bottom: calc(var(--topo) + var(--pe, 0px)); width: 260px; }
 }
@@ -752,7 +1011,9 @@ legend span { font-weight: 400; }
 /* tela em pé: as páginas ficam da altura do conteúdo */
 @media (min-width: 820px) and (max-aspect-ratio: 1/1) {
   .como-pedir { min-height: 0; padding-bottom: 20svh; }
-  .monte { height: auto; min-height: 0; }
+  .monte { grid-template: "texto" auto "mesa" 1fr "botoes" auto / 1fr; --letra: min(20vw, 10.5svh); --pe: 40px; }
+  .monte-botoes { grid-template-columns: 1fr 1fr; width: 100%; }
+  .mesa { --lado: min(100%, (100svh - 1.68 * var(--letra) - var(--topo) - 190px - var(--pe)) * .75); align-self: center; }
   .carta { height: 70svh; }
   .ola { bottom: 3svh; font-size: 44vw; }
   .carta-papel { width: 52vw; font-size: var(--texto-maior); }
@@ -761,6 +1022,5 @@ legend span { font-weight: 400; }
 /* tablet em pé: a frase fica em quatro linhas, ao lado da modelo */
 @media (min-width: 560px) and (max-width: 819px) {
   .editorial-frase { font-size: 17vw; }
-  .editorial-frase span { display: block; white-space: nowrap; }
   .editorial-modelo { height: 92vw; }
 }

@@ -1,11 +1,36 @@
 // Endereço aberto pelo botão "Pedir pelo WhatsApp".
 // Para cair direto na sua conversa, troque por https://wa.me/55DDDNUMERO
+// Com um endereço wa.me, a lista do pedido já vai escrita na mensagem.
 const LINK_PEDIDO = "https://www.whatsapp.com";
 
 const TIPOS = ["Casacos", "Blazers", "Vestidos", "Calças"];
 
 // VALORES DE EXEMPLO: troque pelas condições reais da loja.
-const COMPRA = "Entrega em até 7 dias úteis. Primeira troca grátis em até 30 dias. Pix ou cartão em até 3x sem juros.";
+const dinheiro = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const FRETE = 19.9;
+const FRETE_GRATIS = 500; // a partir deste valor em peças
+const ENTREGA = "Entrega em até 7 dias úteis.";
+const TROCA = "Primeira troca grátis em até 30 dias.";
+const PAGAMENTO = "Pix ou cartão em até 3x sem juros.";
+
+// DADOS FICTÍCIOS: troque pelos da loja de verdade.
+const LOJA = {
+  // Títulos e linhas do rodapé. A coluna "Roupas" é criada sozinha, a partir de TIPOS.
+  colunas: [
+    ["Atendimento", ["Segunda a sexta, 9h às 18h", "Sábado, 9h às 13h", "Resposta em até 1 hora"]],
+    ["Entrega", [`${dinheiro.format(FRETE)} para todo o Brasil`, `Grátis a partir de ${dinheiro.format(FRETE_GRATIS)}`, "Chega em até 7 dias úteis"]],
+    ["Trocas e pagamento", ["Primeira troca grátis", "Até 30 dias para trocar", "Pix ou cartão em até 3x"]],
+    ["Onde estamos", ["São Paulo, SP", "Provador com hora marcada", "Embalagem para presente"]]
+  ],
+  // Os endereços abrem a página inicial de cada rede. Troque pelos perfis da loja.
+  perfil: "@lume.edicao01",
+  redes: [
+    ["Instagram", "https://www.instagram.com"],
+    ["TikTok", "https://www.tiktok.com"],
+    ["Pinterest", "https://www.pinterest.com"],
+    ["YouTube", "https://www.youtube.com"]
+  ]
+};
 
 // VALORES DE EXEMPLO: medidas do corpo em centímetros. Troque pela sua tabela.
 const MEDIDAS = {
@@ -98,7 +123,9 @@ const PECAS = [
 
 const $ = (id) => document.getElementById(id);
 const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
-const dinheiro = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
+const TEXTO_FRETE = `Frete de ${dinheiro.format(FRETE)}, grátis a partir de ${dinheiro.format(FRETE_GRATIS)}.`;
+const COMPRA = `${TEXTO_FRETE} ${ENTREGA} ${TROCA} ${PAGAMENTO}`;
 
 function criar(tag, props = {}, ...filhos) {
   const el = Object.assign(document.createElement(tag), props);
@@ -135,6 +162,7 @@ function ajustarCorte(img, peca) {
   img.style.setProperty("--foco", peca.foco || "50% 30%");
   img.style.setProperty("--zoom", peca.zoom || 1);
 }
+
 
 /* ---------- Catálogo e filtro ---------- */
 
@@ -209,6 +237,27 @@ function filtrar(tipo) {
 }
 
 diagramar(itens.map(({ li }) => li));
+
+/* ---------- Rodapé ---------- */
+
+function criarColuna(titulo, linhas) {
+  return criar("div", {}, criar("h3", { textContent: titulo }), criar("ul", {}, ...linhas.map((linha) => criar("li", {}, linha))));
+}
+
+$("colunas").append(
+  criarColuna("Roupas", TIPOS.map((tipo) => {
+    const link = criar("a", { href: "#roupas", textContent: tipo });
+    link.addEventListener("click", () => filtrar(tipo));
+    return link;
+  })),
+  ...LOJA.colunas.map(([titulo, linhas]) => criarColuna(titulo, linhas)));
+
+$("redes").append(...LOJA.redes.map(([nome, endereco]) => {
+  const link = criar("a", { href: endereco, target: "_blank", rel: "noopener", title: nome });
+  link.setAttribute("aria-label", `${nome} da Lume`);
+  link.innerHTML = `<svg aria-hidden="true"><use href="#rede-${nome.toLowerCase()}"/></svg>`;
+  return criar("li", {}, link);
+}), criar("li", { className: "perfil", textContent: LOJA.perfil }));
 
 // Os filtros ficam presos no topo enquanto o catálogo passa.
 // Quem troca de filtro no meio da lista volta para o começo do resultado.
@@ -492,7 +541,7 @@ function abrirModal(peca, miniatura, daCapa = false) {
   atualizarPedido();
   const origem = miniatura?.parentElement.getBoundingClientRect();
   modal.showModal();
-  marcarNoHistorico();
+  marcarNoHistorico({ peca: peca.id, daCapa: verEstudio });
   modal.scrollTop = 0;
   pedido.scrollTop = 0;
   if (!semMovimento.matches) animarAbertura(peca, miniatura, origem);
@@ -583,13 +632,26 @@ function montarMedidas(peca) {
   mostrarMedidas(false);
 }
 
+const medidas = $("medidas");
+
 function mostrarMedidas(abrir) {
-  $("medidas").hidden = !abrir;
+  if (abrir && !medidas.open) {
+    if (matchMedia("(max-width: 819px)").matches) {
+      medidas.showModal();
+      medidas.scrollTop = 0;
+      marcarNoHistorico({ ...history.state, medidas: true });
+    } else {
+      medidas.show();
+      $("ver-medidas").focus();
+    }
+  }
+  if (!abrir && medidas.open) medidas.close();
   $("ver-medidas").setAttribute("aria-expanded", String(abrir));
   $("ver-medidas").textContent = abrir ? "Fechar medidas" : "Ver medidas";
 }
 
-$("ver-medidas").addEventListener("click", () => mostrarMedidas($("medidas").hidden));
+$("ver-medidas").addEventListener("click", () => mostrarMedidas(!medidas.open));
+$("fechar-medidas").addEventListener("click", () => mostrarMedidas(false));
 
 // A foto da nova cor aparece por cima da atual, só depois de carregada.
 async function trocarFoto(cor) {
@@ -621,12 +683,15 @@ function atualizarPedido() {
   $("campo-cor").classList.remove("falta");
   $("campo-tamanho").classList.remove("falta");
 
-  $("pedir").setAttribute("aria-disabled", String(!(cor && tamanho)));
+  // o botão diz qual é o próximo passo
+  $("pedir").textContent =
+    !cor && !tamanho ? "Escolher tamanho e cor" :
+    !cor ? "Escolher cor" :
+    !tamanho ? "Escolher tamanho" : "Adicionar ao pedido";
   $("aviso").textContent =
-    !cor && !tamanho ? "Escolha o tamanho e a cor para pedir." :
-    !cor ? "Falta escolher a cor." :
-    !tamanho ? `Cor ${cor.toLowerCase()}. Falta escolher o tamanho.` :
-    `Tamanho ${tamanho}, cor ${cor.toLowerCase()}.`;
+    cor && tamanho ? `Tamanho ${tamanho}, cor ${cor.toLowerCase()}.` :
+    cor ? `Cor ${cor.toLowerCase()}. Falta o tamanho.` :
+    tamanho ? `Tamanho ${tamanho}. Falta a cor.` : "";
 }
 
 // O atalho sobre a foto marca a mesma cor do formulário.
@@ -647,7 +712,7 @@ pedido.addEventListener("submit", (evento) => {
   const { cor, tamanho } = escolhas();
 
   if (cor && tamanho) {
-    window.open(LINK_PEDIDO, "_blank", "noopener");
+    adicionar(pecaAberta, tamanho, cor);
     return;
   }
 
@@ -664,40 +729,180 @@ modal.addEventListener("click", (evento) => {
   if (evento.target === modal) modal.close();
 });
 
-// O "voltar" do celular ou do navegador fecha só o modal, sem sair da página.
-// Abrir a peça cria um passo no histórico; fechar de outro jeito desfaz esse passo.
+/* ---------- Lista do pedido ---------- */
+
+const lista = $("lista");
+
+// Fica guardada neste aparelho. Peças, tamanhos ou cores que saíram da loja são descartados.
+let itensPedido = [];
+try {
+  itensPedido = JSON.parse(localStorage.getItem("lume-pedido")).filter((item) => {
+    const peca = PECAS.find((p) => p.id === item.id);
+    return peca?.tamanhos.includes(item.tamanho) && peca.cores.includes(item.cor) && item.qtd > 0;
+  });
+} catch {}
+
+function somarPedido() {
+  const linhas = itensPedido.map((item) => ({ ...item, peca: PECAS.find((p) => p.id === item.id) }));
+  const pecas = linhas.reduce((soma, { peca, qtd }) => soma + peca.preco * qtd, 0);
+  const frete = pecas >= FRETE_GRATIS ? 0 : FRETE;
+  return { linhas, pecas, frete, total: pecas + frete, quantas: linhas.reduce((soma, { qtd }) => soma + qtd, 0) };
+}
+
+function adicionar(peca, tamanho, cor) {
+  const igual = itensPedido.find((item) => item.id === peca.id && item.tamanho === tamanho && item.cor === cor);
+  if (igual) igual.qtd++;
+  else itensPedido.push({ id: peca.id, tamanho, cor, qtd: 1 });
+  salvarPedido();
+  // a lista ocupa o lugar da peça: "voltar" leva direto à página
+  if (history.state?.peca) history.replaceState({ lista: true }, "");
+  modal.close();
+  abrirLista();
+}
+
+function salvarPedido() {
+  try { localStorage.setItem("lume-pedido", JSON.stringify(itensPedido)); } catch {}
+  desenharPedido();
+}
+
+function mudarQuantidade(indice, soma) {
+  itensPedido[indice].qtd += soma;
+  if (itensPedido[indice].qtd < 1) itensPedido.splice(indice, 1);
+  salvarPedido();
+  // a lista foi refeita: devolve o foco ao mesmo botão
+  const linha = $("lista-pecas").children[indice];
+  (linha?.querySelector(soma > 0 ? ".mais" : ".menos") || $("lista-titulo")).focus();
+}
+
+function desenharPedido() {
+  const { linhas, pecas, frete, total, quantas } = somarPedido();
+  const vazio = !quantas;
+
+  document.querySelectorAll("[data-ver-pedido]").forEach((botao) => { botao.hidden = vazio; });
+  document.documentElement.classList.toggle("tem-pedido", !vazio);
+  document.querySelector(".topo [data-ver-pedido]").textContent = `Pedido (${quantas})`;
+  $("barra-pedido").replaceChildren(
+    criar("span", { textContent: `Ver pedido (${quantas})` }), " ", criar("span", { textContent: dinheiro.format(pecas) }));
+
+  $("lista-pecas").replaceChildren(...linhas.map(({ peca, tamanho, cor, qtd }, i) => {
+    const foto = criarFoto(peca, cor, "84px");
+    foto.alt = "";
+    const descricao = `${peca.nome}, tamanho ${tamanho}, cor ${cor.toLowerCase()}`;
+    const botao = (classe, texto, rotulo, soma) => {
+      const b = criar("button", { type: "button", className: classe, textContent: texto });
+      b.setAttribute("aria-label", `${rotulo}: ${descricao}`);
+      b.addEventListener("click", () => mudarQuantidade(i, soma));
+      return b;
+    };
+    return criar("li", {},
+      criar("div", { className: "lista-foto" }, foto),
+      criar("div", { className: "lista-texto" },
+        criar("strong", { textContent: peca.nome }),
+        criar("span", { textContent: `Tamanho ${tamanho}, cor ${cor.toLowerCase()}` }),
+        criar("span", { textContent: dinheiro.format(peca.preco * qtd) }),
+        criar("div", { className: "quantidade" },
+          botao("menos", "−", "Tirar uma", -1), criar("span", { textContent: qtd }), botao("mais", "+", "Mais uma", 1),
+          botao("tirar", "Tirar", "Tirar do pedido", -qtd))));
+  }));
+
+  $("contas").replaceChildren(...[
+    ["Peças", dinheiro.format(pecas)],
+    ["Frete", frete ? dinheiro.format(frete) : "Grátis"],
+    ["Total", dinheiro.format(total)]
+  ].map(([nome, valor]) => criar("div", {}, criar("dt", { textContent: nome }), criar("dd", { textContent: valor }))));
+  $("lista-vazia").hidden = !vazio;
+  $("contas").hidden = vazio;
+  $("enviar").hidden = vazio;
+}
+
+function escreverMensagem() {
+  const { linhas, frete, total } = somarPedido();
+  return ["Oi! Quero pedir:",
+    ...linhas.map(({ peca, tamanho, cor, qtd }) =>
+      `${qtd}x ${peca.nome}, tamanho ${tamanho}, cor ${cor.toLowerCase()}: ${dinheiro.format(peca.preco * qtd)}`),
+    `Frete: ${frete ? dinheiro.format(frete) : "grátis"}`,
+    `Total: ${dinheiro.format(total)}`].join("\n");
+}
+
+let listaAbertaEm = 0;
+
+function abrirLista() {
+  if (lista.open) return;
+  listaAbertaEm = performance.now();
+  lista.showModal();
+  lista.scrollTop = 0;
+  $("lista-titulo").focus();
+  marcarNoHistorico({ lista: true });
+}
+
+document.querySelectorAll("[data-ver-pedido]").forEach((botao) => botao.addEventListener("click", abrirLista));
+$("fechar-lista").addEventListener("click", () => lista.close());
+$("continuar").addEventListener("click", () => {
+  // nasce onde estava "Adicionar ao pedido": ignora o segundo toque de um toque duplo
+  if (performance.now() - listaAbertaEm > 500) lista.close();
+});
+lista.addEventListener("click", (evento) => { if (evento.target === lista) lista.close(); });
+$("enviar").addEventListener("click", () => {
+  const comNumero = LINK_PEDIDO.startsWith("https://wa.me/");
+  window.open(comNumero ? `${LINK_PEDIDO}?text=${encodeURIComponent(escreverMensagem())}` : LINK_PEDIDO, "_blank", "noopener");
+});
+
+// Na capa, o pedido fica no menu do topo; depois dela, em uma barra embaixo.
+new IntersectionObserver(([entrada]) => {
+  $("barra-pedido").classList.toggle("na-capa", entrada.intersectionRatio > 0.2);
+}, { threshold: [0, 0.2, 0.4] }).observe(hero);
+
+desenharPedido();
+
+/* ---------- Voltar do celular e do navegador ---------- */
+
+// O "voltar" fecha só o que está aberto (peça, medidas ou pedido), sem sair da página.
+// Abrir cria um passo no histórico; fechar de outro jeito desfaz esse passo.
 let desfazendo = false;
 
-function marcarNoHistorico() {
-  if (desfazendo || history.state?.peca === pecaAberta.id) return;
-  // se outra peça acabou de fechar, aproveita o passo dela
-  const estado = { peca: pecaAberta.id, daCapa: verEstudio };
-  if (history.state?.peca) return history.replaceState(estado, "");
+function marcarNoHistorico(estado) {
+  const atual = history.state;
+  if (desfazendo || JSON.stringify(atual) === JSON.stringify(estado)) return;
+  // se outra janela acabou de fechar, aproveita o passo dela; as medidas ficam sobre a peça
+  if ((atual?.peca || atual?.lista) && !estado.medidas) return history.replaceState(estado, "");
   // ao fechar, a página fica onde está, mesmo se o endereço tiver #roupas ou #sobre
   history.scrollRestoration = "manual";
   history.pushState(estado, "");
   history.scrollRestoration = "auto";
 }
 
-function acertarModal() {
-  const peca = PECAS.find((p) => p.id === history.state?.peca);
-  if (peca && !modal.open) abrirModal(peca, null, history.state.daCapa);
+function acertarJanelas() {
+  const estado = history.state || {};
+  const peca = PECAS.find((p) => p.id === estado.peca);
+  if (!estado.medidas && medidas.matches(":modal")) mostrarMedidas(false);
+  if (!estado.lista && lista.open) lista.close();
   if (!peca && modal.open) modal.close();
+  if (peca && !modal.open) abrirModal(peca, null, estado.daCapa);
+  if (peca && estado.medidas) mostrarMedidas(true);
+  if (estado.lista) abrirLista();
 }
 
-modal.addEventListener("close", () => {
-  if (modal.open || desfazendo || !history.state?.peca) return;
-  desfazendo = true;
-  history.back();
-});
+function aoFechar(janela, chave) {
+  janela.addEventListener("close", () => {
+    if (janela.open || desfazendo || !history.state?.[chave]) return;
+    desfazendo = true;
+    history.back();
+  });
+}
+aoFechar(modal, "peca");
+aoFechar(lista, "lista");
+aoFechar(medidas, "medidas");
+medidas.addEventListener("close", () => { if (!medidas.open) mostrarMedidas(false); }); // fechou com Esc
 
 addEventListener("popstate", () => {
-  if (!desfazendo) return acertarModal();
+  if (!desfazendo) return acertarJanelas();
   desfazendo = false;
-  if (modal.open) marcarNoHistorico(); // abriu outra peça logo depois de fechar
+  // abriu outra janela logo depois de fechar
+  if (lista.open) marcarNoHistorico({ lista: true });
+  else if (modal.open && history.state?.peca !== pecaAberta.id) marcarNoHistorico({ peca: pecaAberta.id, daCapa: verEstudio });
 });
 
-acertarModal(); // ao recarregar a página com uma peça aberta, ela volta aberta
+acertarJanelas(); // ao recarregar a página com algo aberto, ele volta aberto
 
 document.querySelectorAll("[data-abrir]").forEach((botao) => {
   botao.addEventListener("click", () => abrirModal(PECAS.find((p) => p.id === botao.dataset.abrir), null, true));

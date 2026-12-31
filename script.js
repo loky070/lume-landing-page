@@ -254,7 +254,7 @@ $("colunas").append(
 
 $("redes").append(...LOJA.redes.map(([nome, endereco]) => {
   const link = criar("a", { href: endereco, target: "_blank", rel: "noopener", title: nome });
-  link.setAttribute("aria-label", `${nome} da Lume`);
+  link.setAttribute("aria-label", `${nome} da Lume (abre em nova aba)`);
   link.innerHTML = `<svg aria-hidden="true"><use href="#rede-${nome.toLowerCase()}"/></svg>`;
   return criar("li", {}, link);
 }), criar("li", { className: "perfil", textContent: LOJA.perfil }));
@@ -716,7 +716,8 @@ pedido.addEventListener("submit", (evento) => {
     return;
   }
 
-  // Leva a pessoa até o que ainda falta escolher.
+  // Diz o que falta e leva a pessoa até lá.
+  $("aviso").textContent = !cor && !tamanho ? "Escolha o tamanho e a cor." : !cor ? "Escolha a cor." : "Escolha o tamanho.";
   $("campo-cor").classList.toggle("falta", !cor);
   $("campo-tamanho").classList.toggle("falta", !tamanho);
   const campo = $(tamanho ? "campo-cor" : "campo-tamanho");
@@ -842,6 +843,16 @@ $("continuar").addEventListener("click", () => {
   if (performance.now() - listaAbertaEm > 500) lista.close();
 });
 lista.addEventListener("click", (evento) => { if (evento.target === lista) lista.close(); });
+// Se o pedido ficou vazio, o botão que abriu a lista sumiu: o foco vai para o que está na tela.
+lista.addEventListener("close", () => setTimeout(() => {
+  const atual = document.activeElement;
+  if (itensPedido.length || (atual !== document.body && atual.checkVisibility())) return;
+  const naTela = [...document.querySelectorAll("main button, main a, .fim a")].find((el) => {
+    const { top, bottom } = el.getBoundingClientRect();
+    return el.checkVisibility({ visibilityProperty: true }) && top >= 0 && bottom <= innerHeight;
+  });
+  (naTela || $("filtros").querySelector("[aria-pressed=true]")).focus({ preventScroll: true });
+}));
 $("enviar").addEventListener("click", () => {
   const comNumero = LINK_PEDIDO.startsWith("https://wa.me/");
   window.open(comNumero ? `${LINK_PEDIDO}?text=${encodeURIComponent(escreverMensagem())}` : LINK_PEDIDO, "_blank", "noopener");

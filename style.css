@@ -591,7 +591,7 @@ a.botao { display: grid; place-items: center; text-align: center; text-decoratio
 /* As cores são as da capa que está na mesa (CAPAS, no script.js); estas são as da primeira.
    Tudo cabe em uma tela: --letra é o título, --pe o espaço embaixo, e a capa fica com o que sobrar. */
 .monte {
-  --cinza-casaco: #cfd8d5; --camel: #cba57a; /* tirados das fotos */
+  --cinza-casaco: #cfd8d5; --camel: #cba57a; --pedra: #c9c3ae; --areia: #e2d0ae; /* tirados das fotos */
   --fundo: var(--cinza-casaco); --tinta: var(--verde-garrafa);
   --letra: min(24vw, 10.5svh); --pe: 24px;
   position: relative; display: grid; grid-template-rows: auto 1fr auto; align-items: center; gap: 18px;

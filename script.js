@@ -1153,6 +1153,12 @@ const CAPAS = [
     ["Cabe um tricô", "e ainda sobra espaço"],
     ["Abotoe duas vezes", "ou jogue nos ombros"]
   ] },
+  { id: "blazer-um-botao", pagina: ["--pedra", "--vinho"], fundo: "--vinho", tinta: "--giz", corpo: "13cqw", falas: [
+    ["Ombro que se impõe", "e cintura marcada"],
+    ["Um botão dourado", "e mais nada"],
+    ["Fechado, é o look", "aberto, é o começo dele"],
+    ["Preto resolve", "de dia e à noite"]
+  ] },
   { id: "calca-branca", pagina: ["--marfim", "--verde-garrafa"], fundo: "--verde-garrafa", tinta: "--marfim", falas: [
     ["Ande como quem chega", "perna ampla, passo leve"],
     ["Cintura lá em cima", "perna ampla até o tornozelo"],
@@ -1182,6 +1188,12 @@ const CAPAS = [
     ["Manga para mostrar", "franzida, com laço no punho"],
     ["Aberto ou fechado", "fica bonito dos dois jeitos"],
     ["Um só, muitos looks", "com jeans ou alfaiataria"]
+  ] },
+  { id: "calca-alfaiataria", pagina: ["--areia", "--vinho"], tinta: "--vinho", corpo: "8.8cqw", falas: [
+    ["Vinco no lugar", "do cós até a barra"],
+    ["Conjunto ou solo", "o blazer é do mesmo tom"],
+    ["Cintura no alto", "perna ampla até o chão"],
+    ["Um tom só", "e está pronta"]
   ] },
   { id: "casaco-camel", pagina: ["--rosa-antigo", "--verde-garrafa"], tinta: "--rosa-antigo", falas: [
     ["Nos ombros, sim", "o jeito mais bonito de usar"],

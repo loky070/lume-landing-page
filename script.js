@@ -63,6 +63,7 @@ const CORES = {
   "Off-white": "#ece7da",
   "Preto": "#17181a",
   "Cinza": "#9da3a2",
+  "Bege": "#d2b993",
   "Camel": "#ab8763",
   "Rosado": "#d3aaa0",
   "Coral": "#c94f43",
@@ -76,49 +77,64 @@ const CORES = {
 // - a primeira cor é a da foto original
 // - as outras cores são a mesma foto recolorida: id + "--" + cor
 //   (exemplo: blazer-branco--preto-800.webp). Só liste cores que têm foto.
-// - a primeira peça da lista é o destaque do catálogo
-// - foco e zoom ajustam o corte da foto (opcionais)
+// - foco: parte da foto que aparece na janela da peça e no pedido (opcional)
+// - corte: posição e aproximação da foto no catálogo, para as modelos ficarem em escala parecida
 // - estudio: descrição da foto de capa, para as peças que têm uma em /imagens/hero
 //   (id + "-celular-640.webp" e "-celular-900.webp", "-celular-1200.webp" e "-mini.webp"). Ela aparece no modal junto da foto do catálogo.
 // - fonte: página original da foto do catálogo no Unsplash.
-//   As fotos de capa (/imagens/hero) e a da página dupla (/imagens/pagina-dupla.webp) foram geradas com o Gemini.
+//   As fotos de capa (/imagens/hero) e o recorte de /imagens/recortes foram geradas com o Gemini.
 const PECAS = [
   { id: "vestido-coral", nome: "Vestido chemise", tipo: "Vestidos", preco: 339, tamanhos: LETRAS, cores: ["Coral", "Off-white", "Oliva"],
     descricao: "Chemise de manga curta com botões, bolsos na frente e faixa para amarrar na cintura.",
-    alt: "Vestido chemise coral com faixa na cintura", foco: "50% 35%", fonte: "https://unsplash.com/photos/6_LidIGnJqU" },
+    alt: "Vestido chemise coral com faixa na cintura", foco: "50% 35%", corte: ["50% 36%", 1], fonte: "https://unsplash.com/photos/6_LidIGnJqU" },
   { id: "casaco-cinza", nome: "Casaco longo", tipo: "Casacos", preco: 649, tamanhos: LETRAS, cores: ["Cinza", "Preto", "Camel"],
     descricao: "Casaco longo com abotoamento duplo e cinto. Largo o bastante para usar com tricô por baixo.",
-    alt: "Modelo com casaco cinza longo sobre os ombros", foco: "56% 60%", fonte: "https://unsplash.com/photos/DHKfrGIvb_w" },
+    alt: "Modelo com casaco cinza longo sobre os ombros", foco: "56% 60%", corte: ["80% 62%", 1.2], fonte: "https://unsplash.com/photos/DHKfrGIvb_w" },
   { id: "blazer-off-white", nome: "Blazer acinturado", tipo: "Blazers", preco: 439, tamanhos: LETRAS, cores: ["Off-white", "Cinza", "Camel"],
     descricao: "Blazer acinturado de um botão, com bolsos de aba. Fica bem com calça de alfaiataria.",
-    alt: "Modelo com blazer off-white sobre blusa azul", foco: "50% 40%", fonte: "https://unsplash.com/photos/RhwM8yiGzeo" },
+    alt: "Modelo com blazer off-white sobre blusa azul", foco: "50% 40%", corte: ["50% 72%", 1], fonte: "https://unsplash.com/photos/RhwM8yiGzeo" },
   { id: "calca-branca", nome: "Calça ampla", tipo: "Calças", preco: 289, tamanhos: NUMEROS, cores: ["Branco", "Preto", "Marinho"],
     descricao: "Calça de cintura alta e perna ampla, com comprimento até o tornozelo.",
-    alt: "Modelo com calça branca ampla e camisa escura", foco: "50% 60%", estudio: "Modelo caminhando com calça ampla clara sobre fundo verde", fonte: "https://unsplash.com/photos/0nbgOr6XyFY" },
+    alt: "Modelo com calça branca ampla e camisa escura", foco: "50% 60%", estudio: "Modelo caminhando com calça ampla clara sobre fundo verde", corte: ["50% 78%", 1], fonte: "https://unsplash.com/photos/0nbgOr6XyFY" },
+  { id: "trench-bege", nome: "Trench coat", tipo: "Casacos", preco: 629, tamanhos: LETRAS, cores: ["Bege", "Preto", "Oliva"],
+    descricao: "Trench coat com abotoamento duplo, lapela larga e punhos com fivela. Vai bem aberto, sobre jeans ou vestido.",
+    alt: "Modelo com trench coat bege aberto e bolsa preta na mão", foco: "50% 30%", corte: ["50% 15%", 1], fonte: "https://unsplash.com/photos/NsvkoCYpgog" },
   { id: "vestido-branco", nome: "Vestido com cinto", tipo: "Vestidos", preco: 319, tamanhos: LETRAS, cores: ["Off-white", "Preto", "Azul"],
     descricao: "Vestido curto de manga curta, com cinto de amarrar que marca a cintura e barra dupla.",
-    alt: "Vestido branco curto com cinto de corda", foco: "50% 35%", fonte: "https://unsplash.com/photos/qSA-x_pTHqQ" },
-  { id: "sobretudo-camel", nome: "Sobretudo clássico", tipo: "Casacos", preco: 689, tamanhos: LETRAS, cores: ["Camel", "Preto", "Cinza"],
-    descricao: "Sobretudo reto na altura do joelho, com lapela e botões frontais. Vai bem sobre vestido ou tricô.",
-    alt: "Modelo com sobretudo camel sobre vestido oliva, encostada em parede branca", foco: "56% 68%", zoom: 1.35, fonte: "https://unsplash.com/photos/DsKcWDk6NEU" },
-  { id: "blazer-preto", nome: "Blazer alongado", tipo: "Blazers", preco: 459, tamanhos: LETRAS, cores: ["Preto", "Marinho"],
-    descricao: "Blazer de ombro marcado e modelagem alongada. Funciona fechado, como peça única, ou aberto sobre uma camiseta.",
-    alt: "Modelo sentada com blazer preto", foco: "50% 40%", fonte: "https://unsplash.com/photos/cgt4WTkCycM" },
+    alt: "Vestido branco curto com cinto de corda", foco: "50% 35%", corte: ["50% 18%", 1], fonte: "https://unsplash.com/photos/qSA-x_pTHqQ" },
+  { id: "blazer-um-botao", nome: "Blazer estruturado", tipo: "Blazers", preco: 469, tamanhos: LETRAS, cores: ["Preto", "Marinho"],
+    descricao: "Blazer de ombro estruturado, cintura marcada e um botão dourado. Fica bem fechado, como peça única, ou aberto sobre uma blusa.",
+    alt: "Modelo com blazer preto, óculos escuros e brincos dourados", foco: "50% 70%", corte: ["50% 100%", 1], fonte: "https://unsplash.com/photos/oPeubH4IlS0" },
   { id: "calca-pantalona", nome: "Calça pantalona", tipo: "Calças", preco: 299, tamanhos: NUMEROS, cores: ["Branco", "Camel", "Preto"],
     descricao: "Pantalona de cintura alta e tecido fluido, com barra longa para usar com salto ou tênis.",
-    alt: "Modelo com calça pantalona branca em frente a um prédio de vidro", foco: "56% 78%", zoom: 1.3, fonte: "https://unsplash.com/photos/qX4pr5NoswM" },
+    alt: "Modelo com calça pantalona branca em frente a um prédio de vidro", foco: "56% 78%", corte: ["74% 82%", 1.14], fonte: "https://unsplash.com/photos/qX4pr5NoswM" },
+  { id: "blazer-preto", nome: "Blazer alongado", tipo: "Blazers", preco: 459, tamanhos: LETRAS, cores: ["Preto", "Marinho"],
+    descricao: "Blazer de ombro marcado e modelagem alongada. Funciona fechado, como peça única, ou aberto sobre uma camiseta.",
+    alt: "Modelo sentada com blazer preto", foco: "50% 40%", corte: ["50% 50%", 1], fonte: "https://unsplash.com/photos/cgt4WTkCycM" },
+  { id: "calca-cinza", nome: "Calça de pregas", tipo: "Calças", preco: 309, tamanhos: NUMEROS, cores: ["Cinza", "Preto", "Camel"],
+    descricao: "Calça de cintura alta com pregas na frente e perna reta e solta. Fica bem com sapato pesado ou salto.",
+    alt: "Calça cinza de pregas, com uma perna dobrada para trás", foco: "42% 50%", corte: ["10% 45%", 1.25], fonte: "https://unsplash.com/photos/L3473EOotp4" },
+  { id: "sobretudo-camel", nome: "Sobretudo clássico", tipo: "Casacos", preco: 689, tamanhos: LETRAS, cores: ["Camel", "Preto", "Cinza"],
+    descricao: "Sobretudo reto na altura do joelho, com lapela e botões frontais. Vai bem sobre vestido ou tricô.",
+    alt: "Modelo com sobretudo camel sobre vestido oliva, encostada em parede branca", foco: "56% 68%", corte: ["57% 67%", 1.55], fonte: "https://unsplash.com/photos/DsKcWDk6NEU" },
+  { id: "vestido-longo", nome: "Vestido longo", tipo: "Vestidos", preco: 379, tamanhos: LETRAS, cores: ["Branco", "Azul", "Coral"],
+    descricao: "Vestido longo e leve, com mangas curtas de ombro caído, cintura franzida e saia ampla.",
+    alt: "Modelo sorrindo de perfil com vestido branco longo, em uma duna", foco: "50% 80%", corte: ["47% 100%", 1.15], fonte: "https://unsplash.com/photos/mt7BDYW0qLU" },
+  { id: "calca-alfaiataria", nome: "Calça de alfaiataria", tipo: "Calças", preco: 319, tamanhos: NUMEROS, cores: ["Camel", "Off-white", "Preto"], // foto gerada com o Gemini
+    descricao: "Calça de alfaiataria com cintura alta, vinco marcado e perna ampla até o chão. Usada com o blazer do mesmo tom, vira conjunto.",
+    alt: "Modelo de óculos escuros com blazer e calça de alfaiataria camel", foco: "50% 60%", corte: ["50% 100%", 1.08] },
   { id: "casaco-rosado", nome: "Casaco reto", tipo: "Casacos", preco: 599, tamanhos: LETRAS, cores: ["Rosado", "Camel", "Cinza"],
     descricao: "Casaco reto abaixo do joelho, com bolsos grandes. Fica bem com tricô e botas.",
-    alt: "Modelo com casaco rosado longo diante de montanhas", foco: "46% 62%", zoom: 1.5, estudio: "Modelo com casaco rosado longo e forro coral sobre fundo vinho", fonte: "https://unsplash.com/photos/wrNvb91xj4Q" },
+    alt: "Modelo com casaco rosado longo diante de montanhas", foco: "46% 62%", estudio: "Modelo com casaco rosado longo e forro coral sobre fundo vinho", corte: ["47% 62%", 1.55], fonte: "https://unsplash.com/photos/wrNvb91xj4Q" },
   { id: "blazer-branco", nome: "Blazer leve", tipo: "Blazers", preco: 429, tamanhos: LETRAS, cores: ["Branco", "Preto", "Camel"],
     descricao: "Blazer leve, de caimento solto, com manga franzida no punho e bolsos embutidos. Vai bem com alfaiataria ou jeans.",
-    alt: "Modelo com blazer branco sobre blusa preta", foco: "60% 30%", estudio: "Modelo com blazer branco de mangas franzidas sobre fundo azul", fonte: "https://unsplash.com/photos/XG7kxV95Oqs" },
+    alt: "Modelo com blazer branco sobre blusa preta", foco: "60% 30%", estudio: "Modelo com blazer branco de mangas franzidas sobre fundo azul", corte: ["50% 36%", 1], fonte: "https://unsplash.com/photos/XG7kxV95Oqs" },
   { id: "vestido-azul", nome: "Vestido ombro a ombro", tipo: "Vestidos", preco: 279, tamanhos: LETRAS, cores: ["Azul", "Off-white"],
     descricao: "Vestido curto com babado no decote ombro a ombro e corte reto.",
-    alt: "Vestido azul ombro a ombro visto de costas", foco: "50% 25%", fonte: "https://unsplash.com/photos/3IAdFazpbHM" },
+    alt: "Vestido azul ombro a ombro visto de costas", foco: "50% 25%", corte: ["55% 5%", 1.4], fonte: "https://unsplash.com/photos/3IAdFazpbHM" },
   { id: "casaco-camel", nome: "Casaco de lapela", tipo: "Casacos", preco: 669, tamanhos: LETRAS, cores: ["Camel", "Marinho", "Preto"],
     descricao: "Casaco de alfaiataria com bolsos de aba e comprimento médio. Pode ser usado sobre os ombros.",
-    alt: "Modelo com casaco camel sobre os ombros e vestido oliva", foco: "52% 70%", zoom: 1.35, fonte: "https://unsplash.com/photos/vj-_S20w04o" }
+    alt: "Modelo com casaco camel sobre os ombros e vestido oliva", foco: "52% 70%", corte: ["55% 67%", 1.55], fonte: "https://unsplash.com/photos/vj-_S20w04o" }
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -160,83 +176,126 @@ function criarFotoEstudio(peca, sizes) {
 
 function ajustarCorte(img, peca) {
   img.style.setProperty("--foco", peca.foco || "50% 30%");
-  img.style.setProperty("--zoom", peca.zoom || 1);
 }
 
 
 /* ---------- Catálogo e filtro ---------- */
 
+// Tamanho e cor escolhidos em cada peça, guardados até a pessoa fechar a aba.
+let guardadas = {};
+try { guardadas = JSON.parse(sessionStorage.getItem("lume-escolhas")) || {}; } catch {}
+
+function guardarEscolhas(peca, escolha) {
+  guardadas[peca.id] = { ...guardadas[peca.id], ...escolha };
+  try { sessionStorage.setItem("lume-escolhas", JSON.stringify(guardadas)); } catch {}
+}
+
+const COLUNAS = [["(min-width: 1100px)", 24], ["(min-width: 600px)", 32], ["", 48]]; // largura da foto, em % da tela
+
+function criarFotoDoCard(peca, cor) {
+  const [posicao, perto] = peca.corte;
+  const img = criarFoto(peca, cor, COLUNAS.map(([tela, vw]) => `${tela} ${Math.round(vw * perto)}vw`.trim()).join(", "));
+  img.style.setProperty("--corte", posicao);
+  img.style.setProperty("--perto", perto);
+  return img;
+}
+
 const itens = PECAS.map((peca) => {
-  const zoom = peca.zoom || 1;
-  const img = criarFoto(peca, peca.cores[0], "");
+  const guardada = guardadas[peca.id]?.cor;
+  const cor = peca.cores.includes(guardada) ? guardada : peca.cores[0];
+  const img = criarFotoDoCard(peca, cor);
   img.loading = "lazy";
 
-  const botao = criar("button", { type: "button", className: "peca" },
-    criar("span", { className: "peca-foto" }, img),
+  const foto = criar("span", { className: "peca-foto" }, img, criar("span", { className: "dobra" }), criar("span", { className: "ver", textContent: "Ver peça" }));
+  foto.lastChild.setAttribute("aria-hidden", "true");
+  const botao = criar("button", { type: "button", className: "peca" }, foto,
     criar("span", { className: "peca-legenda" },
       criar("span", { className: "peca-nome", textContent: peca.nome }), " ",
-      criar("span", { className: "peca-preco", textContent: dinheiro.format(peca.preco) }), " ",
-      criar("span", { className: "peca-texto", textContent: peca.descricao }))
-  );
+      criar("span", { className: "peca-preco", textContent: dinheiro.format(peca.preco) })));
   botao.setAttribute("aria-haspopup", "dialog");
-  botao.addEventListener("click", () => abrirModal(peca, img));
 
-  const li = criar("li", {}, botao);
+  const cores = criar("div", { className: "peca-cores" }, ...peca.cores.map((c) => {
+    const amostra = criar("i");
+    amostra.style.background = CORES[c];
+    const b = criar("button", { type: "button", value: c, title: c }, amostra);
+    b.setAttribute("aria-label", c);
+    b.setAttribute("aria-pressed", String(c === cor));
+    b.addEventListener("click", () => {
+      guardarEscolhas(peca, { cor: c }); // a janela da peça abre nesta cor
+      mostrarCor(item, c);
+    });
+    return b;
+  }));
+  cores.setAttribute("role", "group");
+  cores.setAttribute("aria-label", `Cores: ${peca.nome}`);
+
+  const li = criar("li", {}, botao, cores);
   $("grade").append(li);
-  return { peca, li, img, zoom };
+  const item = { peca, li, img, cor, cores };
+  botao.addEventListener("click", () => abrirModal(peca, item.img));
+  return item;
 });
+
+// Troca a foto do card. A nova só entra depois de carregada, por cima da anterior.
+async function mostrarCor(item, cor) {
+  if (item.cor === cor) return;
+  item.cor = cor;
+  item.cores.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.value === cor)));
+  const nova = criarFotoDoCard(item.peca, cor);
+  await nova.decode().catch(() => {});
+  if (item.cor !== cor) return; // a pessoa já escolheu outra
+  const antiga = item.img;
+  item.img = nova;
+  antiga.after(nova);
+  if (!semMovimento.matches) await nova.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }).finished;
+  antiga.remove();
+}
 
 const botoesFiltro = ["Todas", ...TIPOS].map((tipo) => {
   const botao = criar("button", { type: "button", textContent: tipo });
   botao.setAttribute("aria-pressed", String(tipo === "Todas"));
-  botao.addEventListener("click", () => {
-    filtrar(tipo);
-    mostrarInicioDoCatalogo();
-  });
+  botao.addEventListener("click", () => filtrar(tipo, mostrarInicioDoCatalogo));
   $("filtros").append(botao);
   return botao;
 });
 
-// Define o tamanho de cada foto na página, para as fileiras fecharem alinhadas.
-// Também informa a largura de cada foto, para baixar o arquivo do tamanho certo.
-function diagramar(visiveis) {
-  const n = visiveis.length;
-  visiveis.forEach((li, i) => {
-    li.className = "";
-    if (n === PECAS.length) {
-      if (i === 0) li.classList.add("destaque", "capitular");
-      else if (i >= 5 && i <= 7) li.classList.add("media");
-      if (i === 5) li.classList.add("capitular");
-    } else {
-      if (n === 3) li.classList.add("media");
-      if (n === 2) li.classList.add("metade");
-      if (n % 2 && i === 0) li.classList.add("capitular");
-    }
-    const { img, zoom } = itens.find((item) => item.li === li);
-    const tem = (classe) => li.classList.contains(classe);
-    const largo = tem("destaque") || tem("metade") ? 48 : tem("media") ? 32 : 24;
-    const estreito = tem("capitular") ? 94 : 47;
-    img.sizes = `(min-width: 820px) ${Math.round(largo * zoom)}vw, ${Math.round(estreito * zoom)}vw`;
-  });
-}
-
-function filtrar(tipo) {
-  const visiveis = [];
+// As peças que ficam deslizam até o novo lugar, as que saem somem e as que entram aparecem.
+function filtrar(tipo, depois) {
+  const lugar = (el) => el.getBoundingClientRect();
+  const antes = new Map(itens.filter(({ li }) => !li.hidden && !li.classList.contains("saindo")).map(({ li }) => [li, lugar(li)]));
   itens.forEach(({ peca, li }) => {
+    li.getAnimations().forEach((a) => a.cancel());
+    li.classList.remove("saindo");
     li.hidden = tipo !== "Todas" && peca.tipo !== tipo;
-    if (!li.hidden) visiveis.push(li);
   });
-  const total = visiveis.length;
-  diagramar(visiveis);
   botoesFiltro.forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === tipo)));
-  $("resultado").textContent = `${total} peças em ${tipo}`;
+  $("resultado").textContent = `${itens.filter(({ li }) => !li.hidden).length} peças em ${tipo}`;
+  depois?.();
+  if (semMovimento.matches) return;
 
-  if (!semMovimento.matches) {
-    $("grade").animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 280, easing: "ease-out" });
-  }
+  const grade = lugar($("grade"));
+  const naTela = (r) => r && r.bottom > 0 && r.top < innerHeight;
+  const agora = new Map(itens.filter(({ li }) => !li.hidden).map(({ li }) => [li, lugar(li)]));
+  itens.forEach(({ li }) => {
+    const de = antes.get(li);
+    const para = agora.get(li);
+    if (para && naTela(de)) {
+      li.animate([{ transform: `translate(${de.left - para.left}px, ${de.top - para.top}px)` }, { transform: "none" }],
+        { duration: 460, easing: "cubic-bezier(.3, .7, .1, 1)" });
+    } else if (para) {
+      li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 120, easing: "ease-out", fill: "backwards" });
+    } else if (naTela(de)) {
+      li.hidden = false;
+      li.classList.add("saindo");
+      li.style.cssText = `left:${de.left - grade.left}px;top:${de.top - grade.top}px;width:${de.width}px`;
+      li.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out", fill: "forwards" }).onfinish = () => {
+        li.hidden = true;
+        li.classList.remove("saindo");
+        li.getAnimations().forEach((a) => a.cancel());
+      };
+    }
+  });
 }
-
-diagramar(itens.map(({ li }) => li));
 
 /* ---------- Rodapé ---------- */
 
@@ -472,15 +531,6 @@ function criarOpcao(grupo, valor, cor) {
     criar("input", { type: "radio", name: grupo, value: valor }), rotulo);
 }
 
-// Tamanho e cor escolhidos em cada peça, guardados até a pessoa fechar a aba.
-let guardadas = {};
-try { guardadas = JSON.parse(sessionStorage.getItem("lume-escolhas")) || {}; } catch {}
-
-function guardarEscolhas() {
-  guardadas[pecaAberta.id] = escolhas();
-  try { sessionStorage.setItem("lume-escolhas", JSON.stringify(guardadas)); } catch {}
-}
-
 // A foto da capa só existe na cor original; as outras cores usam a do catálogo.
 function fotoDoModal(cor) {
   return verEstudio && cor === pecaAberta.cores[0]
@@ -580,9 +630,8 @@ function animarAbertura(peca, miniatura, de) {
 
   const para = $("modal-foto").getBoundingClientRect();
   const proporcao = miniatura.naturalWidth / miniatura.naturalHeight;
-  const foco = peca.foco || "50% 30%";
-  const a = enquadrar(de, proporcao, foco, peca.zoom || 1);
-  const b = enquadrar(para, proporcao, foco, 1);
+  const a = enquadrar(de, proporcao, ...peca.corte);
+  const b = enquadrar(para, proporcao, peca.foco || "50% 30%", 1);
 
   const img = criar("img", { src: miniatura.currentSrc, alt: "" });
   img.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
@@ -702,9 +751,12 @@ $("atalho-cores").addEventListener("click", (evento) => {
 });
 
 pedido.addEventListener("change", (evento) => {
-  if (evento.target.name === "cor") trocarFoto(evento.target.value);
+  if (evento.target.name === "cor") {
+    trocarFoto(evento.target.value);
+    mostrarCor(itens.find(({ peca }) => peca === pecaAberta), evento.target.value); // o card acompanha
+  }
   atualizarPedido();
-  guardarEscolhas();
+  guardarEscolhas(pecaAberta, escolhas());
 });
 
 pedido.addEventListener("submit", (evento) => {
@@ -811,9 +863,27 @@ function desenharPedido() {
     ["Frete", frete ? dinheiro.format(frete) : "Grátis"],
     ["Total", dinheiro.format(total)]
   ].map(([nome, valor]) => criar("div", {}, criar("dt", { textContent: nome }), criar("dd", { textContent: valor }))));
+  desenharFicha(linhas, pecas);
   $("lista-vazia").hidden = !vazio;
   $("contas").hidden = vazio;
   $("enviar").hidden = vazio;
+}
+
+// A ficha de "Como pedir": as duas últimas peças do pedido, ou o convite para começar.
+function desenharFicha(linhas, pecas) {
+  $("ficha-vazia").hidden = linhas.length > 0;
+  if (!linhas.length) return $("ficha").replaceChildren(criar("p", { textContent: "Ele começa aqui. Escolha a primeira peça." }));
+  const outras = linhas.length - 2;
+  $("ficha").replaceChildren(
+    criar("ul", {}, ...linhas.slice(-2).map(({ peca, tamanho, cor, qtd }) => {
+      const foto = criarFoto(peca, cor, "60px");
+      foto.alt = "";
+      foto.loading = "lazy";
+      return criar("li", {}, foto, criar("div", {},
+        criar("strong", { textContent: qtd > 1 ? `${qtd}x ${peca.nome}` : peca.nome }), `Tamanho ${tamanho}, cor ${cor.toLowerCase()}`));
+    })),
+    ...(outras > 0 ? [criar("p", { textContent: outras === 1 ? "E mais uma peça." : `E mais ${outras} peças.` })] : []),
+    criar("p", { className: "ficha-total" }, criar("span", { textContent: "Peças" }), criar("span", { textContent: dinheiro.format(pecas) })));
 }
 
 function escreverMensagem() {
@@ -847,7 +917,7 @@ lista.addEventListener("click", (evento) => { if (evento.target === lista) lista
 lista.addEventListener("close", () => setTimeout(() => {
   const atual = document.activeElement;
   if (itensPedido.length || (atual !== document.body && atual.checkVisibility())) return;
-  const naTela = [...document.querySelectorAll("main button, main a, .fim a")].find((el) => {
+  const naTela = [...document.querySelectorAll("main button, main a, .rodape a")].find((el) => {
     const { top, bottom } = el.getBoundingClientRect();
     return el.checkVisibility({ visibilityProperty: true }) && top >= 0 && bottom <= innerHeight;
   });
@@ -867,10 +937,10 @@ desenharPedido();
 
 /* ---------- Encaixe das telas, só no computador ---------- */
 
-// Capa, página dupla, "Faça a sua capa" e "Sobre nós" ocupam uma tela cada.
+// Capa, editorial, "Como pedir", "Sobre nós" e contracapa ocupam uma tela cada.
 // Se a rolagem para perto do começo de uma delas, a página termina o caminho.
 // Só ajuda no sentido em que a pessoa já ia: quem está saindo de uma tela nunca é puxado de volta.
-const telas = document.querySelectorAll(".hero, .dupla, .monte, .fim");
+const telas = document.querySelectorAll(".hero, .editorial, .como-pedir, .carta, .monte");
 const telaLarga = matchMedia("(min-width: 820px) and (hover: hover)");
 let parada = scrollY; // onde a página estava antes deste movimento
 let rolando = false; // a pessoa rolou (e não um link ou filtro)
@@ -890,7 +960,8 @@ function encaixar() {
 
   const sentido = Math.sign(andou);
   for (const tela of telas) {
-    const falta = tela.getBoundingClientRect().top * sentido; // negativo: passou do começo
+    const margem = parseFloat(getComputedStyle(tela).scrollMarginTop) || 0; // a carta para um pouco abaixo do topo
+    const falta = (tela.getBoundingClientRect().top - margem) * sentido; // negativo: passou do começo
     const faltava = falta + Math.abs(andou);
     if (Math.abs(falta) < 2 || faltava < 3) continue; // já está encaixada, ou saiu dela agora
     if (falta < innerHeight * 0.25 && falta > innerHeight * -0.12) {
@@ -964,7 +1035,15 @@ if (document.readyState === "complete") ligarRolagemSuave();
 else addEventListener("load", ligarRolagemSuave);
 
 document.querySelectorAll("[data-abrir]").forEach((botao) => {
-  botao.addEventListener("click", () => abrirModal(PECAS.find((p) => p.id === botao.dataset.abrir), null, true));
+  botao.addEventListener("click", () => {
+    const item = itens.find(({ peca }) => peca.id === botao.dataset.abrir);
+    const { cor } = botao.dataset; // o botão pode pedir a cor que aparece na foto
+    if (cor) {
+      guardarEscolhas(item.peca, { cor });
+      mostrarCor(item, cor);
+    }
+    abrirModal(item.peca, null, true);
+  });
 });
 
 /* ---------- Faça a sua capa ---------- */

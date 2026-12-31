@@ -111,27 +111,64 @@
       <p class="so-leitor" id="capa-aviso" aria-live="polite"></p>
     </section>
 
+    <!-- Editorial e sumário. A modelo é um recorte e pisa na página seguinte. Foto gerada com o Gemini -->
+    <section class="editorial">
+      <h2 class="editorial-frase"><span>Roupa boa</span> <span>é a que você</span> <span>veste muitas</span> <span>vezes.</span></h2>
+      <img class="editorial-modelo" src="imagens/recortes/pantalona-camel-900.webp" srcset="imagens/recortes/pantalona-camel-900.webp 363w, imagens/recortes/pantalona-camel-1181.webp 476w"
+           sizes="(min-width: 820px) 41vh, 45vw" width="363" height="900" loading="lazy" alt="Modelo de óculos escuros com blazer e calça de alfaiataria camel">
+      <nav class="sumario" aria-label="Nesta edição">
+        <p>Nesta edição</p>
+        <ul>
+          <li><a href="#roupas">As roupas</a></li>
+          <li><a href="#como-pedir">Como pedir</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#monte">A próxima capa</a></li>
+        </ul>
+      </nav>
+      <div class="editorial-texto">
+        <p>Poucas peças, em cores que combinam entre si. Abra o armário e pegue o que estiver na frente.</p>
+        <button class="comprar" type="button" data-abrir="calca-alfaiataria" data-cor="Camel"><span>Ver a calça de alfaiataria</span> <span>R$ 319,00</span></button>
+      </div>
+    </section>
+
     <section class="catalogo" id="roupas">
-      <h2 class="so-leitor">Roupas</h2>
+      <h2>As roupas</h2>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de roupa"></div>
       <p class="so-leitor" id="resultado" aria-live="polite"></p>
       <ul class="grade" id="grade"></ul>
     </section>
 
-    <!-- Página dupla. Foto gerada com o Gemini -->
-    <section class="dupla">
-      <img src="imagens/pagina-dupla.webp" width="1200" height="1600" loading="lazy"
-           alt="Modelo caminhando com calça ampla clara e camisa escura sobre fundo verde">
-      <div class="dupla-texto">
-        <p class="dupla-frase"><span>Roupa boa</span> <span>é a que você</span> <span>veste muitas</span> <span>vezes.</span></p>
-        <button class="comprar" type="button" data-abrir="calca-branca"><span>Ver a calça ampla</span> <span>R$ 289,00</span></button>
+    <!-- Como pedir. A ficha mostra o pedido da pessoa (desenharFicha, no script.js) -->
+    <section class="como-pedir" id="como-pedir">
+      <h2>Como pedir</h2>
+      <ol class="passos">
+        <li><h3>Escolha a peça</h3> <p>Abra a foto e marque o tamanho e a cor.</p></li>
+        <li><h3>Junte tudo</h3> <p>Coloque no pedido quantas peças quiser.</p></li>
+        <li><h3>Envie pelo WhatsApp</h3> <p>A conversa continua por lá.</p></li>
+      </ol>
+      <div class="ficha">
+        <h3>Seu pedido</h3>
+        <div id="ficha"></div>
+        <a class="botao" id="ficha-vazia" href="#roupas">Ver as roupas</a>
+        <button class="botao" type="button" data-ver-pedido hidden>Ver pedido</button>
       </div>
     </section>
 
-    <!-- Faça a sua capa: as fotos e chamadas ficam em CAPAS, no script.js -->
+    <!-- Sobre nós: a carta sobe sobre a página anterior -->
+    <section class="carta" id="sobre">
+      <p class="ola">Olá,</p>
+      <div class="carta-papel">
+        <h2>Sobre nós</h2>
+        <p>Fazemos poucas peças, em cores que combinam entre si. A ideia é você abrir o armário, pegar o que estiver na frente e sair bem vestida.</p>
+        <p>Esta é a nossa primeira edição. Escolha as peças, monte o pedido e envie pelo WhatsApp. A conversa continua por lá.</p>
+        <svg class="assinatura" role="img" aria-label="Lume"><use href="#logo"/></svg>
+      </div>
+    </section>
+
+    <!-- Contracapa, com "Faça a sua capa": as fotos e chamadas ficam em CAPAS, no script.js -->
     <section class="monte" id="monte" aria-labelledby="monte-titulo">
       <div class="monte-texto">
-        <h2 id="monte-titulo">Faça a sua capa</h2>
+        <h2 id="monte-titulo"><span>A próxima</span> <span>capa é sua</span></h2>
         <p>Toque no botão e veja outra peça na capa da Lume.</p>
       </div>
       <div class="mesa" id="mesa"></div>
@@ -144,20 +181,9 @@
 
   </main>
 
-  <!-- Sobre nós e rodapé: no computador, cabem juntos em uma tela -->
-  <div class="fim" id="sobre">
-    <section class="carta">
-      <h2>Sobre nós</h2>
-      <div class="carta-texto">
-        <p>Olá,</p>
-        <p>Fazemos poucas peças, em cores que combinam entre si. A ideia é você abrir o armário, pegar o que estiver na frente e sair bem vestida.</p>
-        <p>Esta é a nossa primeira edição. Escolha as peças, monte o pedido e envie pelo WhatsApp. A conversa continua por lá.</p>
-        <svg class="assinatura" role="img" aria-label="Lume"><use href="#logo"/></svg>
-      </div>
-    </section>
-
     <!-- Preenchido pelo script.js, em LOJA -->
     <footer class="rodape">
+      <h2>Informações</h2>
       <div class="colunas" id="colunas"></div>
       <div class="rodape-fim">
         <ul class="redes" id="redes" aria-label="Lume nas redes"></ul>
@@ -165,7 +191,6 @@
         <a href="#inicio">Voltar ao topo</a>
       </div>
     </footer>
-  </div>
 
   <dialog class="modal" id="modal" aria-labelledby="modal-nome">
     <div class="modal-corpo">

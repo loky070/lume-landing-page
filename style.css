@@ -552,15 +552,18 @@ html:where(.pronta) { scroll-behavior: smooth; }
 /* Como pedir */
 .como-pedir { --tinta: var(--verde-garrafa); --fundo: var(--marfim); padding: 48px var(--margem) 64px; }
 .como-pedir > h2 { font: 900 clamp(5rem, 24vw, 9rem) / var(--entre-titulo) var(--titulo); letter-spacing: -.02em; }
-.passos { margin: 0; padding: 0; list-style: none; counter-reset: passo; }
-.passos li { position: relative; min-height: 116px; margin-top: 28px; padding: 6px 0 0 76px; counter-increment: passo; }
-.passos li:nth-child(2) { margin-left: 9vw; }
-.passos li:nth-child(3) { margin-left: 18vw; }
-.passos li::before { content: counter(passo); position: absolute; left: -.03em; top: 0; font: 900 9.6rem / .74 var(--titulo); letter-spacing: -.04em; }
-.passos h3 { margin: 0; font: 900 2.2rem / var(--entre-titulo) var(--titulo); letter-spacing: -.01em; }
-.passos p { margin-top: 8px; max-width: 26ch; }
+.passos { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: passo; }
+/* cada passo é uma frase: número, verbo grande e o resto */
+.passos li { display: grid; grid-template-columns: min(8vw, 2.2rem) auto 1fr; align-items: baseline; column-gap: 12px; padding: 7px 0 5px; counter-increment: passo; font-size: var(--texto); line-height: 1.3; }
+.passos li + li { border-top: 2px solid var(--tinta); }
+.passos li::before { content: counter(passo); }
+.passos li::before, .passos strong { font: 900 min(13.4vw, 4.2rem) / .9 var(--titulo); letter-spacing: -.02em; }
 /* a única folha torta da revista: uma ficha solta entre as páginas */
-.ficha { --tinta: var(--vinho); position: relative; z-index: 1; margin: 44px 10px 0; padding: 34px 28px 30px; background: var(--rosa-antigo); color: var(--vinho); outline: 2px dashed var(--vinho); outline-offset: -12px; transform: rotate(2.5deg); }
+.ficha-lugar { --torta: 2.5deg; position: relative; z-index: 1; margin: 40px 10px 0; }
+/* enquanto o papel não chega, só o contorno do lugar dele; a sombra encolhe quando ele encosta */
+.ficha-contorno { position: absolute; inset: 12px; outline: 2px dashed var(--tinta); transform: rotate(var(--torta)); }
+.ficha-sombra { position: absolute; inset: 0; background: radial-gradient(closest-side, rgb(75 14 27 / .5), transparent); opacity: 0; }
+.ficha { --tinta: var(--vinho); position: relative; padding: 34px 28px 30px; background: var(--rosa-antigo); color: var(--vinho); outline: 2px dashed var(--vinho); outline-offset: -12px; transform: rotate(var(--torta)); }
 .ficha > h3 { margin: 0 0 .32em; font: 900 3.4rem / var(--entre-titulo) var(--titulo); letter-spacing: -.02em; }
 .ficha .botao { margin-top: 22px; padding-inline: 20px; }
 a.botao { display: grid; place-items: center; text-align: center; text-decoration: none; }
@@ -835,15 +838,13 @@ legend span { font-weight: 400; }
   .sumario { display: block; position: absolute; z-index: 2; right: var(--margem); top: var(--topo); width: 200px; }
   .editorial-texto { position: absolute; margin: 0; right: var(--margem); bottom: calc(var(--topo) + var(--pe, 0px)); width: 200px; }
 
-  .como-pedir { display: grid; grid-template-columns: minmax(0, 1fr) min(31vw, 460px); grid-template-rows: auto 1fr; column-gap: 5vw; align-items: start; min-height: 100svh; padding-block: clamp(36px, 8svh, 88px) 17svh; }
+  .como-pedir { display: grid; grid-template-columns: minmax(0, 1fr) min(35vw, 520px); grid-template-rows: auto 1fr; column-gap: 6vw; align-items: start; padding-block: clamp(36px, 8svh, 88px) 17svh; }
   .como-pedir > h2 { font-size: min(13.5vw, 26svh); }
-  .passos { grid-row: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; margin-top: 2svh; }
-  .passos li, .passos li:nth-child(n) { margin: 0; padding: 0; }
-  .passos li:nth-child(2) { margin-top: 7svh; }
-  .passos li:nth-child(3) { margin-top: 14svh; }
-  .passos li::before { position: static; display: block; margin-bottom: 18px; font-size: min(19vw, 34svh); }
-  .passos h3 { font-size: clamp(2.2rem, 3.3vw, 4rem); }
-  .ficha { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; padding: 48px 40px 42px; transform: rotate(4deg); }
+  .passos { grid-row: 2; margin-top: 3svh; }
+  .passos li { grid-template-columns: min(5vw, 9svh) auto 1fr; column-gap: 1.2vw; padding: 1.4svh 0 1svh; font-size: clamp(var(--texto-maior), 1.7vw, 1.75rem); }
+  .passos li::before, .passos strong { font-size: min(7.4vw, 13.5svh); }
+  .ficha-lugar { --torta: 4deg; grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; }
+  .ficha { padding: 48px 40px 42px; }
   .ficha > h3 { font-size: clamp(3.4rem, 5.4vw, 6rem); }
 
   /* a carta sobe sobre a página anterior: quem chega aqui vê também esse pedaço */

@@ -227,19 +227,21 @@
       <button class="comprar" type="button" data-abrir="casaco-rosado" data-cor="Rosado"><span>Ver o casaco reto</span> <span>R$ 599,00</span></button>
     </section>
 
-    <!-- Como pedir. A ficha mostra o pedido da pessoa (desenharFicha, no script.js) -->
+    <!-- Como pedir. A ficha mostra o pedido da pessoa (desenharFicha, no script.js) e pousa na página (ficha.js) -->
     <section class="como-pedir" id="como-pedir">
       <h2>Como pedir</h2>
       <ol class="passos">
-        <li><h3>Escolha a peça</h3> <p>Abra a foto e marque o tamanho e a cor.</p></li>
-        <li><h3>Junte tudo</h3> <p>Coloque no pedido quantas peças quiser.</p></li>
-        <li><h3>Envie pelo WhatsApp</h3> <p>A conversa continua por lá.</p></li>
+        <li><strong>Escolha</strong> <span>o tamanho e a cor</span></li>
+        <li><strong>Junte</strong> <span>quantas peças quiser</span></li>
+        <li><strong>Envie</strong> <span>pelo WhatsApp</span></li>
       </ol>
-      <div class="ficha">
-        <h3>Seu pedido</h3>
-        <div id="ficha"></div>
-        <a class="botao" id="ficha-vazia" href="#roupas">Ver as roupas</a>
-        <button class="botao" type="button" data-ver-pedido hidden>Ver pedido</button>
+      <div class="ficha-lugar">
+        <div class="ficha">
+          <h3>Seu pedido</h3>
+          <div id="ficha"></div>
+          <a class="botao" id="ficha-vazia" href="#roupas">Ver as roupas</a>
+          <button class="botao" type="button" data-ver-pedido hidden>Ver pedido</button>
+        </div>
       </div>
     </section>
 
@@ -374,5 +376,6 @@
   <script src="poster.js"></script>
   <script src="pares.js"></script>
   <script src="forro.js"></script>
+  <script src="ficha.js"></script>
 </body>
 </html>

@@ -421,7 +421,6 @@ html:where(.pronta) { scroll-behavior: smooth; }
 .redes a { display: grid; place-items: center; width: 44px; height: 44px; color: inherit; }
 .redes svg { width: 24px; height: 24px; }
 .redes a:hover { background: var(--giz); color: var(--azul-cobalto); }
-.redes .perfil { margin-left: 10px; }
 .fim :focus-visible { outline-color: var(--giz); }
 
 /* ---------- Modal ----------
@@ -674,7 +673,6 @@ legend span { font-weight: 400; }
 /* janela menor: a linha final divide o espaço com a barra "Ver pedido" */
 @media (min-width: 820px) and (max-width: 1120px) {
   .tem-pedido .rodape-fim { gap: 20px; padding-right: 290px; }
-  .tem-pedido .redes .perfil { display: none; }
 }
 
 /* tela baixa (zoom alto ou celular deitado): foto, botão e total rolam junto e não cobrem as escolhas */

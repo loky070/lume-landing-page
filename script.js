@@ -23,7 +23,6 @@ const LOJA = {
     ["Onde estamos", ["São Paulo, SP", "Provador com hora marcada", "Embalagem para presente"]]
   ],
   // Os endereços abrem a página inicial de cada rede. Troque pelos perfis da loja.
-  perfil: "@lume.edicao01",
   redes: [
     ["Instagram", "https://www.instagram.com"],
     ["TikTok", "https://www.tiktok.com"],
@@ -258,7 +257,7 @@ $("redes").append(...LOJA.redes.map(([nome, endereco]) => {
   link.setAttribute("aria-label", `${nome} da Lume (abre em nova aba)`);
   link.innerHTML = `<svg aria-hidden="true"><use href="#rede-${nome.toLowerCase()}"/></svg>`;
   return criar("li", {}, link);
-}), criar("li", { className: "perfil", textContent: LOJA.perfil }));
+}));
 
 // Os filtros ficam presos no topo enquanto o catálogo passa.
 // Quem troca de filtro no meio da lista volta para o começo do resultado.

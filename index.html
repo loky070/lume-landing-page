@@ -131,6 +131,27 @@
       </div>
     </section>
 
+    <!-- Pôster da calça ampla. Aqui ele já está aberto; o poster.js corta a foto em dobras e abre com a rolagem -->
+    <section class="poster" aria-labelledby="poster-titulo">
+      <div class="poster-tela">
+        <div class="poster-lugar">
+          <div class="poster-folha">
+            <img class="poster-foto" src="imagens/pagina-dupla.webp" width="1200" height="1600" alt="Modelo caminhando com calça clara de perna ampla, camisa preta e salto preto">
+            <div class="poster-vincos" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="poster-acao">
+          <button class="comprar" type="button" data-abrir="calca-branca"><span>Ver a calça ampla</span> <span>R$ 289,00</span></button>
+        </div>
+        <h2 class="poster-titulo" id="poster-titulo"><span>Perna</span> <span>ampla</span></h2>
+        <ul class="poster-notas">
+          <li>Abre da coxa até a barra.</li>
+          <li>A barra deixa o sapato à mostra.</li>
+          <li>Aqui, com camisa preta solta por cima.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="catalogo" id="roupas">
       <h2>As roupas</h2>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de roupa"></div>
@@ -265,5 +286,8 @@
   </svg>
 
   <script src="script.js"></script>
+  <script src="bibliotecas/gsap.min.js"></script>
+  <script src="bibliotecas/ScrollTrigger.min.js"></script>
+  <script src="poster.js"></script>
 </body>
 </html>

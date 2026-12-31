@@ -381,6 +381,100 @@ html:where(.pronta) { scroll-behavior: smooth; }
 .editorial-texto { position: relative; margin-top: 22px; width: 44vw; max-width: 270px; }
 .editorial .comprar { margin-top: 16px; padding: 10px 16px; gap: 0; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; }
 
+/* Pôster desdobrável
+   A folha mede 24 x 32 "k", e k é sempre um pixel inteiro: assim as dobras (poster.js) se encontram sem fresta.
+   Sem .dobravel, que só o poster.js coloca, vale o pôster aberto e pronto. */
+.poster { --tinta: var(--verde-garrafa); --fundo: var(--marfim); position: relative; overflow-x: clip; background: var(--fundo); color: var(--tinta); }
+.poster :focus-visible { outline-color: var(--tinta); }
+.poster-tela {
+  --k: min((100vw - 24px) / 24, max(78svh, 420px) / 32);
+  --k: round(down, min((100vw - 24px) / 24, max(78svh, 420px) / 32), 1px);
+  display: grid; justify-items: center;
+  padding: 72px var(--margem) 56px;
+}
+.poster-lugar, .poster-folha { width: calc(var(--k) * 24); height: calc(var(--k) * 32); }
+.poster-folha { position: relative; }
+.poster-foto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poster-acao { position: relative; z-index: 1; width: calc(var(--k) * 24); margin-top: 14px; }
+.poster-acao .comprar { width: 100%; }
+.poster-titulo { width: calc(var(--k) * 24); margin-top: 32px; font: 900 calc(var(--k) * 6.4) / var(--entre-titulo) var(--titulo); letter-spacing: -.025em; white-space: nowrap; }
+.poster-titulo span { display: inline-block; }
+.poster-notas { width: calc(var(--k) * 24); margin-top: 14px; list-style: none; font-size: var(--texto-maior); line-height: 1.4; }
+.poster-notas li + li { margin-top: 6px; }
+
+/* vincos: um fio de luz ao lado de um fio de sombra */
+.poster-vincos { position: absolute; inset: 0; pointer-events: none; }
+.poster-vincos, .poster-vincos::before { background-repeat: no-repeat; }
+.poster-vincos {
+  --v: linear-gradient(transparent, rgb(0 0 0 / .1) 44%, rgb(0 0 0 / .2) 49%, rgb(255 255 255 / .2) 51%, rgb(255 255 255 / .06) 56%, transparent);
+  background-image: var(--v), var(--v);
+  background-size: 100% 14px;
+  background-position: 0 calc(var(--k) * 15 - 7px), 0 calc(var(--k) * 27 - 7px);
+}
+
+.dobravel .poster-foto { opacity: .001; will-change: opacity; } /* invisível, mas já desenhada: evita um engasgo na hora de aparecer */
+.poster-pecas { position: absolute; inset: 0; perspective: calc(var(--k) * 80); perspective-origin: 50% 70%; }
+.poster-pecas div { position: absolute; }
+.poster-pecas img { position: absolute; width: calc(var(--k) * 24); max-width: none; height: calc(var(--k) * 32); }
+.poster-miolo { overflow: hidden; }
+.poster-dobra, .poster-faixa { transform-style: preserve-3d; }
+.poster-dobra.cima { visibility: hidden; }
+.poster-faixa { will-change: transform; }
+/* cada faixa passa um fio por baixo da vizinha, para o fundo não aparecer entre elas */
+.poster-face { --sobra: .6px; inset: calc(var(--sobra) * -1); overflow: hidden; backface-visibility: hidden; }
+.poster-face.verso { background: var(--giz); } /* papel sem impressão */
+.poster-chao { box-shadow: 0 calc(var(--k) * .5) calc(var(--k) * 1.6) rgb(75 14 27 / .28); } /* o maço dobrado fica um pouco acima da página */
+/* --borda aponta do vinco para a borda solta */
+.poster-dobra.esquerda { --borda: to left; --avesso: to right; --gira: rotateY(180deg); }
+.poster-dobra.direita { --borda: to right; --avesso: to left; --gira: rotateY(180deg); }
+.poster-dobra.baixo { --borda: to bottom; --avesso: to top; --gira: rotateX(180deg); }
+.poster-dobra.cima { --borda: to top; --avesso: to bottom; --gira: rotateX(180deg); }
+.poster-face.verso { --borda: var(--avesso); transform: var(--gira); }
+.poster-luz { inset: 0; opacity: 0; }
+.poster-luz.perto { background: linear-gradient(var(--borda), #000, transparent); }
+.poster-luz.longe { background: linear-gradient(var(--borda), transparent, #000); }
+/* sombra que a aba joga na parte que não se dobra */
+.poster-projetada.esquerda { inset: 0 auto 0 0; width: calc(var(--k) * 7); background: linear-gradient(to right, rgb(0 0 0 / .5) 70%, transparent); }
+.poster-projetada.direita { inset: 0 0 0 auto; width: calc(var(--k) * 7); background: linear-gradient(to left, rgb(0 0 0 / .5) 70%, transparent); }
+.poster-projetada.barra { inset: auto 0 0; height: calc(var(--k) * 7); background: linear-gradient(to top, rgb(0 0 0 / .5) 70%, transparent); }
+
+/* daqui para cima, os pés da modelo do editorial descem mais: o pôster começa abaixo deles */
+@media (min-width: 820px) { .poster-tela { padding-top: 17svh; } }
+
+/* Computador: a tela fica parada por uma tela de rolagem. As mesmas condições estão no poster.js */
+@media (min-width: 820px) and (min-aspect-ratio: 1/1) and (min-height: 520px) {
+  .poster { padding-top: 11svh; }
+  .poster.dobravel { height: 200vh; height: 200svh; padding: 0; }
+  .poster-tela {
+    --k: min(90svh / 32, 42vw / 24);
+    --k: round(down, min(90svh / 32, 42vw / 24), 1px);
+    --lado: calc((100vw - var(--k) * 24) / 2);
+    position: sticky; top: 0;
+    align-content: center;
+    height: 100vh; height: 100svh;
+    padding: 0;
+    overflow: clip;
+  }
+  .poster-titulo { position: absolute; inset: 0; width: auto; margin: 0; font-size: min(var(--lado) * .44, 38svh); pointer-events: none; }
+  .poster-titulo span { position: absolute; top: 12svh; }
+  .poster-titulo span:first-child { right: calc(100% - var(--lado) + 2vw); }
+  .poster-titulo span:last-child { left: calc(100% - var(--lado) + 2vw); }
+  .poster-notas { position: absolute; left: var(--margem); bottom: 9svh; width: calc(var(--lado) - var(--margem) - 2.5vw); }
+  .poster-acao { position: absolute; left: calc(100% - var(--lado) + 2.5vw); bottom: calc(9svh + var(--pe, 0px)); width: calc(var(--lado) - var(--margem) - 2.5vw); margin: 0; }
+  .poster-acao .comprar { min-height: 76px; padding: 12px 20px; gap: 16px; }
+  .tem-pedido .poster { --pe: 60px; } /* lugar da barra "Ver pedido" */
+  .poster-vincos {
+    background-size: 100% 14px;
+    background-image: var(--v);
+    background-position: 0 calc(var(--k) * 15 - 7px);
+  }
+  .poster-vincos::before, .poster-vincos::after {
+    content: ""; position: absolute; top: calc(var(--k) * 15); bottom: 0; left: calc(var(--k) * 5 - 7px); width: 14px;
+    background: linear-gradient(to right, transparent, rgb(0 0 0 / .1) 44%, rgb(0 0 0 / .2) 49%, rgb(255 255 255 / .2) 51%, rgb(255 255 255 / .06) 56%, transparent);
+  }
+  .poster-vincos::after { left: calc(var(--k) * 19 - 7px); }
+}
+
 /* Como pedir */
 .como-pedir { --tinta: var(--verde-garrafa); --fundo: var(--marfim); padding: 48px var(--margem) 64px; }
 .como-pedir > h2 { font: 900 clamp(5rem, 24vw, 9rem) / var(--entre-titulo) var(--titulo); letter-spacing: -.02em; }

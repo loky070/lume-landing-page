@@ -28,7 +28,7 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não precisa instala
 
 ## Feito com
 
-HTML, CSS e JavaScript, sem bibliotecas.
+HTML, CSS e JavaScript. O pôster da calça ampla usa o [GSAP](https://gsap.com) com o ScrollTrigger, que ficam na pasta `bibliotecas`.
 
 ## Como foi feito
 

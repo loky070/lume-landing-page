@@ -475,6 +475,47 @@ html:where(.pronta) { scroll-behavior: smooth; }
   .poster-vincos::after { left: calc(var(--k) * 19 - 7px); }
 }
 
+/* Combinações: cada par ocupa uma tela. Com .empilhado (pares.js), a página seguinte cobre a anterior */
+.pares { position: relative; }
+.par { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; overflow: clip; background: var(--fundo); color: var(--tinta); }
+.par.empilhado { position: sticky; }
+.par-azul { --tinta: var(--giz); --fundo: var(--azul-cobalto); }
+.par-vinho { --tinta: var(--rosa-antigo); --fundo: var(--vinho); }
+.par-verde { --tinta: var(--marfim); --fundo: var(--verde-garrafa); }
+.par :focus-visible { outline-color: var(--tinta); }
+.par-fotos { flex: 1 1 0; position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 240px; }
+.par-foto { position: relative; overflow: hidden; }
+.par-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.empilhado .par-foto { will-change: transform; }
+/* a dobra do meio da revista: cada página escurece até a costura */
+.par-foto::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 14%; background: linear-gradient(to right, transparent, rgb(0 0 0 / .26)); pointer-events: none; }
+.par-foto + .par-foto::after { inset: 0 auto 0 0; background: linear-gradient(to left, transparent, rgb(0 0 0 / .18)); }
+.par-texto { padding: 18px var(--margem) 16px; }
+.tem-pedido .par-texto { padding-bottom: 84px; } /* lugar da barra "Ver pedido" */
+.par h3 { margin: 0; font: 900 min(24vw, 13svh) / var(--entre-titulo) var(--titulo); letter-spacing: -.025em; white-space: nowrap; }
+.par h3 span:first-child { display: block; }
+.par-texto > p { margin-top: 12px; max-width: 34em; line-height: 1.4; }
+.par-botoes { display: grid; gap: 6px; margin-top: 14px; }
+.par-botoes .comprar { min-height: 52px; padding: 0 16px; gap: 12px; }
+.par-texto > .par-soma { display: flex; justify-content: space-between; margin-top: 10px; padding: 0 16px; font-weight: 600; }
+.par-sombra { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+
+@media (min-width: 820px) {
+  .par { display: grid; grid-template-columns: 62fr 38fr; }
+  .par-fotos { min-height: 0; }
+  .par-texto { align-self: center; padding: 24px var(--margem); }
+  .tem-pedido .par-texto { padding-bottom: 84px; }
+  .par-vinho { grid-template-columns: 38fr 62fr; }
+  .par-vinho .par-fotos { order: 1; }
+  .tem-pedido .par-vinho .par-texto { padding-bottom: 24px; }
+  .par h3 { font-size: min(11vw, 19svh); }
+  .par h3 span { display: block; }
+  .par-texto > p { margin-top: 20px; max-width: 26em; font-size: var(--texto-maior); }
+  .par-botoes { gap: 8px; margin-top: 20px; }
+  .par-botoes .comprar { min-height: var(--altura-botao); padding: 0 20px; }
+  .par-texto > .par-soma { max-width: none; margin-top: 12px; padding: 0 20px; }
+}
+
 /* Como pedir */
 .como-pedir { --tinta: var(--verde-garrafa); --fundo: var(--marfim); padding: 48px var(--margem) 64px; }
 .como-pedir > h2 { font: 900 clamp(5rem, 24vw, 9rem) / var(--entre-titulo) var(--titulo); letter-spacing: -.02em; }
@@ -694,6 +735,10 @@ legend span { font-weight: 400; }
 }
 .ver-pedido span + span { font-weight: 500; }
 .ver-pedido.na-capa { visibility: hidden; }
+@media (max-width: 819px) {
+  .ver-pedido { transition: transform .25s, visibility .25s; }
+  .ver-pedido.recuada:not(:focus-visible) { transform: translateY(150%); visibility: hidden; }
+}
 /* o contorno de sempre, mais um fundo vinho: a barra passa por cima de todas as cores do site */
 .ver-pedido:focus-visible { outline-color: var(--giz); box-shadow: 0 0 0 8px var(--vinho); }
 .tem-pedido .rodape { padding-bottom: 90px; }

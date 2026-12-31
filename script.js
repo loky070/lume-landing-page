@@ -630,7 +630,8 @@ function animarAbertura(peca, miniatura, de) {
 
   const para = $("modal-foto").getBoundingClientRect();
   const proporcao = miniatura.naturalWidth / miniatura.naturalHeight;
-  const a = enquadrar(de, proporcao, ...peca.corte);
+  const corte = getComputedStyle(miniatura);
+  const a = enquadrar(de, proporcao, corte.objectPosition, parseFloat(corte.getPropertyValue("--perto")) || 1);
   const b = enquadrar(para, proporcao, peca.foco || "50% 30%", 1);
 
   const img = criar("img", { src: miniatura.currentSrc, alt: "" });
@@ -933,6 +934,11 @@ new IntersectionObserver(([entrada]) => {
   $("barra-pedido").classList.toggle("na-capa", entrada.intersectionRatio > 0.2);
 }, { threshold: [0, 0.2, 0.4] }).observe(hero);
 
+// No celular, a barra recua enquanto o botão do pôster passa pelo lugar dela (os 12% de baixo da tela).
+new IntersectionObserver(([entrada]) => {
+  $("barra-pedido").classList.toggle("recuada", entrada.isIntersecting);
+}, { rootMargin: "-88% 0px 0px 0px" }).observe(document.querySelector(".poster .comprar"));
+
 desenharPedido();
 
 /* ---------- Encaixe das telas, só no computador ---------- */
@@ -1042,7 +1048,8 @@ document.querySelectorAll("[data-abrir]").forEach((botao) => {
       guardarEscolhas(item.peca, { cor });
       mostrarCor(item, cor);
     }
-    abrirModal(item.peca, null, true);
+    const foto = $(botao.dataset.foto); // nas combinações, a foto da página cresce até a janela
+    abrirModal(item.peca, foto, !foto);
   });
 });
 

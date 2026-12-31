@@ -8,13 +8,11 @@ Landing page de uma loja de roupas femininas, com visual de revista de moda. A p
 
 ![Capa do site no computador, com o título "Leve e solto" atrás da modelo de blazer branco](imagens/readme/computador.webp)
 
-![Quatro telas do celular: capa, catálogo, janela da peça e pedido](imagens/readme/celular.webp)
-
 ## O que o site faz
 
 - **Capas que viram como papel:** três destaques no topo, trocados com um toque ou deslizando o dedo.
-- **Catálogo com filtros:** 17 peças, separadas por tipo de roupa. A cor pode ser trocada na própria lista, e o canto da foto se dobra ao passar o mouse.
-- **Pôster desdobrável:** a foto da calça ampla se abre como papel conforme a pessoa rola. No computador, vira uma página dupla, com o título atrás da modelo.
+- **Catálogo com filtros:** 17 peças, separadas por tipo de roupa, com o preço e "Ver e pedir" em cada uma. A cor pode ser trocada na própria lista, e o canto da foto se dobra ao passar o mouse. Quando sobra espaço na última linha, uma chamada de revista o preenche.
+- **Pôster desdobrável:** a foto da calça ampla se abre como papel conforme a pessoa rola. No computador, vira uma página dupla, com o título atrás da modelo. No celular, termina como uma capa de revista.
 - **Combinações:** três pares de peças em páginas duplas, com um botão para pedir as duas de uma vez.
 - **Forro do casaco:** uma aba de papel se levanta e mostra o forro coral.
 - **Janela da peça:** foto grande, cores, tamanhos e tabela de medidas.
@@ -24,6 +22,46 @@ Landing page de uma loja de roupas femininas, com visual de revista de moda. A p
 - **A próxima capa é sua:** monta nove capas de revista com as peças da loja, e a página muda de cor com cada uma.
 - **Celular e computador:** o layout se adapta à tela.
 - **Acessibilidade:** uso pelo teclado, foco visível, textos para leitor de tela e versão sem animações para quem prefere.
+
+## Telas
+
+### No computador
+
+**Pôster "Perna ampla", depois de aberto**
+
+![Página dupla verde com o título "Perna ampla" atrás da modelo de calça clara](imagens/readme/poster.webp)
+
+**Catálogo**
+
+![Catálogo com o título "As roupas", os filtros por tipo e a primeira fileira de peças](imagens/readme/catalogo.webp)
+
+**Fim do catálogo**
+
+![Última peça do catálogo ao lado da chamada "Melhor em dupla.", com o valor do frete grátis](imagens/readme/catalogo-fim.webp)
+
+**Janela da peça**
+
+![Janela do blazer acinturado, com foto, preço, tamanhos e cores](imagens/readme/peca.webp)
+
+**Combinações**
+
+![Página dupla "Claro com camel", com o blazer acinturado, a calça de alfaiataria e o botão "Pedir as duas"](imagens/readme/combinacoes.webp)
+
+**Forro do casaco reto**
+
+![Aba de papel aberta ao lado da foto do forro coral, com o texto "Por dentro, coral."](imagens/readme/forro.webp)
+
+**Como pedir**
+
+![Os três passos do pedido ao lado da ficha com duas peças escolhidas](imagens/readme/como-pedir.webp)
+
+**A próxima capa é sua**
+
+![Capa de revista montada com o casaco longo](imagens/readme/contracapa.webp)
+
+### No celular
+
+![Quatro telas do celular: capa, pôster "Perna ampla", catálogo e pedido](imagens/readme/celular.webp)
 
 ## Como abrir
 

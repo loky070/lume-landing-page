@@ -1,4 +1,4 @@
-// Endereço aberto pelo botão "Pedir pelo WhatsApp".
+// Endereço aberto pelo botão "Enviar pelo WhatsApp".
 // Para cair direto na sua conversa, troque por https://wa.me/55DDDNUMERO
 // Com um endereço wa.me, a lista do pedido já vai escrita na mensagem.
 const LINK_PEDIDO = "https://www.whatsapp.com";
@@ -99,7 +99,7 @@ const PECAS = [
     descricao: "Vestido curto de manga curta, com cinto de amarrar que marca a cintura e barra dupla.",
     alt: "Vestido branco curto com cinto de corda", foco: "50% 35%", fonte: "https://unsplash.com/photos/qSA-x_pTHqQ" },
   { id: "sobretudo-camel", nome: "Sobretudo clássico", tipo: "Casacos", preco: 689, tamanhos: LETRAS, cores: ["Camel", "Preto", "Cinza"],
-    descricao: "Sobretudo reto na altura do joelho, com lapela e botões frontais. Uma camada só já resolve o frio.",
+    descricao: "Sobretudo reto na altura do joelho, com lapela e botões frontais. Vai bem sobre vestido ou tricô.",
     alt: "Modelo com sobretudo camel sobre vestido oliva, encostada em parede branca", foco: "56% 68%", zoom: 1.35, fonte: "https://unsplash.com/photos/DsKcWDk6NEU" },
   { id: "blazer-preto", nome: "Blazer alongado", tipo: "Blazers", preco: 459, tamanhos: LETRAS, cores: ["Preto", "Marinho"],
     descricao: "Blazer de ombro marcado e modelagem alongada. Funciona fechado, como peça única, ou aberto sobre uma camiseta.",
@@ -125,7 +125,7 @@ const $ = (id) => document.getElementById(id);
 const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
 
 const TEXTO_FRETE = `Frete de ${dinheiro.format(FRETE)}, grátis a partir de ${dinheiro.format(FRETE_GRATIS)}.`;
-const COMPRA = `${TEXTO_FRETE} ${ENTREGA} ${TROCA} ${PAGAMENTO}`;
+const COMPRA = `Você envia o pedido pelo WhatsApp. ${TEXTO_FRETE} ${ENTREGA} ${TROCA} ${PAGAMENTO}`;
 
 function criar(tag, props = {}, ...filhos) {
   const el = Object.assign(document.createElement(tag), props);
@@ -690,8 +690,8 @@ function atualizarPedido() {
     !tamanho ? "Escolher tamanho" : "Adicionar ao pedido";
   $("aviso").textContent =
     cor && tamanho ? `Tamanho ${tamanho}, cor ${cor.toLowerCase()}.` :
-    cor ? `Cor ${cor.toLowerCase()}. Falta o tamanho.` :
-    tamanho ? `Tamanho ${tamanho}. Falta a cor.` : "";
+    cor ? `Cor ${cor.toLowerCase()}. Agora, o tamanho.` :
+    tamanho ? `Tamanho ${tamanho}. Agora, a cor.` : "";
 }
 
 // O atalho sobre a foto marca a mesma cor do formulário.
@@ -964,13 +964,13 @@ document.querySelectorAll("[data-abrir]").forEach((botao) => {
 const CAPAS = [
   { id: "casaco-cinza", tintaEdicao: "--giz", tinta: "--verde", falas: [
     ["Cinza nada básico", "vai com o armário inteiro"],
-    ["Longo e marcante", "todo mundo olha"],
+    ["Longo e marcante", "com cinto para fechar"],
     ["Cabe um tricô", "e ainda sobra espaço"],
     ["Abotoe duas vezes", "ou jogue nos ombros"]
   ] },
   { id: "calca-branca", fundo: "--verde", tinta: "--marfim", falas: [
     ["Ande como quem chega", "perna ampla, passo leve"],
-    ["Cintura lá em cima", "pernas que não acabam"],
+    ["Cintura lá em cima", "perna ampla até o tornozelo"],
     ["Conforto com pose", "para o dia inteiro"],
     ["Salto ou tênis?", "os dois"]
   ] },
@@ -1000,7 +1000,7 @@ const CAPAS = [
   ] },
   { id: "casaco-camel", tinta: "--rosa", falas: [
     ["Nos ombros, sim", "o jeito mais bonito de usar"],
-    ["Lapela de respeito", "elegância sem esforço"],
+    ["Lapela de respeito", "com bolsos de aba"],
     ["Do verde ao preto", "combina com tudo"],
     ["Fique mais um pouco", "a noite pede casaco"]
   ] }

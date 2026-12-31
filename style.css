@@ -205,6 +205,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--fundo);
   font-size: 1.1rem; font-weight: 600;
 }
+.comprar > :last-child { white-space: nowrap; } /* preço */
+@media (max-width: 350px) {
+  .hero .capa .comprar, .dupla .comprar { gap: 10px; padding: 0 14px; }
+  .hero .comprar small { font-size: .78rem; white-space: nowrap; }
+}
 .comprar span + span { font-weight: 500; }
 .comprar small { display: block; margin-top: 1px; font-size: .875rem; font-weight: 400; }
 .comprar span { text-align: left; line-height: 1.3; }

@@ -94,7 +94,9 @@
       scrollTrigger: {
         trigger: secao, scrub: 0.6, invalidateOnRefresh: true,
         start: () => `top+=${sobra()} top`,
-        end: () => `+=${(secao.offsetHeight - tela.offsetHeight) * 0.88}`
+        end: () => `+=${(secao.offsetHeight - tela.offsetHeight) * 0.88}`,
+        // ao medir a página, o GSAP volta a cena ao começo e a devolve ao lugar sem chamar o onUpdate
+        onRefresh: () => mostrar(estado.t)
       }
     });
 

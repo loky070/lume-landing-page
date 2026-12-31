@@ -371,7 +371,10 @@ html:where(.pronta) { scroll-behavior: smooth; }
 
 /* Editorial e sumário */
 .editorial { --tinta: var(--vinho); --fundo: var(--marfim); z-index: 1; min-height: 100svh; padding: 44px var(--margem) 32px; }
-.editorial-frase { position: relative; font: 900 min(27vw, 11rem) / var(--entre-titulo) var(--titulo); letter-spacing: -.025em; text-wrap: wrap; }
+.editorial-frase { position: relative; font: 900 min(23.5vw, 11rem) / .9 var(--titulo); letter-spacing: -.025em; }
+/* sempre nas quatro linhas do HTML: em outra quebra, o acento de "você" encosta no "q" de cima. O espaço entre linhas é maior que nos outros títulos para o "q" não tocar no "t" */
+.editorial-frase span { display: block; white-space: nowrap; }
+.editorial-frase .palavra { display: inline; }
 .editorial-modelo { position: absolute; z-index: 1; right: 1vw; bottom: -44px; width: auto; max-width: none; height: 112vw; pointer-events: none; }
 .sumario { display: none; }
 .sumario ul { list-style: none; }
@@ -850,10 +853,9 @@ legend span { font-weight: 400; }
 
   /* 2px a mais em cada tela: com zoom, a borda cai no meio de um pixel e apareceria um fio da vizinha */
   .editorial { height: calc(100vh + 2px); height: calc(100svh + 2px); }
-  .editorial { --topo: clamp(28px, 7svh, 72px); --letra: min(15.4vw, (100svh - 2 * var(--topo)) / 3.36); min-height: 460px; padding: var(--topo) var(--margem); }
+  .editorial { --topo: clamp(28px, 7svh, 72px); --letra: min(15.4vw, (100svh - 2 * var(--topo)) / 3.52); min-height: 460px; padding: var(--topo) var(--margem); }
   .tem-pedido .editorial { --pe: 60px; } /* lugar da barra "Ver pedido" */
-  .editorial-frase { font-size: var(--letra); }
-  .editorial-frase span { display: block; white-space: nowrap; }
+  .editorial-frase { font-size: var(--letra); line-height: .88; } /* 4 linhas = os 3.52 de --letra */
   .editorial-modelo { right: auto; left: calc(var(--margem) + 3.75 * var(--letra)); bottom: -13svh; height: 100svh; }
   .sumario { display: block; position: absolute; z-index: 2; right: var(--margem); top: var(--topo); width: 200px; }
   .editorial-texto { position: absolute; margin: 0; right: var(--margem); bottom: calc(var(--topo) + var(--pe, 0px)); width: 200px; }
@@ -942,7 +944,7 @@ legend span { font-weight: 400; }
 
 /* tablet e janela estreita: o texto do editorial vai para baixo da frase, fora do caminho da modelo */
 @media (min-width: 820px) and (max-aspect-ratio: 3/2) {
-  .editorial { --letra: min(13vw, (100svh - 2 * var(--topo) - 200px) / 3.36); }
+  .editorial { --letra: min(13vw, (100svh - 2 * var(--topo) - 200px) / 3.52); }
   .editorial-modelo { height: min(90svh, 88vw); }
   .editorial-texto { left: var(--margem); right: auto; bottom: calc(var(--topo) + var(--pe, 0px)); width: 260px; }
 }
@@ -961,6 +963,5 @@ legend span { font-weight: 400; }
 /* tablet em pé: a frase fica em quatro linhas, ao lado da modelo */
 @media (min-width: 560px) and (max-width: 819px) {
   .editorial-frase { font-size: 17vw; }
-  .editorial-frase span { display: block; white-space: nowrap; }
   .editorial-modelo { height: 92vw; }
 }

@@ -84,57 +84,57 @@ const CORES = {
 // - fonte: página original da foto do catálogo no Unsplash.
 //   As fotos de capa (/imagens/hero) e o recorte de /imagens/recortes foram geradas com o Gemini.
 const PECAS = [
-  { id: "vestido-coral", nome: "Vestido chemise", tipo: "Vestidos", preco: 339, tamanhos: LETRAS, cores: ["Coral", "Off-white", "Oliva"],
-    descricao: "Chemise de manga curta com botões, bolsos na frente e faixa para amarrar na cintura.",
-    alt: "Vestido chemise coral com faixa na cintura", foco: "50% 35%", corte: ["50% 36%", 1], fonte: "https://unsplash.com/photos/6_LidIGnJqU" },
   { id: "casaco-cinza", nome: "Casaco longo", tipo: "Casacos", preco: 649, tamanhos: LETRAS, cores: ["Cinza", "Preto", "Camel"],
     descricao: "Casaco longo com abotoamento duplo e cinto. Largo o bastante para usar com tricô por baixo.",
     alt: "Modelo com casaco cinza longo sobre os ombros", foco: "56% 60%", corte: ["80% 62%", 1.2], fonte: "https://unsplash.com/photos/DHKfrGIvb_w" },
   { id: "blazer-off-white", nome: "Blazer acinturado", tipo: "Blazers", preco: 439, tamanhos: LETRAS, cores: ["Off-white", "Cinza", "Camel"],
     descricao: "Blazer acinturado de um botão, com bolsos de aba. Fica bem com calça de alfaiataria.",
     alt: "Modelo com blazer off-white sobre blusa azul", foco: "50% 40%", corte: ["50% 72%", 1], fonte: "https://unsplash.com/photos/RhwM8yiGzeo" },
-  { id: "calca-branca", nome: "Calça ampla", tipo: "Calças", preco: 289, tamanhos: NUMEROS, cores: ["Branco", "Preto", "Marinho"],
-    descricao: "Calça de cintura alta e perna ampla, com comprimento até o tornozelo.",
-    alt: "Modelo com calça branca ampla e camisa escura", foco: "50% 60%", estudio: "Modelo caminhando com calça ampla clara sobre fundo verde", corte: ["50% 78%", 1], fonte: "https://unsplash.com/photos/0nbgOr6XyFY" },
-  { id: "trench-bege", nome: "Trench coat", tipo: "Casacos", preco: 629, tamanhos: LETRAS, cores: ["Bege", "Preto", "Oliva"],
-    descricao: "Trench coat com abotoamento duplo, lapela larga e punhos com fivela. Vai bem aberto, sobre jeans ou vestido.",
-    alt: "Modelo com trench coat bege aberto e bolsa preta na mão", foco: "50% 30%", corte: ["50% 15%", 1], fonte: "https://unsplash.com/photos/NsvkoCYpgog" },
-  { id: "vestido-branco", nome: "Vestido com cinto", tipo: "Vestidos", preco: 319, tamanhos: LETRAS, cores: ["Off-white", "Preto", "Azul"],
-    descricao: "Vestido curto de manga curta, com cinto de amarrar que marca a cintura e barra dupla.",
-    alt: "Vestido branco curto com cinto de corda", foco: "50% 35%", corte: ["50% 18%", 1], fonte: "https://unsplash.com/photos/qSA-x_pTHqQ" },
-  { id: "blazer-um-botao", nome: "Blazer estruturado", tipo: "Blazers", preco: 469, tamanhos: LETRAS, cores: ["Preto", "Marinho"],
-    descricao: "Blazer de ombro estruturado, cintura marcada e um botão dourado. Fica bem fechado, como peça única, ou aberto sobre uma blusa.",
-    alt: "Modelo com blazer preto, óculos escuros e brincos dourados", foco: "50% 70%", corte: ["50% 100%", 1], fonte: "https://unsplash.com/photos/oPeubH4IlS0" },
-  { id: "calca-pantalona", nome: "Calça pantalona", tipo: "Calças", preco: 299, tamanhos: NUMEROS, cores: ["Branco", "Camel", "Preto"],
-    descricao: "Pantalona de cintura alta e tecido fluido, com barra longa para usar com salto ou tênis.",
-    alt: "Modelo com calça pantalona branca em frente a um prédio de vidro", foco: "56% 78%", corte: ["74% 82%", 1.14], fonte: "https://unsplash.com/photos/qX4pr5NoswM" },
-  { id: "blazer-preto", nome: "Blazer alongado", tipo: "Blazers", preco: 459, tamanhos: LETRAS, cores: ["Preto", "Marinho"],
-    descricao: "Blazer de ombro marcado e modelagem alongada. Funciona fechado, como peça única, ou aberto sobre uma camiseta.",
-    alt: "Modelo sentada com blazer preto", foco: "50% 40%", corte: ["50% 50%", 1], fonte: "https://unsplash.com/photos/cgt4WTkCycM" },
-  { id: "calca-cinza", nome: "Calça de pregas", tipo: "Calças", preco: 309, tamanhos: NUMEROS, cores: ["Cinza", "Preto", "Camel"],
-    descricao: "Calça de cintura alta com pregas na frente e perna reta e solta. Fica bem com sapato pesado ou salto.",
-    alt: "Calça cinza de pregas, com uma perna dobrada para trás", foco: "42% 50%", corte: ["10% 45%", 1.25], fonte: "https://unsplash.com/photos/L3473EOotp4" },
-  { id: "sobretudo-camel", nome: "Sobretudo clássico", tipo: "Casacos", preco: 689, tamanhos: LETRAS, cores: ["Camel", "Preto", "Cinza"],
-    descricao: "Sobretudo reto na altura do joelho, com lapela e botões frontais. Vai bem sobre vestido ou tricô.",
-    alt: "Modelo com sobretudo camel sobre vestido oliva, encostada em parede branca", foco: "56% 68%", corte: ["57% 67%", 1.55], fonte: "https://unsplash.com/photos/DsKcWDk6NEU" },
-  { id: "vestido-longo", nome: "Vestido longo", tipo: "Vestidos", preco: 379, tamanhos: LETRAS, cores: ["Branco", "Azul", "Coral"],
-    descricao: "Vestido longo e leve, com mangas curtas de ombro caído, cintura franzida e saia ampla.",
-    alt: "Modelo sorrindo de perfil com vestido branco longo, em uma duna", foco: "50% 80%", corte: ["47% 100%", 1.15], fonte: "https://unsplash.com/photos/mt7BDYW0qLU" },
   { id: "calca-alfaiataria", nome: "Calça de alfaiataria", tipo: "Calças", preco: 319, tamanhos: NUMEROS, cores: ["Camel", "Off-white", "Preto"], // foto gerada com o Gemini
     descricao: "Calça de alfaiataria com cintura alta, vinco marcado e perna ampla até o chão. Usada com o blazer do mesmo tom, vira conjunto.",
     alt: "Modelo de óculos escuros com blazer e calça de alfaiataria camel", foco: "50% 60%", corte: ["50% 100%", 1.08] },
   { id: "casaco-rosado", nome: "Casaco reto", tipo: "Casacos", preco: 599, tamanhos: LETRAS, cores: ["Rosado", "Camel", "Cinza"],
     descricao: "Casaco reto abaixo do joelho, com bolsos grandes. Fica bem com tricô e botas.",
     alt: "Modelo com casaco rosado longo diante de montanhas", foco: "46% 62%", estudio: "Modelo com casaco rosado longo e forro coral sobre fundo vinho", corte: ["47% 62%", 1.55], fonte: "https://unsplash.com/photos/wrNvb91xj4Q" },
+  { id: "calca-branca", nome: "Calça ampla", tipo: "Calças", preco: 289, tamanhos: NUMEROS, cores: ["Branco", "Preto", "Marinho"],
+    descricao: "Calça de cintura alta e perna ampla, com comprimento até o tornozelo.",
+    alt: "Modelo com calça branca ampla e camisa escura", foco: "50% 60%", estudio: "Modelo caminhando com calça ampla clara sobre fundo verde", corte: ["50% 78%", 1], fonte: "https://unsplash.com/photos/0nbgOr6XyFY" },
+  { id: "blazer-um-botao", nome: "Blazer estruturado", tipo: "Blazers", preco: 469, tamanhos: LETRAS, cores: ["Preto", "Marinho"],
+    descricao: "Blazer de ombro estruturado, cintura marcada e um botão dourado. Fica bem fechado, como peça única, ou aberto sobre uma blusa.",
+    alt: "Modelo com blazer preto, óculos escuros e brincos dourados", foco: "50% 70%", corte: ["50% 100%", 1], fonte: "https://unsplash.com/photos/oPeubH4IlS0" },
+  { id: "trench-bege", nome: "Trench coat", tipo: "Casacos", preco: 629, tamanhos: LETRAS, cores: ["Bege", "Preto", "Oliva"],
+    descricao: "Trench coat com abotoamento duplo, lapela larga e punhos com fivela. Vai bem aberto, sobre jeans ou vestido.",
+    alt: "Modelo com trench coat bege aberto e bolsa preta na mão", foco: "50% 30%", corte: ["50% 15%", 1], fonte: "https://unsplash.com/photos/NsvkoCYpgog" },
+  { id: "vestido-longo", nome: "Vestido longo", tipo: "Vestidos", preco: 379, tamanhos: LETRAS, cores: ["Branco", "Azul", "Coral"],
+    descricao: "Vestido longo e leve, com mangas curtas de ombro caído, cintura franzida e saia ampla.",
+    alt: "Modelo sorrindo de perfil com vestido branco longo, em uma duna", foco: "50% 80%", corte: ["47% 100%", 1.15], fonte: "https://unsplash.com/photos/mt7BDYW0qLU" },
   { id: "blazer-branco", nome: "Blazer leve", tipo: "Blazers", preco: 429, tamanhos: LETRAS, cores: ["Branco", "Preto", "Camel"],
     descricao: "Blazer leve, de caimento solto, com manga franzida no punho e bolsos embutidos. Vai bem com alfaiataria ou jeans.",
     alt: "Modelo com blazer branco sobre blusa preta", foco: "60% 30%", estudio: "Modelo com blazer branco de mangas franzidas sobre fundo azul", corte: ["50% 36%", 1], fonte: "https://unsplash.com/photos/XG7kxV95Oqs" },
-  { id: "vestido-azul", nome: "Vestido ombro a ombro", tipo: "Vestidos", preco: 279, tamanhos: LETRAS, cores: ["Azul", "Off-white"],
-    descricao: "Vestido curto com babado no decote ombro a ombro e corte reto.",
-    alt: "Vestido azul ombro a ombro visto de costas", foco: "50% 25%", corte: ["55% 5%", 1.4], fonte: "https://unsplash.com/photos/3IAdFazpbHM" },
+  { id: "sobretudo-camel", nome: "Sobretudo clássico", tipo: "Casacos", preco: 689, tamanhos: LETRAS, cores: ["Camel", "Preto", "Cinza"],
+    descricao: "Sobretudo reto na altura do joelho, com lapela e botões frontais. Vai bem sobre vestido ou tricô.",
+    alt: "Modelo com sobretudo camel sobre vestido oliva, encostada em parede branca", foco: "56% 68%", corte: ["57% 67%", 1.55], fonte: "https://unsplash.com/photos/DsKcWDk6NEU" },
+  { id: "vestido-coral", nome: "Vestido chemise", tipo: "Vestidos", preco: 339, tamanhos: LETRAS, cores: ["Coral", "Off-white", "Oliva"],
+    descricao: "Chemise de manga curta com botões, bolsos na frente e faixa para amarrar na cintura.",
+    alt: "Vestido chemise coral com faixa na cintura", foco: "50% 35%", corte: ["50% 36%", 1], fonte: "https://unsplash.com/photos/6_LidIGnJqU" },
+  { id: "calca-pantalona", nome: "Calça pantalona", tipo: "Calças", preco: 299, tamanhos: NUMEROS, cores: ["Branco", "Camel", "Preto"],
+    descricao: "Pantalona de cintura alta e tecido fluido, com barra longa para usar com salto ou tênis.",
+    alt: "Modelo com calça pantalona branca em frente a um prédio de vidro", foco: "56% 78%", corte: ["74% 82%", 1.14], fonte: "https://unsplash.com/photos/qX4pr5NoswM" },
+  { id: "blazer-preto", nome: "Blazer alongado", tipo: "Blazers", preco: 459, tamanhos: LETRAS, cores: ["Preto", "Marinho"],
+    descricao: "Blazer de ombro marcado e modelagem alongada. Funciona fechado, como peça única, ou aberto sobre uma camiseta.",
+    alt: "Modelo sentada com blazer preto", foco: "50% 40%", corte: ["50% 50%", 1], fonte: "https://unsplash.com/photos/cgt4WTkCycM" },
+  { id: "vestido-branco", nome: "Vestido com cinto", tipo: "Vestidos", preco: 319, tamanhos: LETRAS, cores: ["Off-white", "Preto", "Azul"],
+    descricao: "Vestido curto de manga curta, com cinto de amarrar que marca a cintura e barra dupla.",
+    alt: "Vestido branco curto com cinto de corda", foco: "50% 35%", corte: ["50% 18%", 1], fonte: "https://unsplash.com/photos/qSA-x_pTHqQ" },
   { id: "casaco-camel", nome: "Casaco de lapela", tipo: "Casacos", preco: 669, tamanhos: LETRAS, cores: ["Camel", "Marinho", "Preto"],
     descricao: "Casaco de alfaiataria com bolsos de aba e comprimento médio. Pode ser usado sobre os ombros.",
-    alt: "Modelo com casaco camel sobre os ombros e vestido oliva", foco: "52% 70%", corte: ["55% 67%", 1.55], fonte: "https://unsplash.com/photos/vj-_S20w04o" }
+    alt: "Modelo com casaco camel sobre os ombros e vestido oliva", foco: "52% 70%", corte: ["55% 67%", 1.55], fonte: "https://unsplash.com/photos/vj-_S20w04o" },
+  { id: "calca-cinza", nome: "Calça de pregas", tipo: "Calças", preco: 309, tamanhos: NUMEROS, cores: ["Cinza", "Preto", "Camel"],
+    descricao: "Calça de cintura alta com pregas na frente e perna reta e solta. Fica bem com sapato pesado ou salto.",
+    alt: "Calça cinza de pregas, com uma perna dobrada para trás", foco: "42% 50%", corte: ["10% 45%", 1.25], fonte: "https://unsplash.com/photos/L3473EOotp4" },
+  { id: "vestido-azul", nome: "Vestido ombro a ombro", tipo: "Vestidos", preco: 279, tamanhos: LETRAS, cores: ["Azul", "Off-white"],
+    descricao: "Vestido curto com babado no decote ombro a ombro e corte reto.",
+    alt: "Vestido azul ombro a ombro visto de costas", foco: "50% 25%", corte: ["55% 5%", 1.4], fonte: "https://unsplash.com/photos/3IAdFazpbHM" }
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -211,7 +211,9 @@ const itens = PECAS.map((peca) => {
   const botao = criar("button", { type: "button", className: "peca" }, foto,
     criar("span", { className: "peca-legenda" },
       criar("span", { className: "peca-nome", textContent: peca.nome }), " ",
-      criar("span", { className: "peca-preco", textContent: dinheiro.format(peca.preco) })));
+      criar("span", { className: "peca-compra" },
+        criar("span", { className: "peca-preco", textContent: dinheiro.format(peca.preco) }), " ",
+        criar("span", { className: "peca-pedir", textContent: "Ver e pedir" }))));
   botao.setAttribute("aria-haspopup", "dialog");
 
   const cores = criar("div", { className: "peca-cores" }, ...peca.cores.map((c) => {
@@ -317,6 +319,12 @@ $("redes").append(...LOJA.redes.map(([nome, endereco]) => {
   link.innerHTML = `<svg aria-hidden="true"><use href="#rede-${nome.toLowerCase()}"/></svg>`;
   return criar("li", {}, link);
 }));
+
+// No computador, os filtros diminuem quando ficam presos no topo (o tamanho está no style.css).
+// Presos, eles encostam na borda da tela e deixam de caber inteiros na área observada, que começa 1px abaixo dela.
+new IntersectionObserver(([entrada]) => {
+  entrada.target.classList.toggle("presos", entrada.intersectionRatio < 1);
+}, { rootMargin: "-1px 0px 100000px 0px", threshold: 1 }).observe($("filtros"));
 
 // Os filtros ficam presos no topo enquanto o catálogo passa.
 // Quem troca de filtro no meio da lista volta para o começo do resultado.
@@ -1049,7 +1057,10 @@ function encaixar() {
   const sentido = Math.sign(andou);
   for (const tela of telas) {
     const margem = parseFloat(getComputedStyle(tela).scrollMarginTop) || 0; // a carta para um pouco abaixo do topo
-    const falta = (tela.getBoundingClientRect().top - margem) * sentido; // negativo: passou do começo
+    let { top } = tela.getBoundingClientRect();
+    // o forro fica parado por um trecho: quem volta de baixo encaixa no fim dele, com a aba ainda aberta
+    if (sentido < 0 && top < 0 && tela.matches(".segura")) top += tela.offsetHeight - innerHeight;
+    const falta = (top - margem) * sentido; // negativo: passou do começo
     const faltava = falta + Math.abs(andou);
     if (Math.abs(falta) < 2) continue; // já está encaixada
     const sobra = !porTecla && Math.abs(falta) < innerHeight * 0.06;

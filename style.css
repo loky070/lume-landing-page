@@ -320,6 +320,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .peca-legenda { display: block; padding-top: 10px; line-height: 1.4; }
 .peca-nome { display: block; font-weight: 600; }
+.peca-compra { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: clamp(3px, 40vw - 141px, 14px); }
+.peca-preco { font-size: var(--texto-maior); }
+.peca-pedir { font-size: var(--texto-menor); text-decoration: underline; text-underline-offset: 4px; } /* faz parte do botão da foto */
 
 /* a bolinha tem 22 px, mas a área de toque tem 44 */
 .peca-cores { display: flex; margin: 0 0 0 -11px; }
@@ -352,9 +355,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (min-width: 820px) {
   .filtros {
     justify-content: flex-start; gap: clamp(4px, .8vw, 12px);
+    --grande: clamp(3.2rem, 6.9vw, 8rem);
+    --pequena: clamp(3rem, 3.6vw, 4rem);
     margin-bottom: clamp(18px, 2.4vw, 38px);
   }
-  .filtros button { font-size: clamp(3.2rem, 6.9vw, 8rem); }
+  .filtros button { font-size: var(--grande); }
+  /* presos no topo, diminuem. O que eles perdem de altura vira margem, para as peças não saírem do lugar */
+  .filtros.presos { margin-bottom: calc(clamp(18px, 2.4vw, 38px) + var(--grande) - var(--pequena)); }
+  .filtros.presos button { font-size: var(--pequena); }
   .peca { scroll-margin-top: 160px; }
   .catalogo { --fim: clamp(80px, 8vw, 120px); padding-top: clamp(36px, 8svh, 88px); }
   .catalogo > h2 { margin-bottom: 30px; font-size: min(13.5vw, 26svh); }
@@ -385,40 +393,56 @@ html:where(.pronta) { scroll-behavior: smooth; }
 .editorial .comprar { margin-top: 16px; padding: 10px 16px; gap: 0; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; }
 
 /* Pôster desdobrável
-   A folha mede 24 x 32 "k", e k é sempre um pixel inteiro: assim as dobras (poster.js) se encontram sem fresta.
+   A foto mede 24 x 32 "k", e k é sempre um pixel inteiro: assim as dobras (poster.js) se encontram sem fresta.
+   No celular, o papel tem mais 3k no alto (--topo), para o título ficar atrás da cabeça da modelo.
+   O papel acaba um pouco antes da foto (--alto): só a ponta do sapato passa dele.
+   No computador, o papel é uma página dupla: --esq e --dir são o que sobra de cada lado da foto, até a borda da tela.
    Sem .dobravel, que só o poster.js coloca, vale o pôster aberto e pronto. */
 .poster { --tinta: var(--verde-garrafa); --fundo: var(--marfim); position: relative; overflow-x: clip; background: var(--fundo); color: var(--tinta); }
 .poster :focus-visible { outline-color: var(--tinta); }
 .poster-tela {
-  --k: min((100vw - 24px) / 24, max(78svh, 420px) / 32);
-  --k: round(down, min((100vw - 24px) / 24, max(78svh, 420px) / 32), 1px);
+  --k: min((100vw - 24px) / 24, max(80svh, 440px) / 35);
+  --k: round(down, min((100vw - 24px) / 24, max(80svh, 440px) / 35), 1px);
+  --topo: calc(var(--k) * 3);
+  --alto: calc(var(--k) * 30.6 + var(--topo));
+  --esq: 0px; --dir: 0px;
+  --foto-x: 0px; --foto-l: calc(var(--k) * 24);
   display: grid; justify-items: center;
   padding: 72px var(--margem) 56px;
 }
-.poster-lugar, .poster-folha { width: calc(var(--k) * 24); height: calc(var(--k) * 32); }
+.poster-lugar, .poster-folha { width: calc(var(--k) * 24); height: var(--alto); }
 .poster-folha { position: relative; }
-.poster-foto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poster-pagina, .poster-pecas { position: absolute; top: 0; left: calc(var(--esq) * -1); width: calc(var(--k) * 24 + var(--esq) + var(--dir)); height: var(--alto); }
+.poster-pagina { overflow: hidden; }
+.poster-foto, .poster-modelo { position: absolute; max-width: none; }
+.poster-foto { top: 0; height: calc(var(--k) * 32 + var(--topo)); left: calc(var(--esq) + var(--foto-x)); width: var(--foto-l); }
+.poster-modelo { top: var(--topo); height: calc(var(--k) * 32); left: var(--esq); width: calc(var(--k) * 24); }
+.poster-titulo { position: absolute; inset: 0; margin: 0; color: var(--marfim); font: 900 var(--letra) / var(--entre-titulo) var(--titulo); letter-spacing: -.025em; white-space: nowrap; --letra: calc(var(--k) * 6.1); }
+.poster-titulo span { position: absolute; top: calc(var(--topo) + var(--k) * 2.5 - var(--letra) * .72); } /* .72: do alto da linha até o pé das letras */
+.poster-titulo span:first-child { left: calc(var(--k) * .6); }
+.poster-titulo span:last-child { right: calc(var(--k) * .8); }
+.poster-sapato { position: absolute; z-index: 2; left: calc(var(--k) * 5); top: calc(var(--topo) + var(--k) * 30.2); width: calc(var(--k) * 4); height: calc(var(--k) * 1.4); overflow: hidden; pointer-events: none; }
+.poster-sapato img { position: absolute; left: calc(var(--k) * -5); top: calc(var(--k) * -30.2); width: calc(var(--k) * 24); max-width: none; height: calc(var(--k) * 32); }
 .poster-acao { position: relative; z-index: 1; width: calc(var(--k) * 24); margin-top: 14px; }
 .poster-acao .comprar { width: 100%; }
-.poster-titulo { width: calc(var(--k) * 24); margin-top: 32px; font: 900 calc(var(--k) * 6.4) / var(--entre-titulo) var(--titulo); letter-spacing: -.025em; white-space: nowrap; }
-.poster-titulo span { display: inline-block; }
-.poster-notas { width: calc(var(--k) * 24); margin-top: 14px; list-style: none; font-size: var(--texto-maior); line-height: 1.4; }
+.poster-notas { width: calc(var(--k) * 24); margin-top: 28px; list-style: none; font-size: var(--texto-maior); line-height: 1.4; }
 .poster-notas li + li { margin-top: 6px; }
+.poster-fio { display: none; }
 
 /* vincos: um fio de luz ao lado de um fio de sombra */
 .poster-vincos { position: absolute; inset: 0; pointer-events: none; }
-.poster-vincos, .poster-vincos::before { background-repeat: no-repeat; }
 .poster-vincos {
+  background-repeat: no-repeat;
   --v: linear-gradient(transparent, rgb(0 0 0 / .1) 44%, rgb(0 0 0 / .2) 49%, rgb(255 255 255 / .2) 51%, rgb(255 255 255 / .06) 56%, transparent);
   background-image: var(--v), var(--v);
   background-size: 100% 14px;
-  background-position: 0 calc(var(--k) * 15 - 7px), 0 calc(var(--k) * 27 - 7px);
+  background-position: 0 calc(var(--k) * 18 - 7px), 0 calc(var(--k) * 30 - 7px);
 }
 
-.dobravel .poster-foto { opacity: .001; will-change: opacity; } /* invisível, mas já desenhada: evita um engasgo na hora de aparecer */
-.poster-pecas { position: absolute; inset: 0; perspective: calc(var(--k) * 80); perspective-origin: 50% 70%; }
+.dobravel .poster-folha > .poster-pagina { opacity: .001; will-change: opacity; } /* invisível, mas já desenhada: evita um engasgo na hora de aparecer */
+.dobravel .poster-sapato { visibility: hidden; }
+.poster-pecas { perspective: calc(var(--k) * 80); perspective-origin: 50% 70%; }
 .poster-pecas div { position: absolute; }
-.poster-pecas img { position: absolute; width: calc(var(--k) * 24); max-width: none; height: calc(var(--k) * 32); }
 .poster-miolo { overflow: hidden; }
 .poster-dobra, .poster-faixa { transform-style: preserve-3d; }
 .poster-dobra.cima { visibility: hidden; }
@@ -426,6 +450,7 @@ html:where(.pronta) { scroll-behavior: smooth; }
 /* cada faixa passa um fio por baixo da vizinha, para o fundo não aparecer entre elas */
 .poster-face { --sobra: .6px; inset: calc(var(--sobra) * -1); overflow: hidden; backface-visibility: hidden; }
 .poster-face.verso { background: var(--giz); } /* papel sem impressão */
+:is(.esquerda, .direita) > .poster-faixa .verso { background: var(--verde-garrafa); } /* da cor da foto: claro, ele deixa um fio nas emendas */
 .poster-chao { box-shadow: 0 calc(var(--k) * .5) calc(var(--k) * 1.6) rgb(75 14 27 / .28); } /* o maço dobrado fica um pouco acima da página */
 /* --borda aponta do vinco para a borda solta */
 .poster-dobra.esquerda { --borda: to left; --avesso: to right; --gira: rotateY(180deg); }
@@ -436,46 +461,72 @@ html:where(.pronta) { scroll-behavior: smooth; }
 .poster-luz { inset: 0; opacity: 0; }
 .poster-luz.perto { background: linear-gradient(var(--borda), #000, transparent); }
 .poster-luz.longe { background: linear-gradient(var(--borda), transparent, #000); }
-/* sombra que a aba joga na parte que não se dobra */
-.poster-projetada.esquerda { inset: 0 auto 0 0; width: calc(var(--k) * 7); background: linear-gradient(to right, rgb(0 0 0 / .5) 70%, transparent); }
-.poster-projetada.direita { inset: 0 0 0 auto; width: calc(var(--k) * 7); background: linear-gradient(to left, rgb(0 0 0 / .5) 70%, transparent); }
-.poster-projetada.barra { inset: auto 0 0; height: calc(var(--k) * 7); background: linear-gradient(to top, rgb(0 0 0 / .5) 70%, transparent); }
+/* sombra que a barra joga na parte que não se dobra */
+.poster-projetada { inset: auto 0 0; height: calc(var(--k) * 5); background: linear-gradient(to top, rgb(0 0 0 / .5) 70%, transparent); }
 
 /* daqui para cima, os pés da modelo do editorial descem mais: o pôster começa abaixo deles */
 @media (min-width: 820px) { .poster-tela { padding-top: 17svh; } }
 
-/* Computador: a tela fica parada por uma tela de rolagem. As mesmas condições estão no poster.js */
-@media (min-width: 820px) and (min-aspect-ratio: 1/1) and (min-height: 520px) {
-  .poster { padding-top: 11svh; }
-  .poster.dobravel { height: 200vh; height: 200svh; padding: 0; }
+/* Computador: a página dupla ocupa uma tela e passa sem prender. As mesmas condições estão no poster.js e no index.html */
+@media (min-width: 820px) and (min-aspect-ratio: 13/10) and (min-height: 520px) {
+  .poster { padding-top: 16svh; }
   .poster-tela {
-    --k: min(90svh / 32, 42vw / 24);
-    --k: round(down, min(90svh / 32, 42vw / 24), 1px);
-    --lado: calc((100vw - var(--k) * 24) / 2);
-    position: sticky; top: 0;
-    align-content: center;
-    height: 100vh; height: 100svh;
-    padding: 0;
-    overflow: clip;
+    --k: calc(100svh / 32);
+    --k: round(up, 100svh / 32, 1px);
+    --topo: 0px;
+    --largura: 100vw; /* o poster.js troca pela largura sem a barra de rolagem */
+    /* a modelo está a 13k da borda da foto: é ela que fica no meio da tela */
+    --esq: calc(var(--largura) / 2 - var(--k) * 13);
+    --dir: calc(var(--largura) / 2 - var(--k) * 11);
+    --foto-x: calc(var(--k) * -26.4); --foto-l: calc(var(--k) * 76.8);
+    --tinta: var(--marfim); --fundo: var(--verde-garrafa);
+    position: relative; display: block; height: var(--alto); padding: 0; color: var(--tinta);
   }
-  .poster-titulo { position: absolute; inset: 0; width: auto; margin: 0; font-size: min(var(--lado) * .44, 38svh); pointer-events: none; }
-  .poster-titulo span { position: absolute; top: 12svh; }
-  .poster-titulo span:first-child { right: calc(100% - var(--lado) + 2vw); }
-  .poster-titulo span:last-child { left: calc(100% - var(--lado) + 2vw); }
-  .poster-notas { position: absolute; left: var(--margem); bottom: 9svh; width: calc(var(--lado) - var(--margem) - 2.5vw); }
-  .poster-acao { position: absolute; left: calc(100% - var(--lado) + 2.5vw); bottom: calc(9svh + var(--pe, 0px)); width: calc(var(--lado) - var(--margem) - 2.5vw); margin: 0; }
-  .poster-acao .comprar { min-height: 76px; padding: 12px 20px; gap: 16px; }
+  .poster-lugar { position: absolute; left: calc(50% - var(--k) * 13); }
+  /* "Perna" e "ampla" somam 3,59 vezes o tamanho da letra. Entre elas sobram 3,4k, atrás da modelo */
+  .poster-titulo { --letra: min((var(--largura) - var(--margem) * 2 - var(--k) * 3.4) / 3.59, var(--k) * 13); --lado: calc((var(--largura) - var(--letra) * 3.59 - var(--k) * 3.4) / 2); }
+  .poster-titulo span { top: calc(var(--k) * 13.2 - var(--letra) * .72); }
+  .poster-titulo span:first-child { left: calc(var(--lado) - var(--letra) * .034); right: auto; } /* o "P" tem um respiro antes dele */
+  .poster-titulo span:last-child { right: var(--lado); left: auto; }
+
+  /* legendas: cada fio sai do texto e termina na roupa. As medidas em k são pontos da foto */
+  .poster-notas { width: auto; margin: 0; }
+  .poster-notas li { position: absolute; display: flex; align-items: center; height: 0; margin: 0; line-height: 1.35; }
+  .poster-notas span { text-wrap: balance; }
+  .poster-notas li:nth-child(-n+2) { left: var(--margem); }
+  .poster-notas li:nth-child(1) { --dx: 2.8; --fim: 3.75; --giro: -41.8deg; top: calc(var(--k) * 20.4); right: calc(50% + var(--k) * 4.6); }
+  .poster-notas li:nth-child(2) { --dx: 2.35; --fim: 3.15; --giro: 41.8deg; top: calc(var(--k) * 26.2); right: calc(50% + var(--k) * 7.5); }
+  .poster-notas li:nth-child(3) { --dx: 3.9; --fim: 5.3; --giro: 42.7deg; flex-direction: row-reverse; justify-content: flex-end; top: calc(var(--k) * 18.4); left: calc(50% + var(--k) * 2.2); right: var(--margem); }
+  .poster-notas li:nth-child(3) span { max-width: 12em; }
+  .poster-fio { display: block; position: relative; flex: 1 0 calc(var(--k) * (var(--dx) + 1.4)); height: 0; clip-path: inset(calc(var(--k) * -5) 0); }
+  .poster-fio::before, .poster-fio::after { content: ""; position: absolute; top: 0; height: 1px; background: currentColor; }
+  .poster-fio::before { left: 12px; right: calc(var(--k) * var(--dx)); }
+  .poster-fio::after { left: calc(100% - var(--k) * var(--dx)); width: calc(var(--k) * var(--fim)); transform: rotate(var(--giro)); transform-origin: 0 50%; }
+  li:nth-child(3) > .poster-fio { flex-grow: 0; }
+  li:nth-child(3) > .poster-fio::before { left: calc(var(--k) * var(--dx)); right: 12px; }
+  li:nth-child(3) > .poster-fio::after { left: auto; right: calc(100% - var(--k) * var(--dx)); transform-origin: 100% 50%; }
+
+  .poster-acao { position: absolute; right: var(--margem); bottom: calc(5svh + var(--pe, 0px)); width: min(340px, var(--dir) + var(--k) * 3 - var(--margem)); margin: 0; }
+  .poster-acao .comprar { min-height: 76px; padding: 12px 20px; gap: 16px; transition: background-color .2s, color .2s; }
   .tem-pedido .poster { --pe: 60px; } /* lugar da barra "Ver pedido" */
+
+  /* enquanto o papel abre, o botão ainda está sobre o marfim e as legendas esperam */
+  .dobravel:not(.botao-claro) .poster-acao { --tinta: var(--verde-garrafa); --fundo: var(--marfim); }
+  .dobravel .poster-notas span { transition: opacity .2s; }
+  .dobravel .poster-fio { transition: clip-path .5s .1s ease-out; }
+  .dobravel:not(.aberto) .poster-notas span { opacity: 0; }
+  .dobravel:not(.aberto) .poster-fio { clip-path: inset(calc(var(--k) * -5) 100% calc(var(--k) * -5) 0); }
+  .dobravel:not(.aberto) li:nth-child(3) > .poster-fio { clip-path: inset(calc(var(--k) * -5) 0 calc(var(--k) * -5) 100%); }
+  .dobravel:is(.lido, :not(.aberto)) :is(.poster-notas span, .poster-fio) { transition: none; } /* os fios se desenham uma vez só */
+
+  .poster-miolo { --sobra: 1px; box-sizing: content-box; margin: -1px; padding: 1px; } /* passa um fio por cima dos lados: sem isso, a emenda aparece */
   .poster-vincos {
-    background-size: 100% 14px;
-    background-image: var(--v);
-    background-position: 0 calc(var(--k) * 15 - 7px);
+    --v: linear-gradient(to right, transparent, rgb(0 0 0 / .1) 44%, rgb(0 0 0 / .2) 49%, rgb(255 255 255 / .2) 51%, rgb(255 255 255 / .06) 56%, transparent);
+    inset: 0 -7px;
+    background-image: var(--v), var(--v), var(--v), var(--v);
+    background-size: 14px 100%;
+    background-position: 0 0, calc(var(--k) * 7) 0, calc(var(--k) * 19) 0, calc(var(--k) * 24) 0;
   }
-  .poster-vincos::before, .poster-vincos::after {
-    content: ""; position: absolute; top: calc(var(--k) * 15); bottom: 0; left: calc(var(--k) * 5 - 7px); width: 14px;
-    background: linear-gradient(to right, transparent, rgb(0 0 0 / .1) 44%, rgb(0 0 0 / .2) 49%, rgb(255 255 255 / .2) 51%, rgb(255 255 255 / .06) 56%, transparent);
-  }
-  .poster-vincos::after { left: calc(var(--k) * 19 - 7px); }
 }
 
 /* Combinações: cada par ocupa uma tela. Com .empilhado (pares.js), a página seguinte cobre a anterior */
@@ -483,7 +534,7 @@ html:where(.pronta) { scroll-behavior: smooth; }
 .par { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; overflow: clip; background: var(--fundo); color: var(--tinta); }
 /* --pausa: quanto a pessoa rola com o par inteiro na tela, antes de o próximo chegar.
    A sombra é da cor da página: cobre o vão quando a barra do navegador do celular some. */
-.pares.empilhada { --pausa: 45svh; }
+.pares.empilhada { --pausa: 15svh; }
 .par.empilhado { position: sticky; box-shadow: 0 20svh 0 var(--fundo); }
 .par.empilhado:not(:last-child) { margin-bottom: var(--pausa); }
 .pares.empilhada::after { content: ""; display: block; height: var(--pausa); }
@@ -524,8 +575,12 @@ html:where(.pronta) { scroll-behavior: smooth; }
   .par-duas { margin-top: 22px; }
 }
 
-/* O forro do casaco: duas folhas de papel. O forro.js põe a aba fechada sobre a foto e a levanta uma vez */
-.forro { --tinta: var(--rosa-antigo); --fundo: var(--vinho); --l: min(100vw - 2 * var(--margem), 560px); --a: min(36svh, calc(var(--l) * .95)); position: relative; display: grid; justify-content: center; gap: 14px; align-content: center; min-height: 100vh; min-height: 100svh; overflow-x: clip; padding: 56px var(--margem); background: var(--fundo); color: var(--tinta); }
+/* O forro do casaco: duas folhas de papel. O forro.js põe a aba fechada sobre a foto e a levanta com a rolagem */
+.forro { --tinta: var(--rosa-antigo); --fundo: var(--vinho); --l: min(100vw - 2 * var(--margem), 560px); --a: min(36svh, calc(var(--l) * .95)); --altura: calc(var(--a) * 2 + 186px); position: relative; overflow-x: clip; background: var(--fundo); color: var(--tinta); }
+.forro-tela { display: grid; justify-content: center; gap: 14px; align-content: center; min-height: 100vh; min-height: 100svh; padding: 56px var(--margem); }
+/* Com .segura (forro.js), a página para no lugar enquanto a aba abre. Em tela baixa, para quando o botão já apareceu. */
+.segura .forro-tela { position: sticky; top: min(0px, 100svh - var(--altura)); }
+.forro.segura::after { content: ""; display: block; height: 70svh; }
 .forro :focus-visible { outline-color: var(--tinta); }
 .forro .comprar { position: relative; z-index: 1; gap: 12px; padding: 0 18px; } /* a aba passa por baixo do botão */
 .forro-folhas { position: relative; display: grid; grid-template-rows: var(--a) var(--a); width: var(--l); }
@@ -534,20 +589,24 @@ html:where(.pronta) { scroll-behavior: smooth; }
 .forro-papel p { text-wrap: balance; max-width: 24em; line-height: 1.4; }
 .forro-foto { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 .forro-antes { position: absolute; padding: 20px; }
+@supports (width: round(down, 1.5px, 1px)) { .forro-aba, .forro-folhas { --a: round(down, min(36svh, var(--l) * .95), 1px); } } /* pixel inteiro: a foto de baixo não aparece na borda da aba */
 .forro-aba { position: absolute; left: 0; top: var(--a); width: var(--l); height: var(--a); perspective: 1400px; perspective-origin: 50% 0; pointer-events: none; }
 .forro-aba div { position: absolute; }
 .forro-faixa { transform-style: preserve-3d; will-change: transform; }
 .forro-face { inset: -.6px; overflow: hidden; backface-visibility: hidden; }
 .forro-face > :first-child { position: absolute; width: var(--l); height: var(--a); max-width: none; }
 .forro-face .forro-foto { object-position: 50% 45%; }
-.forro-luz { inset: 0; background: #000; opacity: 0; }
+.forro-luz { inset: 0; opacity: 0; }
+.forro-luz.perto { background: linear-gradient(var(--borda), #000, transparent); }
+.forro-luz.longe { background: linear-gradient(var(--borda), transparent, #000); }
 @media (min-width: 820px) {
-  .forro { --a: max(min(66svh, 48vw), 320px); --l: calc(var(--a) * .75); }
+  .forro { --a: max(min(66svh, 48vw), 320px); --l: calc(var(--a) * .75); --altura: calc(var(--a) + 186px); }
   .forro-folhas { grid-template: var(--a) / var(--l) var(--l); width: auto; }
   .forro :is(h2, .forro-antes) { font-size: calc(var(--l) * .3); }
   .forro-papel, .forro-antes { padding: calc(var(--l) * .07); }
   .forro-antes { width: var(--l); }
   .forro-papel p { font-size: var(--texto-maior); }
+  @supports (width: round(down, 1.5px, 1px)) { .forro-aba, .forro-folhas { --a: round(down, max(min(66svh, 48vw), 320px), 1px); } }
   .forro-aba { left: var(--l); top: 0; perspective-origin: 0 50%; }
   .forro .comprar { justify-self: end; width: var(--l); }
 }

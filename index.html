@@ -135,19 +135,27 @@
     <section class="poster" aria-labelledby="poster-titulo">
       <div class="poster-tela">
         <div class="poster-lugar">
+          <!-- No papel: a foto, o título impresso e a modelo recortada na frente das letras. O sapato passa da borda de baixo -->
           <div class="poster-folha">
-            <img class="poster-foto" src="imagens/pagina-dupla.webp" width="1200" height="1600" alt="Modelo caminhando com calça clara de perna ampla, camisa preta e salto preto">
+            <div class="poster-pagina">
+              <picture>
+                <source media="(min-width: 820px) and (min-aspect-ratio: 13/10) and (min-height: 520px)" srcset="imagens/pagina-dupla-larga.webp">
+                <img class="poster-foto" src="imagens/pagina-dupla-alta.webp" width="1200" height="1750" alt="Modelo caminhando com calça clara de perna ampla, camisa preta e salto preto">
+              </picture>
+              <h2 class="poster-titulo" id="poster-titulo"><span>Perna</span> <span>ampla</span></h2>
+              <img class="poster-modelo" src="imagens/recortes/calca-ampla.webp" width="1200" height="1600" alt="">
+            </div>
             <div class="poster-vincos" aria-hidden="true"></div>
+            <div class="poster-sapato" aria-hidden="true"><img src="imagens/recortes/calca-ampla.webp" width="1200" height="1600" alt=""></div>
           </div>
         </div>
         <div class="poster-acao">
           <button class="comprar" type="button" data-abrir="calca-branca"><span>Ver a calça ampla</span> <span>R$ 289,00</span></button>
         </div>
-        <h2 class="poster-titulo" id="poster-titulo"><span>Perna</span> <span>ampla</span></h2>
         <ul class="poster-notas">
-          <li>Abre da coxa até a barra.</li>
-          <li>A barra deixa o sapato à mostra.</li>
-          <li>Aqui, com camisa preta solta por cima.</li>
+          <li><span>Abre da coxa até a barra.</span><i class="poster-fio" aria-hidden="true"></i></li>
+          <li><span>A barra deixa o sapato à mostra.</span><i class="poster-fio" aria-hidden="true"></i></li>
+          <li><span>Aqui, com camisa preta solta por cima.</span><i class="poster-fio" aria-hidden="true"></i></li>
         </ul>
       </div>
     </section>
@@ -215,16 +223,18 @@
       </article>
     </section>
 
-    <!-- O forro do casaco reto. Aqui a aba já está levantada; o forro.js a coloca no lugar e levanta uma vez -->
+    <!-- O forro do casaco reto. Aqui a aba já está levantada; o forro.js a coloca no lugar e levanta com a rolagem -->
     <section class="forro" aria-labelledby="forro-titulo">
-      <div class="forro-folhas">
-        <div class="forro-papel">
-          <h2 id="forro-titulo">Por dentro, coral.</h2>
-          <p>O forro aparece quando o casaco reto abre.</p>
+      <div class="forro-tela">
+        <div class="forro-folhas">
+          <div class="forro-papel">
+            <h2 id="forro-titulo">Por dentro, coral.</h2>
+            <p>O forro aparece quando o casaco reto abre.</p>
+          </div>
+          <img class="forro-foto" src="imagens/recortes/forro-dentro.webp" width="510" height="680" loading="lazy" alt="Barra do casaco rosado aberta, mostrando o forro coral">
         </div>
-        <img class="forro-foto" src="imagens/recortes/forro-dentro.webp" width="510" height="680" loading="lazy" alt="Barra do casaco rosado aberta, mostrando o forro coral">
+        <button class="comprar" type="button" data-abrir="casaco-rosado" data-cor="Rosado"><span>Ver o casaco reto</span> <span>R$ 599,00</span></button>
       </div>
-      <button class="comprar" type="button" data-abrir="casaco-rosado" data-cor="Rosado"><span>Ver o casaco reto</span> <span>R$ 599,00</span></button>
     </section>
 
     <!-- Como pedir. A ficha mostra o pedido da pessoa (desenharFicha, no script.js) e pousa na página (ficha.js) -->

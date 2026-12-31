@@ -10,11 +10,11 @@
   // um vão no alto da seção quando ela é menor que a tela (a carta, em celular alto).
   const TROCAS = [
     [".editorial", { ".capas": 0.22, ".miniaturas": 0.22 }],
-    // editorial e pôster: mesmo fundo, e a modelo já passa de um para o outro
-    [".catalogo", { ".poster-tela": 0.22 }],
+    // do editorial para o pôster não há troca: o papel do pôster se abre sobre o mesmo marfim
+    [".catalogo", {}], // o pôster não atrasa: a ponta do sapato dele fica por cima do catálogo
     [".pares", {}], // o catálogo não se mexe: é onde a pessoa compara
     [".forro", { ".par:last-child": 0.22 }],
-    [".como-pedir", { ".forro-folhas": 0.22, ".forro > .comprar": 0.22 }],
+    [".como-pedir", { ".forro-folhas": 0.22, ".forro .comprar": 0.22 }],
     [".carta", { ".como-pedir > h2": 0.22, ".passos": 0.22, ".ficha-lugar": 0.22 }],
     [".monte", { ".ola": 0.3, ".carta-papel": 0.25 }],
     [".rodape", {}] // a página acaba aqui: um atraso deixaria os botões da contracapa cobertos
